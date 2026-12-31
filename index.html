@@ -399,6 +399,21 @@ button.heart:hover:not(:disabled){background:#f4cbd2}
 .finance{display:flex;flex-direction:column-reverse}
 .overview p{font-size:21rem}
 }
+.reserve{margin:28rem 0;padding:24rem 26rem 14rem;border:var(--l);border-top:5rem solid #efd0d4}
+.reserve h2{font-size:23rem}
+.reserve small{font-size:12rem;letter-spacing:.6rem}
+.vault{display:flex;align-items:center;justify-content:space-between;margin:20rem 0}
+.vault p{font-size:33rem;color:var(--b);margin:4rem 0;overflow-wrap:anywhere}
+.vaultActions{display:flex;align-items:center;gap:14rem;flex:none}
+.vault button.deposit{background:var(--b);color:white;padding:13rem 19rem}
+.vault button.opening{padding:0;font-size:14rem}
+.vault button:disabled{opacity:.45}
+.fundNumbers{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12rem;border-block:var(--l);padding:16rem 0}
+.fundNumbers p{font-size:18rem;margin-top:8rem}
+.reserve summary{padding:14rem 0 4rem;color:var(--b)}
+dialog form>p{margin:14rem 0}
+.expenses{margin-bottom:26rem}
+@media(orientation:portrait){.reserve>.row{align-items:flex-start;flex-direction:column;gap:6rem}.fundNumbers small{display:block;min-height:36rem}.vaultActions{gap:4rem}.reserve{padding-inline:16rem}}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -1028,7 +1043,7 @@ function renderTracking(){
  const habits=n==='habits',month=monthKey(s),first=month+'-01',last=iso(new Date(date(s).getFullYear(),date(s).getMonth()+1,0))
  main.className='tracking'
  main.innerHTML='<div class="head"><div><small>'+fmt(s,{day:'numeric',month:'long',year:'numeric'})+'</small><h1>'+(habits?'Привычки':'Бюджет')+'</h1></div></div><div class="period"><h2>'+fmt(s,{month:'long',year:'numeric'}).replace(' г.','')+'</h2><div class="arrows"></div></div>'
- btn($('.head'),habits?'＋ Новая привычка':'＋ Операция',()=>habits?habitForm():transaction()).className='new'
+ btn($('.head'),habits?'＋ Новая привычка':'＋ Расход',()=>habits?habitForm():transaction()).className='new'
  for(const dir of [-1,0,1]){
   const b=btn($('.arrows'),'Сегодня',()=>{
    const p=date(first);p.setMonth(p.getMonth()+dir)
@@ -1135,18 +1150,20 @@ function habitInfo(h,days){
  }
  main.append(panel)
 }
-const rub=cents=>(cents/100).toLocaleString('ru-RU',{style:'currency',currency:'RUB',minimumFractionDigits:0,maximumFractionDigits:2})
-function transaction(x){
- const f=pop(x?'Операция':'Новая операция','<label>Вид<select name="kind"><option value="out">Расход</option><option value="in">Доход</option></select></label><div class="taskFields"><label>Сумма, ₽<input type="number" inputmode="decimal" name="amount" min="0.01" step="0.01" max="99999999999" required></label><label>Дата<input type="date" name="when" required></label></div><label>Категория<input list="suggest" name="category" required maxlength="45" pattern=".*\\S.*" placeholder="Например, транспорт"></label><datalist id="suggest"></datalist><label>Комментарий<input name="memo" maxlength="150"></label>',form=>{
+const rub=cents=>(cents/100).toLocaleString('ru-RU',{style:'currency',currency:'RUB',minimumFractionDigits:cents%100?2:0,maximumFractionDigits:2})
+function transaction(x,kind='out'){
+ const f=pop((x?.kind||kind)==='in'?'Доход':'Расход','<label>Вид<select name="kind"><option value="out">Расход</option><option value="in">Доход</option></select></label><div class="taskFields"><label>Сумма, ₽<input type="number" inputmode="decimal" name="amount" min="0.01" step="0.01" max="99999999999" required></label><label>Дата<input type="date" name="when" required></label></div><label>Категория<input list="suggest" name="category" required maxlength="45" pattern=".*\\S.*" placeholder="Например, транспорт"></label><datalist id="suggest"></datalist><label>Комментарий<input name="memo" maxlength="150"></label>',form=>{
   if(!x){x={};db.cash.push(x)}
   Object.assign(x,{when:form.when.value,kind:form.kind.value,amount:Math.round(Number(form.amount.value)*100),category:form.category.value.trim(),memo:form.memo.value.trim()})
   changePeriod(x.when)
  })
  for(const v of new Set(['Продукты','Дом','Транспорт','Кафе','Здоровье','Досуг','Работа','Фриланс','Зарплата',...db.cash.map(x=>x.category)]))f.querySelector('datalist').append(new Option(v,v))
+ f.kind.value=x?.kind||kind
+ f.kind.onchange=()=>f.querySelector('h2').textContent=f.kind.value==='in'?'Доход':'Расход'
  f.when.value=x?.when||s
  if(x){
   f.kind.value=x.kind;f.amount.value=x.amount/100;f.category.value=x.category;f.memo.value=x.memo
-  btn(f.querySelector('.row'),'Удалить',()=>{if(confirm('Удалить операцию?')){db.cash.splice(db.cash.indexOf(x),1);save();f.closest('dialog').close();render()}})
+  btn(f.querySelector('.row'),'Удалить',()=>{if(confirm('Удалить запись?')){db.cash.splice(db.cash.indexOf(x),1);save();f.closest('dialog').close();render()}})
  }
 }
 function budget(month){
@@ -1159,8 +1176,8 @@ function budget(month){
  }
  main.append(overview)
  const content=document.createElement('div');content.className='finance'
- content.innerHTML='<section><h2>Операции</h2></section><aside><h2>Лимит расходов</h2><div class="meter"><div></div></div><h2>Расходы по категориям</h2></aside>'
- const log=content.querySelector('section'),aside=content.querySelector('aside')
+ content.innerHTML='<section><h2>Расходы</h2><div class="expenses"></div><h2>Доходы</h2><div class="incomes"></div></section><aside><h2>Лимит расходов</h2><div class="meter"><div></div></div><h2>Расходы по категориям</h2></aside>'
+ const log=content.querySelector('.expenses'),receipts=content.querySelector('.incomes'),aside=content.querySelector('aside')
  const button=btn(aside,limit?(out>limit?'Сверх лимита ':'Осталось ')+rub(Math.abs(limit-out))+'　✎':'＋ Установить лимит',()=>{
   const f=pop('Лимит на месяц','<label>Сумма, ₽ · 0 снимает лимит<input type="number" name="amount" min="0" step="0.01" required></label>',form=>db.limits[month]=Math.round(form.amount.value*100))
   f.amount.value=limit/100
@@ -1173,13 +1190,88 @@ function budget(month){
   const line=document.createElement('div');line.className='moneyRow';line.innerHTML='<div></div><small></small><div></div>'
   line.firstChild.textContent=x.category+(x.memo?' · '+x.memo:'');line.children[1].textContent=pretty(x.when)
   line.lastChild.textContent=(x.kind==='in'?'+ ':'− ')+rub(x.amount)
-  action(line,()=>transaction(x),'Изменить операцию '+x.category);log.append(line)
+  action(line,()=>transaction(x),'Изменить запись '+x.category);(x.kind==='in'?receipts:log).append(line)
  }
- if(!list.length)btn(log,'＋ Добавить первую операцию',()=>transaction())
+ btn(log,'＋ Расход',()=>transaction());btn(receipts,'＋ Доход',()=>transaction(null,'in'))
  for(const [cat,value] of [...cats].sort((a,b)=>b[1]-a[1])){
   const line=document.createElement('p');line.className='row';line.innerHTML='<span></span><label>'+rub(value)+'</label>';line.firstChild.textContent=cat;aside.append(line)
  }
  main.append(content)
+ reservePanel(month,income-out)
+}
+function reservePanel(month,net){
+ const fund=db.reserve??={opening:0,entries:[]}
+ const delta=entry=>entry.kind==='take'?-entry.amount:entry.amount
+ const sorted=entries=>[...entries].sort((a,b)=>a.when.localeCompare(b.when)||delta(b)-delta(a))
+ const total=entries=>entries.reduce((a,e)=>a+delta(e),0)
+ const balance=fund.opening+total(fund.entries)
+ const monthly=fund.entries.filter(x=>monthKey(x.when)===month)
+ const added=total(monthly.filter(x=>x.kind==='add'))
+ const taken=Math.abs(total(monthly.filter(x=>x.kind==='take')))
+ const content=document.createElement('section')
+ content.className='reserve'
+ content.innerHTML='<div class="row"><h2>Финансовая подушка</h2><small>На экстренный случай</small></div><div class="vault"><div><small>В резерве за всё время</small><p>'+rub(balance)+'</p></div><div class="vaultActions"></div></div><div class="fundNumbers"></div><details><summary>История за всё время　·　'+fund.entries.length+'</summary></details>'
+ $('.overview').after(content)
+ const actions=content.querySelector('.vaultActions')
+ btn(actions,'＋ Отложить',()=>movement('add')).className='deposit'
+ const take=btn(actions,'Снять',()=>movement('take'));take.disabled=balance===0
+ const numbers=content.querySelector('.fundNumbers')
+ for(const [label,value] of [['Отложено за месяц',added],['Снято за месяц',taken],['Итог месяца после переводов',net-added+taken]]){
+  const block=document.createElement('div')
+  block.innerHTML='<small>'+label+'</small><p>'+rub(value)+'</p>';numbers.append(block)
+ }
+ const history=content.querySelector('details')
+ function valid(opening,entries){
+  let amount=opening
+  for(const entry of sorted(entries)){
+   amount+=delta(entry)
+   if(amount<0){alert('На '+pretty(entry.when)+' в подушке недостаточно средств. Проверь сумму и дату.');return false}
+  }
+  return true
+ }
+ function confirmTake(amount){
+  return confirm('Финансовая подушка — на экстренный случай. Записать снятие '+rub(amount)+'?')
+ }
+ const openingButton=btn(content.querySelector('.vault>div'),'Начальный остаток · '+rub(fund.opening)+'　✎',()=>{
+  const f=pop('Начальный остаток','<p>Сколько уже было в подушке до первой записи? Эта сумма не входит в доходы месяца.</p><label>Сумма, ₽<input type="number" inputmode="decimal" name="amount" min="0" step="0.01" max="99999999999" required></label>',form=>{
+   const value=Math.round(Number(form.amount.value)*100)
+   if(!valid(value,fund.entries))return false
+   if(value<fund.opening&&!confirm('Уменьшить начальный остаток? Это исправление истории, а не снятие денег.'))return false
+   fund.opening=value
+  })
+  f.amount.value=fund.opening/100
+ })
+ openingButton.className='opening'
+ function movement(kind,old){
+  const withdraw=kind==='take'
+  const f=pop(withdraw?'Снять из подушки':'Отложить в подушку',
+   '<p>'+(withdraw?'На экстренный случай. В резерве '+rub(balance)+'.':'Перевод в подушку учитывается отдельно от расходов.')+'</p><div class="taskFields"><label>Сумма, ₽<input type="number" inputmode="decimal" name="amount" min="0.01" step="0.01" max="99999999999" required></label><label>Дата<input type="date" name="when" required></label></div><label>'+(withdraw?'Причина':'Комментарий')+'<input name="memo" maxlength="150"></label>',form=>{
+    const record={kind,when:form.when.value,memo:form.memo.value.trim(),amount:Math.round(Number(form.amount.value)*100)}
+    const next=[...fund.entries.filter(entry=>entry!==old),record]
+    if(!valid(fund.opening,next))return false
+    if(withdraw&&!confirmTake(record.amount))return false
+    fund.entries=next;changePeriod(record.when)
+   })
+  f.when.value=old?.when||s
+  f.querySelector('[type=submit]').textContent=withdraw?'Снять':'Отложить'
+  if(old){
+   f.amount.value=old.amount/100;f.memo.value=old.memo
+   btn(f.querySelector('.row'),'Удалить',()=>{
+    const next=fund.entries.filter(entry=>entry!==old)
+    if(!valid(fund.opening,next)||!confirm('Удалить запись и пересчитать резерв?'))return
+    fund.entries=next;save();f.closest('dialog').close();render()
+   })
+  }
+ }
+ if(!fund.entries.length)history.insertAdjacentHTML('beforeend','<p>Здесь появятся пополнения и снятия.</p>')
+ for(const entry of sorted(fund.entries).reverse()){
+  const line=document.createElement('div');line.className='moneyRow'
+  line.innerHTML='<div></div><small></small><div></div>'
+  line.firstChild.textContent=(entry.kind==='take'?'Снятие':'Пополнение')+(entry.memo?' · '+entry.memo:'')
+  line.children[1].textContent=fmt(entry.when,{day:'numeric',month:'short',year:'numeric'})
+  line.lastChild.textContent=(entry.kind==='take'?'− ':'+ ')+rub(entry.amount)
+  action(line,()=>movement(entry.kind,entry),'Изменить запись за '+pretty(entry.when));history.append(line)
+ }
 }
 
 function render(){
