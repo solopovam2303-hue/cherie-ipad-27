@@ -148,6 +148,40 @@ dialog .row{margin-top:19rem}dialog button[type=submit]{background:var(--b);colo
 .day .link{white-space:nowrap}.day section h2{font-size:21rem}
 .week article:not(.note) p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6rem;padding-block:3rem}
 @media(orientation:portrait){.week article:not(.note) p{font-size:15rem}.day section h2{font-size:19rem}}
+/* Общая прокрутка и навигация */
+body{margin:0;width:100%;min-height:100dvh;align-items:flex-start}
+header{position:sticky;top:0;height:100vh;height:100dvh}
+main{min-width:0;padding-bottom:38rem}
+.cols{display:flex;flex-direction:column;gap:32rem;padding:0;margin:34rem auto 0;max-width:970rem}
+.cols .note{position:relative;inset:auto;margin:0;width:100%;min-height:166rem;height:auto;padding-bottom:32rem}
+.cols .note .ink{max-height:none;overflow:visible}
+.cols .stack,.day .stack,.day section>div:first-child .stack{max-height:none;overflow:visible}
+.cols .task,.day .task{height:auto;min-height:52rem;padding-block:10rem}
+.task span{white-space:normal;overflow-wrap:anywhere;overflow:visible;min-width:0}
+.task em{font-style:normal}.stack button[type=button]{padding:0;min-height:44rem;display:block;text-align:left}
+.stack button:hover{background:#fbe2e2}
+.cols .habit{margin-top:24rem}
+.cols .habit .row:last-child{margin-bottom:0}
+.task.saved{animation:mark 2.2s ease-out;scroll-margin-block:72rem}
+@keyframes mark{from,40%{background:#fbe2e2}to{background:transparent}}
+.head{padding-bottom:32rem;gap:8rem}
+.head>div:first-child{min-width:0}
+.head h1{font-size:clamp(28rem,5vw,53rem);white-space:nowrap}
+.arrows{display:flex;flex:none;align-items:center;margin-top:24rem}
+.arrows button[type=button]{display:grid;place-items:center;min-width:46rem;min-height:46rem;line-height:1;font-size:16rem;padding:0 6rem}
+body:not(.fold) .arrows button svg{transform:none}
+.arrows button:hover{background:#fbe2e2}
+.day section>div{min-width:0}.day section>div+div{margin-top:22rem}
+.day .paper{margin-bottom:0}
+@media(orientation:portrait){
+ .day section>div+div{margin-top:0}
+ .head h1{font-size:clamp(25rem,4.2vw,40rem)}
+ .day section{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cols .habit span{margin-left:9rem}
+}
+.week article[data-act]:hover{text-decoration:none}
+.week article[data-act] .link{margin-top:5rem}
+.week article[data-act] .row .link{margin-top:0}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -160,7 +194,15 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 const s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-function go(v,t=s){db.selected=t;save();location.href='?'+v+($('.fold')?'#mini':'#full')}
+function go(v,t=s){
+ db.selected=t;save()
+ const target='?'+v+($('.fold')?'#mini':'#full')
+ if(v===n){history.replaceState(null,'',target);location.reload()}
+ else location.href=target
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+if(n==='home')$('.cols').append($('.cols .note'))
+let reveal=null
 function action(el,fn,title){el.dataset.act='';el.tabIndex=0;el.role='button';el.title=title;el.setAttribute('aria-label',title);el.onclick=fn;el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();fn()}}}
 function btn(el,title,fn){let b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;el.append(b);return b}
 function edit(title,value,accept,time=null,del=null){
@@ -175,7 +217,7 @@ if(del)btn(box.querySelector('.row'),'Удалить',()=>{if(confirm('Удал�
 box.querySelector('form').onsubmit=e=>{e.preventDefault();if(!field.value.trim()){field.setCustomValidity('Введите текст');field.reportValidity();return}accept(field.value.trim(),clock.value);save();box.close();render()}
 box.onclose=()=>box.remove();box.showModal();field.focus()
 }
-function item(x={},time=x.time||''){edit(time?'Событие':'Задача',x.text||'',(text,t)=>{Object.assign(x,{text,time:t});if(!d.items.includes(x))d.items.push(x)},time,d.items.includes(x)?()=>d.items.splice(d.items.indexOf(x),1):null)}
+function item(x={},time=x.time||''){edit(time?'Событие':'Задача',x.text||'',(text,t)=>{reveal=x;Object.assign(x,{text,time:t});if(!d.items.includes(x))d.items.push(x)},time,d.items.includes(x)?()=>d.items.splice(d.items.indexOf(x),1):null)}
 const tools=$('.tools');tools.replaceChildren();let today=btn(tools,'◎',()=>go(n,iso(new Date())));today.title='Сегодня';today.setAttribute('aria-label','Сегодня')
 let draw=btn(tools,'',()=>go('day'));draw.innerHTML=pen;draw.setAttribute('aria-label','Открыть лист дня')
 let add=document.createElement('b');add.textContent='+';tools.append(add);action(add,()=>item(),'Добавить запись')
@@ -184,7 +226,8 @@ if(n==='week'){
 all('.week article:not(.note)').forEach((a,i)=>{
 let t=shift(monday,i);a.classList.toggle('active',t===s);a.querySelector('h2').textContent=date(t).getDate()
 a.querySelectorAll('p').forEach(p=>p.remove())
-for(let x of db.days[t]?.items||[]){let p=document.createElement('p');p.textContent=(x.done?'✓ ':'')+(x.time?x.time+' ':'')+x.text;if(x.done)p.style.textDecoration='line-through';a.append(p)}
+const entries=db.days[t]?.items||[];for(let x of entries.slice(0,3)){let p=document.createElement('p');p.textContent=(x.done?'✓ ':'')+(x.time?x.time+' ':'')+x.text;if(x.done)p.style.textDecoration='line-through';a.append(p)}
+if(entries.length>3){let more=document.createElement('div');more.className='link';more.textContent='Ещё '+(entries.length-3)+' →';a.append(more)}
 action(a,()=>go('day',t),'Открыть '+t)})
 let f=$('.week .note');f.querySelector('.ink').textContent=db.focus[monday]||'Добавить фокус';action(f,()=>edit('Фокус недели',db.focus[monday]||'',v=>db.focus[monday]=v),'Изменить фокус');return
 }
@@ -193,10 +236,16 @@ col.querySelectorAll('.task,.stack').forEach(el=>el.remove())
 let list=d.items.filter(x=>!!x.time===!!i);if(i)list.sort((a,b)=>a.time.localeCompare(b.time))
 let stack=document.createElement('div');stack.className='stack';col.firstElementChild.after(stack)
 let link=col.querySelector('.link')
-if(!i){link.textContent=list.filter(x=>x.done).length+' из '+list.length+'　＋';action(link,()=>item(),'Добавить задачу')}
-else action(link,()=>n==='home'?go('day'):item({},'12:00'),'Открыть расписание')
-if(!list.length)btn(stack,i?'＋ Событие':'＋ Задача',()=>item({},i?'12:00':''))
-list.forEach(x=>{let line=document.createElement('div');line.className='task'+(x.done?' done':'');let mark=document.createElement(i?'time':'em');mark.textContent=i?x.time:x.done?'✓':'';action(mark,()=>{x.done=!x.done;save();render()},'Отметить '+x.text);let text=document.createElement('span');text.textContent=x.text;action(text,()=>item(x),x.text);line.append(mark,text);stack.append(line)})
+if(!i)link.textContent=list.filter(x=>x.done).length+' из '+list.length
+else if(n==='home')action(link,()=>go('day'),'Открыть день')
+else link.textContent=''
+list.forEach(x=>{let line=document.createElement('div');line.className='task'+(x.done?' done':'');let mark=document.createElement(i?'time':'em');mark.textContent=i?x.time:x.done?'✓':'';action(mark,()=>{x.done=!x.done;save();render()},'Отметить '+x.text);let text=document.createElement('span');text.textContent=x.text;action(text,()=>item(x),x.text);line.append(mark,text);stack.append(line)
+ if(reveal===x){
+  reveal=null;line.classList.add('saved')
+  requestAnimationFrame(()=>line.scrollIntoView({block:'nearest'}))
+ }
+})
+btn(stack,i?'＋ Событие':'＋ Задача',()=>item({},i?'12:00':''))
 })
 if(n==='home'){
 $('.note .ink').textContent=d.note||'Записать мысль'
@@ -209,7 +258,13 @@ if(n!=='home'){
 let h=$('.head h1'),a=$('.arrows'),w=n==='week',end=shift(monday,6),short=t=>fmt(t,{day:'numeric',month:'short'})
 h.textContent=w?(monday.slice(0,7)===end.slice(0,7)?date(monday).getDate()+' — '+fmt(end,{day:'numeric',month:'long'}):short(monday)+' — '+short(end)):fmt(s,{day:'numeric',month:'long'})
 $('.head small').textContent=(w?'Неделя':fmt(s,{weekday:'long'}))+'　/　'+s.slice(0,4)
-a.replaceChildren();btn(a,'‹',()=>go(n,shift(s,w?-7:-1)));btn(a,'Сегодня',()=>go(n,iso(new Date())));btn(a,'›',()=>go(n,shift(s,w?7:1)))
+a.replaceChildren()
+function arrow(dir){
+ const b=btn(a,'',()=>go(n,shift(s,dir*(w?7:1))))
+ b.innerHTML=icon(dir<0?'M15 5L8 12L15 19':'M9 5L16 12L9 19')
+ b.setAttribute('aria-label',dir<0?'Назад':'Вперёд')
+}
+arrow(-1);btn(a,'Сегодня',()=>go(n,iso(new Date())));arrow(1)
 $('.legend')?.remove()
 }
 render()
