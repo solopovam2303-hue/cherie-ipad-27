@@ -123,9 +123,9 @@ document.querySelector('strong').innerHTML=logo(0)
 </script>
 <style>nav a:not([href]),nav small:not(:first-child){display:none}
 button:not(header>button){position:static;width:auto;height:auto;font:inherit;color:var(--b);padding:7rem 10rem;border-radius:6rem}
-button:focus-visible,[tabindex]:focus-visible{outline:2rem solid var(--b)}
+button:focus-visible,[tabindex]:focus-visible{outline:2rem solid #657781;outline-offset:2rem}
 [data-act],.week article:not(.note){cursor:pointer}
-[data-act]:hover{color:#aa355c;text-decoration:underline}
+[data-act]:hover{color:#763247;text-decoration:none}
 .task span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .task em{flex:none}.task time{flex:none}.task{min-height:44rem}
 .task em:hover,.habit span:hover{border-color:var(--b)}
@@ -195,6 +195,27 @@ body:not(.fold) .tools button svg{transform:none}
 .tools svg{width:24rem;height:24rem;stroke-width:1.55}
 .open-day{display:inline-flex;align-items:center;gap:4rem;color:var(--b)}
 .open-day svg{width:16rem;height:16rem;stroke-width:1.8}
+*{-webkit-tap-highlight-color:transparent}
+::selection{background:#e8dfe0;color:#382628}
+a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #78878a;outline-offset:1px}
+article.active{box-shadow:none}
+.editor-head{display:flex;align-items:center;justify-content:space-between}
+.editor-head button.close{display:grid;place-items:center;width:44rem;height:44rem;padding:0}
+dialog form{min-width:0}
+dialog input[type=time]{appearance:none;-webkit-appearance:none;box-sizing:border-box;min-width:0;max-width:100%;width:100%;height:48rem;margin:8rem 0 16rem;line-height:normal;font-size:max(16px,16rem);text-align:left;color:inherit}
+dialog input::-webkit-date-and-time-value{text-align:left;margin:0}
+dialog .row button[type=submit]{order:2;margin-left:auto}
+.swipe{--distance:max(54px,58rem);position:relative;overflow:hidden}
+.swipe .task,.swipe .detail{position:relative;background:#fffaf4;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;transition:transform .18s ease-out}
+.swipe .detail{margin:0;padding-block:10rem;min-height:44rem}
+.swipe .detail[data-cat]{border:0;padding-left:13rem}
+.swipe .detail:before{content:'';position:absolute;inset:10rem auto 10rem 0;width:3rem;background:var(--tone)}
+.swipe .checked{opacity:1;color:#827579}
+.swipe button.trash[type=button]{position:absolute;inset:0 0 0 auto;display:grid;place-items:center;background:var(--b);color:white;margin:0;width:var(--distance);height:100%;border-radius:0;padding:0;visibility:hidden}
+.swipe.exposed button.trash,.swipe:has([style*="translateX"]) button.trash{visibility:visible}
+.exposed .task,.exposed .detail{transform:translateX(calc(-1 * var(--distance)))}
+.undo{position:fixed;bottom:max(28rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#382628;color:white;border-radius:10rem;padding:6rem 14rem;z-index:10}
+.undo button[type=button]{color:#ffcad4;margin-left:12rem}
 [data-cat]{--tone:#aaa09d}
 [data-cat="1"]{--tone:#bd4563}
 [data-cat="2"]{--tone:#489780}
@@ -202,7 +223,7 @@ body:not(.fold) .tools button svg{transform:none}
 .categories{display:grid;grid-template-columns:1fr 1fr;gap:6rem}
 .categories button[type=button]{text-align:left;color:inherit;font-size:15rem;min-height:44rem}
 .categories button:before{content:'';display:inline-block;width:10rem;height:10rem;background:var(--tone);border-radius:50%;margin-right:7rem}
-.categories button[aria-pressed=true]{background:#fbe2e2;box-shadow:inset 0 0 0 1px var(--b)}
+.categories button[aria-pressed=true]{background:#fbe2e2;box-shadow:none}
 .task[data-cat]:not([data-cat="0"]) span,.week article p[data-cat],.detail,.entry{border-left:3rem solid var(--tone);padding-left:7rem}
 .calendar .head{height:139rem;padding-bottom:24rem}
 .calendar .head:after{bottom:8rem;height:13rem}
@@ -214,9 +235,9 @@ body:not(.fold) .tools button svg{transform:none}
 .cell sup{color:#884457;font-size:max(11px,12rem)}
 .cell:nth-child(7n),.cell:nth-child(7n - 1){background:#fdf0eb}
 .cell.muted{color:#928683}
-.cell.selected{background:#f8d7dc;color:#672133;box-shadow:inset 0 2rem var(--b)}
+.cell.selected{background:#f8d7dc;color:#672133;box-shadow:none}
 .cell.today span{font-weight:800;text-decoration:underline}
-.cell:hover{box-shadow:inset 0 0 0 1px var(--b);text-decoration:none}
+.cell:hover{box-shadow:none;text-decoration:none}
 .entry{font:400 max(11px,12rem)/1.18 m;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2rem;padding-left:4rem}
 .checked{text-decoration:line-through;opacity:.65}
 .summary{display:grid;grid-template-columns:1fr 1fr;gap:36rem;margin-top:22rem}
@@ -263,11 +284,11 @@ function action(el,fn,title){el.dataset.act='';el.tabIndex=0;el.role='button';el
 function btn(el,title,fn){let b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;el.append(b);return b}
 function edit(title,value,accept,time=null,del=null,group=0){
 let box=document.createElement('dialog');document.body.append(box)
-box.innerHTML='<form><h2></h2><textarea required maxlength="500" aria-label="Текст"></textarea><div class="row"><button type="button">Отмена</button><button type="submit">Сохранить</button></div></form>'
+box.innerHTML='<form><div class="editor-head"><h2></h2><button class="close" type="button" aria-label="Закрыть">'+icon('M6 6l12 12M18 6L6 18')+'</button></div><textarea required maxlength="500" aria-label="Текст"></textarea><div class="row"><button type="submit">Сохранить</button></div></form>'
 box.querySelector('h2').textContent=title
 let field=box.querySelector('textarea');field.value=value;field.oninput=()=>field.setCustomValidity('')
 let clock=document.createElement('input')
-if(time!==null){clock.type='time';clock.value=time;clock.setAttribute('aria-label','Время события');field.after(clock);clock.required=title==='Событие';if(!clock.required)clock.insertAdjacentHTML('beforebegin','<small>Время для расписания · необязательно</small>')}
+if(time!==null){clock.type='time';clock.value=time;clock.setAttribute('aria-label','Время события');field.after(clock);clock.required=title==='Событие';clock.insertAdjacentHTML('beforebegin',clock.required?'<small>Время события</small>':'<small>Время для расписания · необязательно</small>')}
 let choice=group
 if(time!==null){
  const options=document.createElement('div');options.className='categories'
@@ -277,7 +298,7 @@ if(time!==null){
  })
  box.querySelector('.row').before(options)
 }
-box.querySelector('button[type=button]:not([data-cat])').onclick=()=>box.close()
+box.querySelector('.close').onclick=()=>box.close()
 if(del)btn(box.querySelector('.row'),'Удалить',()=>{if(confirm('Удалить запись?')){del();save();box.close();render()}})
 box.querySelector('form').onsubmit=e=>{e.preventDefault();if(!field.value.trim()){field.setCustomValidity('Введите текст');field.reportValidity();return}accept(field.value.trim(),clock.value,choice);save();box.close();render()}
 box.onclose=()=>box.remove();box.showModal();field.focus()
@@ -294,6 +315,63 @@ tool('Рисовать в листе дня','M10 15l1-4L19 3q1-1 2 0l1 1q1 1 0 
  else go('day')
 })
 tool('Добавить запись','M5 12h14M12 5v14',()=>item())
+let opened=null,undoTimer
+function closeSwipe(){
+ if(!opened)return
+ opened.classList.remove('exposed');opened=null
+}
+document.addEventListener('pointerdown',e=>{if(opened&&!opened.contains(e.target))closeSwipe()},true)
+function swipeRow(parent,line,x){
+ const wrap=document.createElement('div')
+ wrap.className='swipe'
+ const remove=btn(wrap,'',()=>{
+  const index=d.items.indexOf(x)
+  if(index<0)return
+  const list=d.items
+  closeSwipe();list.splice(index,1);save();render()
+  clearTimeout(undoTimer);$('.undo')?.remove()
+  const notice=document.createElement('div')
+  notice.className='undo';notice.setAttribute('role','status');notice.textContent='Запись удалена'
+  btn(notice,'Вернуть',()=>{
+   list.splice(index,0,x);save();notice.remove();render()
+  })
+  document.body.append(notice)
+  undoTimer=setTimeout(()=>notice.remove(),6500)
+ })
+ remove.className='trash';remove.innerHTML=icon('M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7')
+ remove.setAttribute('aria-label','Удалить запись')
+ wrap.append(line);parent.append(wrap)
+ let start,dragged=false
+ line.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return
+  dragged=false;start=[e.clientX,e.clientY,e.pointerId]
+ })
+ line.addEventListener('pointermove',e=>{
+  if(!start||start[2]!==e.pointerId)return
+  let dx=e.clientX-start[0],dy=Math.abs(e.clientY-start[1])
+  if(!dragged&&dy>9&&dy>Math.abs(dx)){start=null;return}
+  if(!dragged&&Math.abs(dx)>10&&Math.abs(dx)>dy){
+   dragged=true;line.setPointerCapture(e.pointerId)
+  }
+  if(dragged){
+   const w=remove.offsetWidth
+   line.style.transition='none'
+   line.style.transform='translateX('+Math.min(0,Math.max(-w,dx-(opened===wrap?w:0)))+'px)'
+  }
+ })
+ function finish(e){
+  if(!start||start[2]!==e.pointerId)return
+  const dx=e.clientX-start[0];start=null
+  if(!dragged)return
+  line.style.transition='';line.style.transform=''
+  if(e.type==='pointerup'&&dx < -25){closeSwipe();opened=wrap;wrap.classList.add('exposed')}
+  else closeSwipe()
+ }
+ line.addEventListener('pointerup',finish);line.addEventListener('pointercancel',finish)
+ line.addEventListener('click',e=>{
+  if(dragged||opened===wrap){e.stopImmediatePropagation();if(!dragged)closeSwipe();dragged=false}
+ },true)
+}
 const monthLink=all('nav a')[3]
 monthLink.href='?month'+(document.body.classList.contains('fold')?'#mini':'#full')
 db.months??={}
@@ -346,7 +424,7 @@ function renderMonth(){
   const line=document.createElement('div');line.className='detail'+(x.done?' checked':'')
   line.dataset.cat=category(x);line.textContent=(x.time?x.time+'　':'')+x.text
   action(line,()=>item(x),x.text+' · '+groups[category(x)])
-  detail.append(line)
+  swipeRow(detail,line,x)
   if(reveal===x){reveal=null;line.classList.add('saved');requestAnimationFrame(()=>line.scrollIntoView({block:'nearest'}))}
  }
  btn(detail,'＋ Задача',()=>item());btn(detail,'＋ Событие',()=>item({},'12:00'))
@@ -378,7 +456,7 @@ else if(n==='home'){
  action(link,()=>go('day'),'Открыть день')
 }
 else link.textContent=''
-list.forEach(x=>{let line=document.createElement('div');line.dataset.cat=category(x);line.className='task'+(x.done?' done':'');let mark=document.createElement(i?'time':'em');mark.textContent=i?x.time:x.done?'✓':'';action(mark,()=>{x.done=!x.done;save();render()},'Отметить '+x.text);let text=document.createElement('span');text.textContent=x.text;action(text,()=>item(x),x.text);line.append(mark,text);stack.append(line)
+list.forEach(x=>{let line=document.createElement('div');line.dataset.cat=category(x);line.className='task'+(x.done?' done':'');let mark=document.createElement(i?'time':'em');mark.textContent=i?x.time:x.done?'✓':'';action(mark,()=>{x.done=!x.done;save();render()},'Отметить '+x.text);let text=document.createElement('span');text.textContent=x.text;action(text,()=>item(x),x.text);line.append(mark,text);swipeRow(stack,line,x)
  if(reveal===x){
   reveal=null;line.classList.add('saved')
   requestAnimationFrame(()=>line.scrollIntoView({block:'nearest'}))
