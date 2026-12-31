@@ -182,6 +182,19 @@ body:not(.fold) .arrows button svg{transform:none}
 .week article[data-act]:hover{text-decoration:none}
 .week article[data-act] .link{margin-top:5rem}
 .week article[data-act] .row .link{margin-top:0}
+html,body{height:100%;overflow:hidden}
+body{height:100dvh;min-height:0}
+header{height:100%;position:relative;flex-shrink:0}
+main{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+header .tools,.fold header .tools{inset:auto 16rem max(24rem,env(safe-area-inset-bottom)) 26rem;gap:8rem;justify-content:space-between}
+.fold header .tools{left:10rem;right:0;gap:14rem}
+.tools button[type=button]{display:grid;place-items:center;padding:0;width:46rem;height:46rem;flex:none;border-radius:50%}
+.tools button[type=button]:last-child{background:var(--b);color:white}
+.tools button[type=button]:last-child:hover{background:#a63550}
+body:not(.fold) .tools button svg{transform:none}
+.tools svg{width:24rem;height:24rem;stroke-width:1.55}
+.open-day{display:inline-flex;align-items:center;gap:4rem;color:var(--b)}
+.open-day svg{width:16rem;height:16rem;stroke-width:1.8}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -218,9 +231,17 @@ box.querySelector('form').onsubmit=e=>{e.preventDefault();if(!field.value.trim()
 box.onclose=()=>box.remove();box.showModal();field.focus()
 }
 function item(x={},time=x.time||''){edit(time?'Событие':'Задача',x.text||'',(text,t)=>{reveal=x;Object.assign(x,{text,time:t});if(!d.items.includes(x))d.items.push(x)},time,d.items.includes(x)?()=>d.items.splice(d.items.indexOf(x),1):null)}
-const tools=$('.tools');tools.replaceChildren();let today=btn(tools,'◎',()=>go(n,iso(new Date())));today.title='Сегодня';today.setAttribute('aria-label','Сегодня')
-let draw=btn(tools,'',()=>go('day'));draw.innerHTML=pen;draw.setAttribute('aria-label','Открыть лист дня')
-let add=document.createElement('b');add.textContent='+';tools.append(add);action(add,()=>item(),'Добавить запись')
+const tools=$('.tools');tools.replaceChildren()
+function tool(label,path,fn){
+ const button=btn(tools,'',fn)
+ button.innerHTML=icon(path);button.title=label;button.setAttribute('aria-label',label)
+}
+tool('Сегодня','M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4M17 3v4M3 10h18M8 15l3 3 5-5',()=>go(n,iso(new Date())))
+tool('Рисовать в листе дня','M10 15l1-4L19 3q1-1 2 0l1 1q1 1 0 2l-8 8zM17 5l3 3M7 15c-8 2-6 7 0 5s9-4 14-1',()=>{
+ if(n==='day')$('.paper').scrollIntoView({block:'center'})
+ else go('day')
+})
+tool('Добавить запись','M5 12h14M12 5v14',()=>item())
 function render(){
 if(n==='week'){
 all('.week article:not(.note)').forEach((a,i)=>{
@@ -237,7 +258,11 @@ let list=d.items.filter(x=>!!x.time===!!i);if(i)list.sort((a,b)=>a.time.localeCo
 let stack=document.createElement('div');stack.className='stack';col.firstElementChild.after(stack)
 let link=col.querySelector('.link')
 if(!i)link.textContent=list.filter(x=>x.done).length+' из '+list.length
-else if(n==='home')action(link,()=>go('day'),'Открыть день')
+else if(n==='home'){
+ link.classList.add('open-day')
+ link.innerHTML='Открыть день'+icon('M5 12h13m-5-5 5 5-5 5')
+ action(link,()=>go('day'),'Открыть день')
+}
 else link.textContent=''
 list.forEach(x=>{let line=document.createElement('div');line.className='task'+(x.done?' done':'');let mark=document.createElement(i?'time':'em');mark.textContent=i?x.time:x.done?'✓':'';action(mark,()=>{x.done=!x.done;save();render()},'Отметить '+x.text);let text=document.createElement('span');text.textContent=x.text;action(text,()=>item(x),x.text);line.append(mark,text);stack.append(line)
  if(reveal===x){
