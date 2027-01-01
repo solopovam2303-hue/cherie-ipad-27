@@ -429,6 +429,16 @@ button.heart:hover:not(:disabled){background:#f4cbd2}
 dialog form>p{margin:14rem 0}
 .finance .expenses{margin-bottom:0}
 @media(orientation:portrait){.reserve>.row{align-items:flex-start;flex-direction:column;gap:6rem}.fundNumbers small{display:block;min-height:36rem}.vaultActions{gap:4rem}.reserve{padding-inline:16rem}}
+.swipe .moneyRow{position:relative;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;background:#fffaf4;transition:transform .18s ease-out}
+.finance .swipe .moneyRow{background:#fcf0ed}
+.finance .swipe:not(:last-child) .moneyRow{border-bottom:var(--l)}
+.exposed .moneyRow{transform:translateX(calc(-1 * var(--distance)))}
+body:has(.finance) :is(main button,main [tabindex],summary,dialog button,dialog input,dialog select,dialog textarea):focus,
+dialog .editor-head button.close:focus{outline:none;box-shadow:none}
+body:has(.finance) :is(main button,main [tabindex],summary,dialog button,dialog input,dialog select,dialog textarea):focus-visible,
+dialog .editor-head button.close:focus-visible{background-color:#f8dce0;color:#652139}
+dialog .editor-head button.close{border:none;outline:none}
+body:has(.finance) :is(main,dialog) *{-webkit-tap-highlight-color:transparent}
 .paper .bar{gap:4rem;flex-wrap:wrap;min-height:64rem;height:auto;padding-block:6rem}
 .paper .bar button{font-size:15rem;min-height:40rem;padding-inline:8rem}
 .drawingSheet{position:relative;flex:1;min-height:0;overflow:hidden}
@@ -576,19 +586,22 @@ function closeSwipe(){
  opened.classList.remove('exposed');opened=null
 }
 document.addEventListener('pointerdown',e=>{if(opened&&!opened.contains(e.target))closeSwipe()},true)
-function swipeRow(parent,line,x){
+function swipeRow(parent,line,x,source,validate){
  const wrap=document.createElement('div')
  wrap.className='swipe'
  const remove=btn(wrap,'',()=>{
-  const list=locate(x)?.list;if(!list)return
+  const list=source?source():locate(x)?.list;if(!list)return
   const index=list.indexOf(x)
   if(index<0)return
+  if(validate&&!validate(list.filter(item=>item!==x)))return
   closeSwipe();list.splice(index,1);save();render()
   clearTimeout(undoTimer);$('.undo')?.remove()
   const notice=document.createElement('div')
   notice.className='undo';notice.setAttribute('role','status');notice.textContent='Запись удалена'
   btn(notice,'Вернуть',()=>{
-   list.splice(index,0,x);save();notice.remove();render()
+   const target=source?source():list
+   if(validate&&!validate([...target,x]))return
+   target.splice(index,0,x);save();notice.remove();render()
   })
   document.body.append(notice)
   undoTimer=setTimeout(()=>notice.remove(),6500)
@@ -1311,7 +1324,7 @@ function budget(month){
   const line=document.createElement('div');line.className='moneyRow';line.innerHTML='<div></div><small></small><div></div>'
   line.firstChild.textContent=x.category+(x.memo?' · '+x.memo:'');line.children[1].textContent=pretty(x.when)
   line.lastChild.textContent=(x.kind==='in'?'+ ':'− ')+rub(x.amount)
-  action(line,()=>transaction(x),'Изменить запись '+x.category);(x.kind==='in'?receipts:log).append(line)
+  action(line,()=>transaction(x),'Изменить запись '+x.category);swipeRow(x.kind==='in'?receipts:log,line,x,()=>db.cash)
  }
  function addAction(el,label){
   el.innerHTML=icon('M2 12H22M12 2V22')
@@ -1329,6 +1342,7 @@ function budget(month){
  main.append(content)
  reservePanel(month,income-out)
 }
+let reserveExpanded=false
 function reservePanel(month,net){
  const fund=db.reserve??={opening:0,entries:[]}
  const delta=entry=>entry.kind==='take'?-entry.amount:entry.amount
@@ -1351,6 +1365,7 @@ function reservePanel(month,net){
   block.innerHTML='<small>'+label+'</small><p>'+rub(value)+'</p>';numbers.append(block)
  }
  const history=content.querySelector('details')
+ history.open=reserveExpanded;history.ontoggle=()=>{if(history.isConnected)reserveExpanded=history.open}
  function valid(opening,entries){
   let amount=opening
   for(const entry of sorted(entries)){
@@ -1400,7 +1415,7 @@ function reservePanel(month,net){
   line.firstChild.textContent=(entry.kind==='take'?'Снятие':'Пополнение')+(entry.memo?' · '+entry.memo:'')
   line.children[1].textContent=fmt(entry.when,{day:'numeric',month:'short',year:'numeric'})
   line.lastChild.textContent=(entry.kind==='take'?'− ':'+ ')+rub(entry.amount)
-  action(line,()=>movement(entry.kind,entry),'Изменить запись за '+pretty(entry.when));history.append(line)
+  action(line,()=>movement(entry.kind,entry),'Изменить запись за '+pretty(entry.when));swipeRow(history,line,entry,()=>fund.entries,entries=>valid(fund.opening,entries))
  }
 }
 
