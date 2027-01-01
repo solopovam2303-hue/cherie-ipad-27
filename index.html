@@ -639,7 +639,7 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 let s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-const version='&v=18'
+const version='&v=19'
 function go(v,t=s,draw=false){
  db.selected=t;save()
  const target='?'+v+version+(draw?'&draw':'')+($('.fold')?'#mini':'#full')
@@ -2007,6 +2007,19 @@ function inkPanel(paper,bar,c,sheet,model,board,insert,grow=()=>{}){
  const ctx=c.getContext('2d')
  paper.classList.add('inkPanel')
  c.classList.add('inkSurface')
+ // iPadOS also reports a desktop user agent in Safari.
+ const pencilOnly=/iPad/i.test(navigator.userAgent)||(/Mac/i.test(navigator.platform+' '+navigator.userAgent)&&navigator.maxTouchPoints>1&&!/iPhone|iPod/.test(navigator.userAgent))
+ if(pencilOnly){
+  c.style.touchAction='pan-y pinch-zoom'
+  // Keep native scrolling for fingers. Cancel Safari's pan only for stylus contact.
+  const penContact=e=>{
+   if(e.cancelable&&Array.from(e.changedTouches).some(t=>t.touchType==='stylus'||(!t.touchType&&gesture?.pen)))e.preventDefault()
+  }
+  for(const name of ['touchstart','touchmove'])c.addEventListener(name,penContact,{passive:false,signal})
+  c.addEventListener('click',e=>{
+   if(active===4&&e.pointerType!=='pen'&&!document.querySelector('dialog[open]'))typeAt(point(e))
+  },{signal})
+ }
 const colors=['#87263E','#D68E9F','#67463F','#383638','#91A38A','#ADA0CB','#90B4D1','#F1D99B']
 const icons=['M3 21l3-10 9-7 5 5-7 9zM3 21l6-6M11 7l6 6M16 5l2-2 3 3-2 2','M4 16L15 3l6 6-12 11zM5 17l-2 4h6M10 9l6 6','M3 14L14 3l7 7-11 11H9zM8 9l7 7M10 21h11','M21 12V6Q21 3 18 3H6Q3 3 3 6V18Q3 21 6 21H12L21 12H15Q12 12 12 15V21M8 8h.1M14 8h.1M7 12q2 2 3 1']
 const shades=['Винный','Розовый','Кофейный','Графит','Шалфей','Сирень','Голубой','Сливочный']
@@ -2251,11 +2264,12 @@ function segment(a,b,fn){
 }
 c.onpointerdown=e=>{
  if(active===5||gesture||e.button!==0)return
+ if(pencilOnly&&e.pointerType!=='pen')return
  dismiss()
  const p=point(e)
  if(active===4){typeAt(p);return}
  c.setPointerCapture(e.pointerId)
- gesture={id:e.pointerId,start:p,last:p,source:lines,move:active===3&&inside(p,box,12)}
+ gesture={id:e.pointerId,pen:e.pointerType==='pen',start:p,last:p,source:lines,move:active===3&&inside(p,box,12)}
  if(active<2){const [x,y]=norm(...p);lines=[...lines,{...stroke(),points:[[x,y],[x+.0001,y]]}]}
  if(active===2)eraseAt(p,db.wholeStroke)
  if(active===3&&!gesture.move){clearSelection();poly=[p]}
