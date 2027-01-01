@@ -718,6 +718,45 @@ body .undo{bottom:calc(var(--dock) + 10px)}
 .compactPage .inkPanel .colors{gap:4rem}
 .compactPage .inkPanel .eraseMenu{left:2%;max-width:96%}
 }
+@media(max-width:700px){
+.compactPage .calendar .grid{margin-top:14rem;border-left:0}
+.compactPage .grid small{border-right:none;font:400 11rem m;padding:9rem 0}
+.compactPage .calendar .cell{min-height:clamp(39rem,10.6vw,48rem);padding:4rem 0 2rem;border-right:none;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;column-gap:3rem;background:transparent;font:400 15rem/1.2 m;position:relative;isolation:isolate}
+.calendar .cell.selected:before{content:'';position:absolute;inset:2rem max(1rem,50% - 19rem);border-radius:10rem;background:#f8d7dc;z-index:-1}
+.calendar .cell.muted{color:#ae9c98}
+.calendar .cell>div:first-child{width:100%;margin:0;justify-content:center;padding-bottom:7rem}
+.calendar .cell sup{display:none}
+.calendar .cell .entry{width:4rem;height:4rem;font-size:0;background:var(--tone);border:none;padding:0;border-radius:50%;margin:-5rem 0 0}
+.calendar .summary{grid-template-columns:minmax(0,1fr);margin:28rem 0 0;gap:26rem}
+.calendar .summary h2{font:400 15rem m;letter-spacing:.3rem}
+.calendar .summary section>.row{margin-bottom:12rem}
+.calendar .summary .detail{font-size:14rem;min-height:44rem;line-height:1.55;padding-block:11rem;border-bottom:var(--l)}
+.calendar .summary section>button[type=button]{font-size:14rem;min-height:44rem;padding-right:4rem}
+.calendar .summary .swipe button.trash{margin:0;padding:0}
+.calendar .summary .note{padding:16rem;border-radius:9rem;min-height:94rem}
+.calendar .summary .note small{font-size:12rem}
+.annual .yearSwitch{gap:4rem;font:400 18rem m}
+.annual .yearSwitch button{display:grid;place-items:center;min-height:36rem;min-width:36rem;padding:0}
+.annual .yearSwitch svg{width:16rem;height:16rem}
+.annual .intention{grid-template-columns:minmax(0,42fr) minmax(0,58fr);padding:14rem;gap:10rem;position:relative;border-radius:8rem;margin-top:20rem;min-height:88rem}
+.annual .intention small{font-size:11rem}
+.annual .intention p{font-size:clamp(20rem,6.1vw,25rem);margin:6rem 0 0}
+.annual .intention span{font-size:14rem;padding:8rem 10rem}
+.annual .intention svg{position:absolute;right:7rem;top:8rem;width:14rem;height:14rem}
+.annual h2,.annual .yearEnd summary{font:400 15rem/1.4 m;letter-spacing:.5rem;margin:28rem 0 12rem}
+.annual .quarters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.annual .quarters>div{min-height:78rem;padding:3rem 10rem 8rem}
+.annual .quarters button{padding:4rem 0;font-size:14rem;min-height:33rem}
+.annual .quarters .addQuarter{font-size:12rem;min-height:37rem}
+.annual .addQuarter:after{margin-left:2rem;font-size:14rem}
+.annual .yearBody{grid-template-columns:minmax(0,1fr);gap:0}
+.annual .yearBody section>button,.annual .yearLeft section>div button{font-size:14rem}
+.annual .yearLeft section>div button{gap:8rem;padding:7rem 0 11rem}
+.annual .yearLeft .meter{height:4rem}
+.annual .yearPhotos{grid-template-columns:repeat(2,minmax(0,1fr));gap:22rem 14rem;padding:10rem 6rem}
+.annual .yearPhotos button{font-size:14rem;min-width:0}
+.annual .yearEnd textarea{font-size:16px}
+}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -735,7 +774,7 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 let s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-const version='&v=21'
+const version='&v=23'
 function go(v,t=s,draw=false){
  db.selected=t;save()
  const target='?'+v+version+(draw?'&draw':'')+($('.fold')?'#mini':'#full')
@@ -2438,7 +2477,7 @@ return ()=>{selectTool(0);dismiss();paper.scrollIntoView({block:'start'})}
 
 for(const link of all('nav a[href]'))link.search+=version
 const mobileTabs=['home','week','day','month']
-const compactPages=mobileTabs.slice(0,3)
+const compactPages=[...mobileTabs,'year']
 if(compactPages.includes(n))document.documentElement.classList.add('compactPage')
 const phoneTop=document.createElement('div')
 phoneTop.className='phoneTop'
