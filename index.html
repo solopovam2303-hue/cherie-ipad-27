@@ -7,7 +7,7 @@ header,nav,.row,a,.task,.tools{display:flex;align-items:center}header,.row{justi
 main{padding:0 50rem}h1,h2,p{margin:0}h1,h2{font:normal 59rem Georgia;letter-spacing:-2.8rem}h2{font-size:30rem;letter-spacing:-1rem}small{font:650 12rem m;letter-spacing:1.6rem;text-transform:uppercase;color:#62676c}i{color:var(--b)}.hero{position:relative;height:242rem;padding-top:51rem}.hero h1{margin:15rem 0}.hero canvas{position:absolute;right:-50rem;top:0;width:1194rem;height:100%;z-index:-1}.cols{display:grid;grid-template-columns:1fr 1fr;gap:72rem;margin-top:38rem}.task{height:56rem;border-bottom:var(--l);gap:14rem}.task em{border:1.4rem solid #aaa;width:21rem;height:21rem;border-radius:50%;display:grid;place-items:center;color:white;font:14rem m}.task.done em{background:var(--b);border:0}.done span{text-decoration:line-through;color:#868883}.task time{width:58rem;font-variant-numeric:tabular-nums;color:var(--b)}.task label{margin-left:auto;font-size:13rem;color:#787975}.row+h2,.row+.task{margin-top:12rem}.link{color:var(--b);font-size:14rem}.note{margin-top:30rem;position:relative;background:radial-gradient(#cbcaca .75rem,transparent 1rem) 0 0/19rem 19rem,#f2f1e9;padding:20rem 25rem;height:160rem;border-radius:8rem}.ink{font:59rem h,cursive;color:var(--b);transform:rotate(-3deg);margin:14rem 0}.flower{position:absolute;right:26rem;bottom:15rem;width:83rem;height:96rem;color:var(--b);stroke-width:2}.habit{margin-top:32rem}.habit .row{margin-bottom:18rem}.habit span{display:inline-block;width:25rem;height:25rem;border-radius:100%;border:var(--l);margin-left:10rem;text-align:center;font-size:16rem;color:white}.habit .yes{background:var(--b)}
 </style>
 <body><script>
-const n=["home","week","day","month","projects","goals","habits","budget"].includes(location.search.slice(1).split("&")[0])?location.search.slice(1).split("&")[0]:"home",icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',pen=icon('M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4'),row=(a,b)=>'<div class="row">'+a+'<div class="link">'+b+'</div></div>',title=(a,b)=>row('<h2>'+a+'</h2>',b),tasks=(list)=>list.map(t=>{let [a,b,c='']=t.split('|');return '<div class="task '+(a=='x'?'done':'')+'">'+(a.length>1?'<time>'+a+'</time>':'<em>'+(a?'✓':'')+'</em>')+'<span>'+b+'</span><label>'+c+'</label></div>'}).join('')
+const n=["home","week","day","month","projects","goals","habits","budget","wishlist"].includes(location.search.slice(1).split("&")[0])?location.search.slice(1).split("&")[0]:"home",icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',pen=icon('M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4'),row=(a,b)=>'<div class="row">'+a+'<div class="link">'+b+'</div></div>',title=(a,b)=>row('<h2>'+a+'</h2>',b),tasks=(list)=>list.map(t=>{let [a,b,c='']=t.split('|');return '<div class="task '+(a=='x'?'done':'')+'">'+(a.length>1?'<time>'+a+'</time>':'<em>'+(a?'✓':'')+'</em>')+'<span>'+b+'</span><label>'+c+'</label></div>'}).join('')
 const top3=tasks(['x|Собрать мудборд для «Флоры»','|Нарисовать эскизы упаковки','|Выбрать фотографии для печати']),events=tasks(['11:00|Обсудить концепцию с Аней|30 мин','14:00|Эскизы для «Флоры»|2 ч','18:30|Йога в студии|1 ч']),flower='<svg class="flower" viewBox="0 0 90 110"><path d="M37 106Q56 65 44 38Q21 15 34 8Q46 1 46 33Q62 -4 71 11Q75 21 50 36Q88 18 84 36Q81 47 51 41Q80 57 65 63Q57 67 46 44Q46 74 31 68Q22 64 41 43Q4 64 6 45Q5 36 38 38Q4 30 14 17Q21 10 43 37M44 84Q14 61 12 73Q20 89 43 87Q68 64 79 71Q72 82 44 88"/></svg>'
 document.body.innerHTML='<header><strong>CHÉRIE</strong><nav>'+['Главная','Неделя','День','Проекты','Дневник','Ещё ⌄'].map((t,j)=>'<a '+(j<3?'href="?'+['home','week','day'][j]+'"':'')+' class="'+(n==['home','week','day'][j]?'on':'')+'">'+t+'</a>').join('')+'</nav><div class="tools">'+icon('M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0')+pen+'<b>+</b></div></header><main></main>'
 let main=document.querySelector('main')
@@ -511,6 +511,54 @@ dialog.library{width:574rem;padding:25rem 32rem;outline:none}
 @container(max-width:465rem){.paper .bar .tool span:first-of-type{display:none}.paper .bar .tool{padding:5rem}}
 @container(min-width:465rem) and (max-width:555rem){.paper .bar .tool{padding-inline:3rem;gap:3rem;font-size:13rem}}
 .paper .bar button:last-child svg path{stroke-width:4}
+header nav a[href],.fold header nav a[href]{height:clamp(34rem,5.55dvh,54rem);margin-block:0}
+header nav{max-height:calc(100dvh - 180rem);overflow-y:auto;scrollbar-width:none}
+.fold header nav{max-height:calc(100dvh - 96rem)}
+.wishNav,.boards,.views,.wishExtras,.wishFoot,.wishCheck{display:flex;align-items:center;gap:6rem}
+.wishNav{justify-content:space-between;margin:16rem 0 6rem;flex-wrap:wrap}
+.boards{flex-wrap:wrap}
+.wishes button[aria-pressed=true]{background:#f9dfe1}
+.wishes .wishNav button,.wishExtras button{font:400 15rem m;min-height:40rem;color:#502934}
+.views{border:var(--l);border-radius:8rem;margin-left:auto}
+.wishExtras{justify-content:flex-end;margin-bottom:8rem}
+.wishExtras button:disabled{opacity:.45}
+.wall{position:relative;container-type:inline-size;background:radial-gradient(#e7cbc7 .85rem,transparent 1rem) 0 0/19rem 19rem}
+.wishCard,.wishSticker{position:absolute;background:#fffdf9;box-shadow:0 4rem 14rem #52233121;border:1rem solid #f4e9e3;padding:1cqw;overflow-wrap:anywhere}
+.wishes button.wishOpen{display:block;width:100%;text-align:left;padding:0;color:#3e2525;font:400 clamp(14px,1.9cqw,20px)/1.3 m;background:none}
+.wishOpen img,.dream{display:block;width:100%;aspect-ratio:1.16;object-fit:cover;background:#fbe2e2}
+.dream{display:grid;place-items:center;background:repeating-linear-gradient(90deg,#f9e3df 0 2cqw,#f8d5d7 2cqw 4cqw)}
+.dream svg{width:26%;height:auto;color:#993044;stroke-width:1}
+.wishOpen span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:1cqw}
+.wishFoot{justify-content:space-between;font:400 clamp(11px,1.45cqw,16px) m;flex-wrap:wrap}
+.wishFoot button,.wishFoot a{padding:4rem;color:var(--b);text-decoration:none}
+.wishes button.grip,.wishes button.adjust{position:absolute;top:1.4cqw;display:grid;place-items:center;background:#fffcf2dc;width:clamp(32px,4cqw,44px);height:clamp(32px,4cqw,44px);padding:0}
+.wishes button.grip{left:1.4cqw;touch-action:none;cursor:grab}
+.grip svg{width:18rem;height:18rem}
+.wishes button.adjust{right:1.4cqw}
+.wishOpen .fulfilled{position:absolute;top:48%;left:1.5cqw;background:#e0e9ce;border-radius:20rem;padding:5rem 10rem;font-size:14rem}
+.tiled{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(195px,29%)),1fr));gap:18rem;background:none;margin-top:18rem}
+.tiled .wishCard{position:relative;transform:none}
+.wishes button.wishEmpty{display:grid;place-items:center;gap:12rem;margin:auto;padding:7cqw 4cqw;background:#fff6f0;border:1rem dashed #d7a09d;grid-column:1/-1}
+.wall:not(.tiled) .wishEmpty{position:absolute;inset:10cqw 18% auto}
+.wishEmpty svg{width:74rem;height:74rem}
+.wishes .wishMore{display:block;margin:20rem auto}
+.wishCheck input{width:20rem;height:20rem;accent-color:var(--b)}
+.wishKit{display:grid;grid-template-columns:repeat(4,1fr)}
+.wishKit svg,.wishSticker svg.decal{width:100%;height:auto}
+.wishSticker{background:none;border:none;box-shadow:none;padding:0;z-index:2}
+.wishSticker button.grip,.wishSticker button.adjust{top:-12rem;width:30rem;height:30rem;opacity:.8}
+.wishSticker button.grip{left:-10rem}.wishSticker button.adjust{right:-10rem}
+.wall svg.wishInk{width:100%;height:100%;position:absolute;inset:0;stroke:#87263e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none;pointer-events:none;z-index:6}
+.wall svg.drawing{touch-action:none;pointer-events:all}
+.wishes button:hover{filter:brightness(.96)}
+main.wishes{container-type:inline-size}
+.wishes .wishOpen{height:auto}
+.wishExtras{position:sticky;top:0;background:#fffaf4;z-index:9}
+
+.wishOpen img{height:auto}
+.wishCard .wishFoot{min-height:3cqw}
+.wishExtras.editing{padding-right:clamp(34px,6vw,64px)}
+.wall svg.drawing{clip-path:inset(0 5% 0 0)}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -528,7 +576,7 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 let s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-const version='&v=15'
+const version='&v=16'
 function go(v,t=s,draw=false){
  db.selected=t;save()
  const target='?'+v+version+(draw?'&draw':'')+($('.fold')?'#mini':'#full')
@@ -589,7 +637,7 @@ tool('Рисовать в листе дня','M10 15l1-4L19 3q1-1 2 0l1 1q1 1 0 
  if(n==='day')startDrawing()
  else go('day',s,true)
 })
-tool('Добавить запись','M5 12h14M12 5v14',()=>n==='habits'?habitForm():n==='budget'?transaction():item())
+tool('Добавить запись','M5 12h14M12 5v14',()=>n==='wishlist'?wishForm():n==='habits'?habitForm():n==='budget'?transaction():item())
 let opened=null,undoTimer
 function closeSwipe(){
  if(!opened)return
@@ -873,6 +921,7 @@ function removal(form,obj,kind){
    if(goal){
     copy.goals=copy.goals.filter(g=>g.id!==obj.id)
     delete copy.goalId
+    for(const wish of copy.wishes||[])if(wish.goal===obj.id)wish.goal=''
     for(const h of copy.routines||[])if(h.goal===obj.id)h.goal=''
    }else{
     copy.projects=copy.projects.filter(p=>p.id!==obj.id)
@@ -1009,6 +1058,10 @@ function goalPanel(panel,g){
  cover.querySelector('small').textContent=g.area+'　/　'+(g.deadline?'до '+fmt(g.deadline,{day:'numeric',month:'long',year:'numeric'}):'Без срока')+'　✎'
  cover.querySelector('h2').textContent=g.name;cover.querySelector('p').textContent=g.why||''
  action(cover,()=>editGoal(g),'Изменить цель')
+ for(const wish of db.wishes||[])if(wish.goal===g.id){
+  const link=btn(panel,'♡ '+wish.name,()=>{db.board='all';db.showWish=wish.id;go('wishlist')})
+  cover.after(link)
+ }
  $('.outcome h3').textContent=g.mode==='tasks'?'Выполнено задач':g.unit||(g.mode==='money'?'Накоплено':'Результат')
  $('.outcome span').textContent=value.toLocaleString('ru')+' из '+target.toLocaleString('ru')
  $('.outcome .meter div').style.width=pct+'%'
@@ -1436,8 +1489,253 @@ function reservePanel(month,net){
  }
 }
 
+const wine='#96233f',pink='#f5b5c2',green='#859368',cream='#fff0ce'
+function decal(i){
+const p=(d,fill='none',stroke=wine,w=2)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const arts=[
+()=>p('M28 66Q55 43 53 10Q54 41 74 61','none','#586340',3)+p('M53 12Q22 4 14 29Q39 34 53 12M53 12Q83 8 88 34Q66 34 53 12',green,'none')+circle(27,71,20,wine)+circle(74,68,19,'#c43c51')+p('M14 68q1-7 9-9M62 65q3-8 9-8','none','#ffddda',4),
+()=>p('M49 42Q28 4 15 21Q-1 48 46 45Q28 53 19 85L31 78L36 89Q38 62 51 48Q65 62 67 88L74 79L86 83Q77 54 56 44Q101 52 86 21Q74 2 49 42Z',pink)+p('M49 42Q22 44 20 29Q26 23 49 42M51 42Q82 42 82 29Q74 23 51 42',wine)+circle(50,43,9,'#d2657c'),
+()=>p('M50 89Q-6 55 11 25Q29 3 50 32Q72 0 91 28Q103 54 50 89',wine)+p('M21 36Q21 27 30 26','none',pink,4),
+()=>p('M12 43H76Q79 80 46 82Q14 79 12 43M76 46Q105 41 81 65L70 68',pink)+p('M9 85Q50 94 87 85M32 34Q40 26 33 19M50 33Q59 23 50 12','none',wine,3)+p('M43 69Q27 53 44 57Q59 52 43 69',wine),
+()=>p('M50 4Q54 47 94 49Q54 54 50 96Q43 54 6 49Q44 46 50 4',cream,'#b67e33')+p('M78 4L82 15L93 18L82 21L78 32L74 21L64 18L74 15Z','#e7ac52','none'),
+()=>Array.from({length:8},(_,k)=>'<ellipse cx="50" cy="27" rx="12" ry="22" transform="rotate('+45*k+' 50 50)" fill="'+pink+'" stroke="#b9596e" stroke-width="1.2"/>').join('')+circle(50,50,13,'#edae45'),
+()=>p('M20 20H80L71 91H29Z','#bac58b','#667045')+p('M19 19Q50 7 81 19Q51 31 19 19','#8d9f59','#667045')+p('M52 39L65 4','none','#495931',5)+p('M30 29L36 76','none','#fff7cc',4),
+()=>p('M9 24H92V80H9Z','#ffe3dc')+p('M9 24L50 57L92 24M9 80L40 50M92 80L60 50')+circle(50,55,11,wine)+circle(50,55,6,'#cf687a'),
+()=>p('M49 90C27 86 0 29 28 24Q49 15 73 24C101 32 68 90 49 90','#dc5567')+p('M48 22Q28 3 19 14L33 23L18 36L40 30L50 44L57 29L80 34L66 22L74 9L54 19L47 4Z',green,'#637848')+p('M31 44l1 3M43 52l1 3M65 45l-1 3M55 58l-1 3M44 70l1 3','none',cream,3),
+()=>p('M10 28H89V77H10Z',cream)+p('M10 33L24 25H45L50 33H89V77H10Z',pink)+circle(52,55,20,wine)+circle(52,55,13,'#ffded7')+circle(48,50,5,'white')+circle(79,41,3,wine),
+()=>p('M12 12H88V66L65 88H12Z','#fae2ac','#d69860')+p('M65 88V66H88M24 36H76M24 47H76M24 58H56','none','#ac7053')+p('M34 6H69V21H34Z',pink,'none'),
+()=>p('M17 76L72 11L89 25L33 89L9 95Z',pink)+p('M17 76L33 89L9 95Z',cream)+p('M25 82L78 19M65 20L82 33')+p('M9 95L13 85L19 92Z',wine)
+]
+return '<svg class="decal" viewBox="0 0 100 100">'+arts[i]()+'</svg>'
+}
+const wishNav=document.createElement('a')
+wishNav.innerHTML=icon('M12 21L3 12C-3 5 7 -1 12 6C17 -1 27 5 21 12Z')+'Вишлист'
+wishNav.href='?wishlist'+(document.body.classList.contains('fold')?'#mini':'#full')
+wishNav.title='Вишлист';wishNav.setAttribute('aria-label','Вишлист')
+cashNav.before(wishNav)
+db.boards??=['Путешествия','Дом','Покупки','Впечатления'].map((name,i)=>({name,id:'b'+i}))
+db.board??='all';db.wishes??=[];db.art??={}
+let wishURLs=[],drawing=false
+function boardForm(){
+ const f=pop('Новая доска','<label>Название<input name="boardName" maxlength="36" required></label>',f=>{
+  const name=f.boardName.value.trim()
+  if(!name||['Все желания',...db.boards.map(b=>b.name)].some(t=>t.toLowerCase()===name.toLowerCase())){alert('Выбери другое название');return false}
+  db.board=crypto.randomUUID();db.boards.push({name,id:db.board})
+ })
+ f.boardName.focus()
+}
+async function wishPhoto(file){
+ const img=new Image(),url=URL.createObjectURL(file)
+ try{
+  img.src=url;await img.decode()
+  const scale=Math.min(1,1500/Math.max(img.width,img.height)),canvas=document.createElement('canvas')
+  canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale))
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
+  const blob=await new Promise(r=>canvas.toBlob(r,'image/webp',.88))
+  if(!blob)throw Error()
+  const id=crypto.randomUUID();await images('readwrite',store=>store.put(blob,id));return id
+ }finally{URL.revokeObjectURL(url)}
+}
+function wishForm(old){
+ const f=pop(old?'Моё желание':'Новое желание',`
+ <label>Название<input name="caption" required maxlength="80"></label>
+ <label>Фото<input type="file" name="picture" accept="image/*"></label>
+ <div class="taskFields"><label>Доска<select name="board"></select></label><label>Цена, ₽<input name="price" type="number" step=".01" min="0"></label></div>
+ <label>Ссылка<input type="url" name="site" placeholder="https://" pattern="https?://.+"></label>
+ <label>Цель<select name="targetGoal"></select></label>
+ <label class="wishCheck"><input type="checkbox" name="fulfilled"> Исполнилось</label>
+ <p role="alert"></p>`,()=>false)
+ const dialog=f.closest('dialog'),submit=f.querySelector('[type=submit]')
+ f.board.add(new Option('Без доски','all'))
+ for(const b of db.boards)f.board.add(new Option(b.name,b.id))
+ f.targetGoal.add(new Option('Без цели',''));f.targetGoal.add(new Option('＋ Создать цель из желания','new'))
+ for(const g of db.goals)f.targetGoal.add(new Option(g.name,g.id))
+ f.caption.value=old?.name||'';f.price.value=old?.price||'';f.site.value=old?.site||''
+ f.fulfilled.checked=!!old?.done;f.board.value=old?.board||db.board;f.targetGoal.value=old?.goal||''
+ if(old){
+  if(old.photo)f.picture.parentElement.insertAdjacentHTML('afterend','<label class="wishCheck"><input type="checkbox" name="forget"> Убрать фото</label>')
+  btn(f.querySelector('.row'),'Удалить',()=>{
+   if(!confirm('Удалить желание? Связанная цель останется.'))return
+   const before=db.wishes;db.wishes=before.filter(w=>w!==old)
+   try{localStorage.setItem(key,JSON.stringify(db))}catch{db.wishes=before;warn();return}
+   if(old.photo)removePhoto(old.photo)
+   dialog.close();render()
+  })
+ }
+ function removePhoto(id){images('readwrite',store=>store.delete(id)).catch(()=>alert('Не удалось очистить файл фотографии'))}
+ f.onsubmit=async e=>{
+  e.preventDefault()
+  const name=f.caption.value.trim(),error=f.querySelector('[role=alert]')
+  if(!name){error.textContent='Введи название';return}
+  if(submit.disabled)return
+  submit.disabled=true;submit.textContent='Сохраняю…'
+  let fresh
+  try{
+   if(f.picture.files.length)fresh=await wishPhoto(f.picture.files[0])
+   if(!dialog.open){if(fresh)removePhoto(fresh);return}
+   const item={id:old?.id||crypto.randomUUID(),name,board:f.board.value,price:f.price.value,site:f.site.value,done:f.fulfilled.checked,goal:f.targetGoal.value,photo:fresh||(f.forget?.checked?'':old?.photo),positions:old?.positions||{}}
+   const next={...db,wishes:old?db.wishes.map(w=>w===old?item:w):[...db.wishes,item]}
+   if(item.goal==='new'){
+    item.goal=crypto.randomUUID()
+    next.goals=[{id:item.goal,name,area:'Вишлист',mode:+item.price?'money':'number',unit:+item.price?'Накоплено, ₽':'Выполнено',target:+item.price||1,value:0,projects:[],deadline:''},...db.goals]
+   }
+   if(db.board!=='all')next.board=item.board
+   localStorage.setItem(key,JSON.stringify(next));Object.assign(db,next)
+   if(old?.photo&&old.photo!==item.photo)removePhoto(old.photo)
+  }catch{
+   if(fresh)removePhoto(fresh)
+   error.textContent='Не удалось сохранить. Проверь формат фото и свободное место.'
+   submit.disabled=false;submit.textContent='Сохранить';return
+  }
+  dialog.close();db.showWish=old?.id||db.wishes.at(-1).id;render()
+ }
+}
+function renderWishes(){
+ const scroll=main.scrollTop
+ wishNav.className='on';main.className='tracking wishes'
+ wishURLs.forEach(u=>URL.revokeObjectURL(u));wishURLs=[]
+ main.innerHTML='<div class="head"><div><small>Личное　 /　 '+s.slice(0,4)+'</small><h1>Вишлист</h1></div></div><div class="wishNav"><div class="boards"></div><div class="views"></div></div><div class="wall"></div>'
+ btn($('.head'),'＋ Желание',()=>wishForm()).className='new'
+ const board=db.board,wall=$('.wall'),grid=db.wishGrid,art=db.art[board]??={marks:[],stickers:[]}
+ const items=db.wishes.filter(w=>board==='all'||w.board===board)
+ function update(){save();render()}
+ for(const b of [{id:'all',name:'Все желания'},...db.boards]){
+  const tab=btn($('.boards'),b.name,()=>{db.board=b.id;main.scrollTop=0;drawing=false;update()})
+  tab.setAttribute('aria-pressed',board===b.id)
+ }
+ btn($('.boards'),'＋ Доска',boardForm)
+ for(const [name,value] of [['Мудборд',false],['Сетка',true]])btn($('.views'),name,()=>{db.wishGrid=value;drawing=false;update()}).setAttribute('aria-pressed',!!grid===value)
+ wall.classList.toggle('tiled',!!grid)
+ let bottom=0
+ function place(el,pos){
+  Object.assign(el.style,{left:pos.x+'%',top:pos.y+'cqw',width:pos.w+'%',transform:'rotate('+pos.a+'deg)'})
+ }
+ function grow(){
+  bottom=Math.max(0,...items.map(w=>w.positions[board].y+w.positions[board].w+9),...art.stickers.map(o=>o.y+o.w),...art.marks.map(m=>m.end))
+  const height=Math.max(62,bottom+20)
+  wall.style.height=height+'cqw'
+  wall.querySelector('.wishInk')?.setAttribute('viewBox','0 0 1000 '+height*10)
+ }
+ function movable(el,pos,sticker){
+  place(el,pos)
+  const handle=btn(el,'',()=>{})
+  handle.className='grip';handle.innerHTML=icon('M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4')
+  handle.setAttribute('aria-label','Переместить')
+  let drag
+  handle.onpointerdown=e=>{
+   if(drag)return
+   handle.setPointerCapture(e.pointerId)
+   drag={x:e.clientX,y:e.clientY,scroll:main.scrollTop,...{left:pos.x,top:pos.y}}
+   el.style.zIndex=5
+  }
+  handle.onpointermove=e=>{
+   if(!drag)return
+   const scale=100/wall.clientWidth
+   if(e.clientY>innerHeight-65)main.scrollTop+=14
+   if(e.clientY<65)main.scrollTop-=14
+   pos.x=Math.max(1,Math.min(99-pos.w,drag.left+(e.clientX-drag.x)*scale))
+   pos.y=Math.max(2,drag.top+(e.clientY-drag.y+main.scrollTop-drag.scroll)*scale)
+   place(el,pos);grow()
+  }
+  handle.onlostpointercapture=()=>{drag=null;el.style.zIndex='';save()}
+  const adjust=btn(el,'⋯',()=>{
+   const before={...pos}
+   const f=pop('На доске','<label>Размер<input name="scale" type="range" min="'+(sticker?6:20)+'" max="'+(sticker?30:60)+'"></label><label>Поворот<input name="angle" type="range" min="-18" max="18"></label>',()=>{Object.assign(before,pos)})
+   f.scale.value=pos.w;f.angle.value=pos.a
+   f.oninput=()=>{pos.w=+f.scale.value;pos.a=+f.angle.value;pos.x=Math.min(before.x,99-pos.w);place(el,pos);grow()}
+   f.closest('dialog').addEventListener('close',()=>{Object.assign(pos,before);place(el,pos);grow()})
+   if(sticker)btn(f.querySelector('.row'),'Удалить',()=>{art.stickers.splice(art.stickers.indexOf(pos),1);f.closest('dialog').close();update()})
+  })
+  adjust.className='adjust';adjust.setAttribute('aria-label','Размер и поворот')
+ }
+ let placed=false,slot=0
+ for(const [i,w] of items.entries()){
+  const el=document.createElement('div');el.className='wishCard';wall.append(el)
+  const open=btn(el,'',()=>wishForm(w));open.className='wishOpen'
+  const img=document.createElement('img');img.alt=w.name;img.loading='lazy'
+  if(w.photo){
+   open.append(img)
+   images('readonly',store=>store.get(w.photo)).then(blob=>{
+    if(!blob||!img.isConnected)return
+    img.src=URL.createObjectURL(blob);wishURLs.push(img.src)
+   }).catch(()=>img.alt='Фото недоступно')
+  }else open.insertAdjacentHTML('beforeend','<div class="dream">'+icon('M12 21L3 12C-3 5 7 -1 12 6C17 -1 27 5 21 12Z')+'</div>')
+  const title=document.createElement('span');title.textContent=w.name;open.append(title)
+  const foot=document.createElement('div');foot.className='wishFoot';el.append(foot)
+  if(w.price)foot.append(Number(w.price).toLocaleString('ru')+' ₽')
+  const g=db.goals.find(v=>v.id===w.goal)
+  if(g)btn(foot,'◎ Цель',()=>openGoal(g))
+  if(w.site&&/^https?:\/\//i.test(w.site)){
+   const a=document.createElement('a');a.textContent='↗';a.href=w.site;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Открыть ссылку');foot.append(a)
+  }
+  if(w.done)open.insertAdjacentHTML('beforeend','<span class="fulfilled">✓ Исполнилось</span>')
+  if(!w.positions[board]){
+   let k=slot
+   while(items.some(v=>{const p=v.positions[board];return p&&Math.abs(p.x-(2+k%3*33))<30&&Math.abs(p.y-(4+Math.floor(k/3)*40))<p.w+8}))k++
+   w.positions[board]={x:2+k%3*33,y:4+Math.floor(k/3)*40+(k%3===1?2:0),w:29,a:[-3,2,-1,2,-2,3][i%6]}
+   slot=k+1;placed=true
+  }
+  if(!grid)movable(el,w.positions[board],false)
+  if(db.showWish===w.id)requestAnimationFrame(()=>el.scrollIntoView({block:'center'}))
+ }
+ if(db.showWish||placed){delete db.showWish;save()}
+ if(!grid){
+  const extras=document.createElement('div');extras.className='wishExtras';wall.before(extras)
+  extras.classList.toggle('editing',drawing)
+  
+  const draw=btn(extras,drawing?'Закончить рисунок':'Перо',()=>{drawing=!drawing;render()})
+  draw.setAttribute('aria-pressed',drawing)
+  btn(extras,'↶ Штрих',()=>{art.marks.pop();update()}).disabled=!art.marks.length
+  btn(extras,'Стикеры',()=>{
+   const f=pop('Стикеры','<div class="wishKit"></div>',()=>false)
+   f.querySelector('.row').remove()
+   for(let j=0;j<12;j++){
+    const b=btn(f.querySelector('.wishKit'),'',()=>{
+     art.stickers.push({x:43,y:Math.max(3,(innerHeight*.45-wall.getBoundingClientRect().top)*100/wall.clientWidth),w:15,a:0,id:j})
+     drawing=false;f.closest('dialog').close();update()
+    })
+    b.innerHTML=decal(j);b.setAttribute('aria-label','Стикер '+(j+1))
+   }
+  })
+  for(const st of art.stickers){
+   const el=document.createElement('div');el.className='wishSticker';wall.append(el);el.innerHTML=decal(st.id);movable(el,st,true)
+  }
+  grow()
+  const layer=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  layer.classList.add('wishInk');wall.append(layer)
+  layer.setAttribute('viewBox','0 0 1000 '+parseFloat(wall.style.height)*10)
+  layer.setAttribute('preserveAspectRatio','none')
+  function path(m){
+   const line=document.createElementNS(layer.namespaceURI,'polyline');line.setAttribute('points',m.points);layer.append(line);return line
+  }
+  art.marks.forEach(path)
+  if(drawing){
+   layer.classList.add('drawing')
+   let line,m
+   layer.onpointerdown=e=>{
+    if(!e.isPrimary)return
+    layer.setPointerCapture(e.pointerId);m={points:'',end:0};line=path(m);layer.onpointermove(e)
+   }
+   layer.onpointermove=e=>{
+    if(!line||!e.isPrimary)return
+    const r=wall.getBoundingClientRect(),x=Math.round((e.clientX-r.left)*1000/r.width),y=Math.round((e.clientY-r.top)*1000/r.width)
+    m.end=Math.max(m.end,y/10);m.points+=x+','+y+' ';line.setAttribute('points',m.points)
+   }
+   layer.onlostpointercapture=()=>{if(line){art.marks.push(m);line=null;update()}}
+  }
+ }
+ if(!items.length&&!drawing&&(grid||!art.stickers.length&&!art.marks.length)){
+  const empty=btn(wall,'',()=>wishForm())
+  empty.className='wishEmpty';empty.innerHTML=decal(0)+'<span>Добавить первое желание</span>'
+ }
+ btn(main,'＋ Ещё желание',()=>wishForm()).className='wishMore'
+ main.scrollTop=scroll
+}
+
 for(const link of all('nav a[href]'))link.search+=version
 function render(){
+if(n==='wishlist')return renderWishes()
 if(n==='habits'||n==='budget'){renderTracking();return}
 if(n==='goals'){renderGoals();return}
 if(n==='projects'){renderProjects();return}
@@ -1559,26 +1857,6 @@ function command(name,path,fn){
 command('Отменить','M4 10h10a6 6 0 0 1 0 12M9 5l-5 5 5 5',()=>{if(lines.length)redo.push(lines.pop());paint();save()})
 command('Повторить','M20 10H10a6 6 0 0 0 0 12M15 5l5 5-5 5',()=>{if(redo.length)lines.push(redo.pop());paint();save()})
 command('Очистить рисунок','M4 12h1M11 12h1M18 12h1',()=>{if(lines.length&&confirm('Очистить рисунок? Стикеры и текст останутся.')){lines.length=0;redo=[];paint();save()}})
-const wine='#96233f',pink='#f5b5c2',green='#859368',cream='#fff0ce'
-function decal(i){
-const p=(d,fill='none',stroke=wine,w=2)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
-const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
-const arts=[
-()=>p('M28 66Q55 43 53 10Q54 41 74 61','none','#586340',3)+p('M53 12Q22 4 14 29Q39 34 53 12M53 12Q83 8 88 34Q66 34 53 12',green,'none')+circle(27,71,20,wine)+circle(74,68,19,'#c43c51')+p('M14 68q1-7 9-9M62 65q3-8 9-8','none','#ffddda',4),
-()=>p('M49 42Q28 4 15 21Q-1 48 46 45Q28 53 19 85L31 78L36 89Q38 62 51 48Q65 62 67 88L74 79L86 83Q77 54 56 44Q101 52 86 21Q74 2 49 42Z',pink)+p('M49 42Q22 44 20 29Q26 23 49 42M51 42Q82 42 82 29Q74 23 51 42',wine)+circle(50,43,9,'#d2657c'),
-()=>p('M50 89Q-6 55 11 25Q29 3 50 32Q72 0 91 28Q103 54 50 89',wine)+p('M21 36Q21 27 30 26','none',pink,4),
-()=>p('M12 43H76Q79 80 46 82Q14 79 12 43M76 46Q105 41 81 65L70 68',pink)+p('M9 85Q50 94 87 85M32 34Q40 26 33 19M50 33Q59 23 50 12','none',wine,3)+p('M43 69Q27 53 44 57Q59 52 43 69',wine),
-()=>p('M50 4Q54 47 94 49Q54 54 50 96Q43 54 6 49Q44 46 50 4',cream,'#b67e33')+p('M78 4L82 15L93 18L82 21L78 32L74 21L64 18L74 15Z','#e7ac52','none'),
-()=>Array.from({length:8},(_,k)=>'<ellipse cx="50" cy="27" rx="12" ry="22" transform="rotate('+45*k+' 50 50)" fill="'+pink+'" stroke="#b9596e" stroke-width="1.2"/>').join('')+circle(50,50,13,'#edae45'),
-()=>p('M20 20H80L71 91H29Z','#bac58b','#667045')+p('M19 19Q50 7 81 19Q51 31 19 19','#8d9f59','#667045')+p('M52 39L65 4','none','#495931',5)+p('M30 29L36 76','none','#fff7cc',4),
-()=>p('M9 24H92V80H9Z','#ffe3dc')+p('M9 24L50 57L92 24M9 80L40 50M92 80L60 50')+circle(50,55,11,wine)+circle(50,55,6,'#cf687a'),
-()=>p('M49 90C27 86 0 29 28 24Q49 15 73 24C101 32 68 90 49 90','#dc5567')+p('M48 22Q28 3 19 14L33 23L18 36L40 30L50 44L57 29L80 34L66 22L74 9L54 19L47 4Z',green,'#637848')+p('M31 44l1 3M43 52l1 3M65 45l-1 3M55 58l-1 3M44 70l1 3','none',cream,3),
-()=>p('M10 28H89V77H10Z',cream)+p('M10 33L24 25H45L50 33H89V77H10Z',pink)+circle(52,55,20,wine)+circle(52,55,13,'#ffded7')+circle(48,50,5,'white')+circle(79,41,3,wine),
-()=>p('M12 12H88V66L65 88H12Z','#fae2ac','#d69860')+p('M65 88V66H88M24 36H76M24 47H76M24 58H56','none','#ac7053')+p('M34 6H69V21H34Z',pink,'none'),
-()=>p('M17 76L72 11L89 25L33 89L9 95Z',pink)+p('M17 76L33 89L9 95Z',cream)+p('M25 82L78 19M65 20L82 33')+p('M9 95L13 85L19 92Z',wine)
-]
-return '<svg class="decal" viewBox="0 0 100 100">'+arts[i]()+'</svg>'
-}
 const sheet=document.createElement('div')
 sheet.className='drawingSheet';c.before(sheet);sheet.append(c)
 const pieces=d.stickers??=[]
