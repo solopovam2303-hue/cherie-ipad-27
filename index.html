@@ -622,6 +622,12 @@ body:not(.fold) .yearSwitch button svg{transform:none}
 .inkPanel .bar .tool[aria-pressed=true]{background:#f5ced5}
 .inkPanel .eraseMenu button{min-height:42rem}
 .inkPanel .bar button[aria-label="Выбор"] svg{transform:none}
+.inputMode p{font-size:15rem;margin:10rem 0 20rem}
+.inputMode button.inkChoice{display:block;width:100%;text-align:left;padding:15rem 16rem;margin:8rem 0;color:#48292e;background:#f8efeb}
+.inputMode button.inkChoice[aria-pressed=true]{background:#f9dfe1}
+.inputMode .inkChoice[aria-pressed=true]:before{content:'✓';float:right;color:var(--b)}
+.inputMode .inkChoice span{display:block;font:400 14rem/1.45 m;color:#755058;margin-top:5rem}
+.inputMode button.clearInk{margin-top:16rem;padding-left:0;font-size:15rem}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -639,7 +645,7 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 let s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-const version='&v=19'
+const version='&v=20'
 function go(v,t=s,draw=false){
  db.selected=t;save()
  const target='?'+v+version+(draw?'&draw':'')+($('.fold')?'#mini':'#full')
@@ -2008,16 +2014,23 @@ function inkPanel(paper,bar,c,sheet,model,board,insert,grow=()=>{}){
  paper.classList.add('inkPanel')
  c.classList.add('inkSurface')
  // iPadOS also reports a desktop user agent in Safari.
- const pencilOnly=/iPad/i.test(navigator.userAgent)||(/Mac/i.test(navigator.platform+' '+navigator.userAgent)&&navigator.maxTouchPoints>1&&!/iPhone|iPod/.test(navigator.userAgent))
- if(pencilOnly){
-  c.style.touchAction='pan-y pinch-zoom'
+ const ipad=/iPad/i.test(navigator.userAgent)||(/Mac/i.test(navigator.platform+' '+navigator.userAgent)&&navigator.maxTouchPoints>1&&!/iPhone|iPod/.test(navigator.userAgent))
+ const modeKey='cherie-ink-input'
+ let pencilOnly=ipad
+ function syncInput(){
+  try{pencilOnly=ipad&&localStorage.getItem(modeKey)!=='finger'}catch{warn()}
+  c.style.touchAction=pencilOnly?'pan-y pinch-zoom':'none'
+ }
+ if(ipad){
+  syncInput()
+  window.addEventListener('storage',e=>{if(e.key===modeKey||!e.key)syncInput()},{signal})
   // Keep native scrolling for fingers. Cancel Safari's pan only for stylus contact.
   const penContact=e=>{
-   if(e.cancelable&&Array.from(e.changedTouches).some(t=>t.touchType==='stylus'||(!t.touchType&&gesture?.pen)))e.preventDefault()
+   if(pencilOnly&&e.cancelable&&Array.from(e.changedTouches).some(t=>t.touchType==='stylus'||(!t.touchType&&gesture?.pen)))e.preventDefault()
   }
   for(const name of ['touchstart','touchmove'])c.addEventListener(name,penContact,{passive:false,signal})
   c.addEventListener('click',e=>{
-   if(active===4&&e.pointerType!=='pen'&&!document.querySelector('dialog[open]'))typeAt(point(e))
+   if(pencilOnly&&active===4&&e.pointerType!=='pen'&&!document.querySelector('dialog[open]'))typeAt(point(e))
   },{signal})
  }
 const colors=['#87263E','#D68E9F','#67463F','#383638','#91A38A','#ADA0CB','#90B4D1','#F1D99B']
@@ -2093,9 +2106,29 @@ function command(name,path,fn){
 }
 const back=command('Отменить','M4 10h10a6 6 0 0 1 0 12M9 5l-5 5 5 5',()=>historyStep(undo,redo))
 const forward=command('Повторить','M20 10H10a6 6 0 0 0 0 12M15 5l5 5-5 5',()=>historyStep(redo,undo))
-command('Очистить рисунок','M4 12h1M11 12h1M18 12h1',()=>{
- if(lines.length&&confirm('Убрать все штрихи? Текст, фото и стикеры останутся.')){lines=lines.filter(l=>l.text);commit()}
+const more=command(ipad?'Настройки рисования':'Очистить рисунок','M4 12h1M11 12h1M18 12h1',()=>{
+ if(!ipad)return clearInk()
+ const dialog=document.createElement('dialog')
+ dialog.className='inputMode'
+ dialog.innerHTML='<div class="editor-head"><h2>Рисование</h2><button class="close" type="button" aria-label="Закрыть">'+icon('M6 6L18 18M6 18L18 6')+'</button></div><p>Общая настройка для дня и вишлиста</p>'
+ document.body.append(dialog)
+ dialog.onclose=()=>dialog.remove()
+ dialog.querySelector('.close').onclick=()=>dialog.close()
+ for(const [id,title,hint] of [['pen','Только Apple Pencil','Пальцем можно листать страницу.'],['finger','Apple Pencil и палец','Для прокрутки по листу нажми «Выбор» — значок стрелки.']]){
+  const option=btn(dialog,title,()=>{
+   try{localStorage.setItem(modeKey,id)}catch{alert('Не удалось сохранить настройку.');return}
+   syncInput();dialog.close()
+  })
+  option.className='inkChoice'
+  option.setAttribute('aria-pressed',pencilOnly===(id==='pen'))
+  const desc=document.createElement('span');desc.textContent=hint;option.append(desc)
+ }
+ btn(dialog,'Очистить рисунок',()=>{dialog.close();clearInk()}).className='clearInk'
+ dialog.showModal()
 })
+function clearInk(){
+ if(lines.length&&confirm('Убрать все штрихи? Текст, фото и стикеры останутся.')){lines=lines.filter(l=>l.text);commit()}
+}
 function selectTool(i){
  if(gesture)return
  const hide=i>2||(active!==i&&i<2)||active===i&&!picker.hidden
