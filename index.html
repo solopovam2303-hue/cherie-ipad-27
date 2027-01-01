@@ -414,6 +414,35 @@ button.heart:hover:not(:disabled){background:#f4cbd2}
 dialog form>p{margin:14rem 0}
 .expenses{margin-bottom:26rem}
 @media(orientation:portrait){.reserve>.row{align-items:flex-start;flex-direction:column;gap:6rem}.fundNumbers small{display:block;min-height:36rem}.vaultActions{gap:4rem}.reserve{padding-inline:16rem}}
+.paper .bar{gap:4rem;flex-wrap:wrap;min-height:64rem;height:auto;padding-block:6rem}
+.paper .bar button{font-size:15rem;min-height:40rem;padding-inline:8rem}
+.drawingSheet{position:relative;flex:1;min-height:0;overflow:hidden}
+.paper .drawingSheet canvas{position:absolute;inset:0;height:100%;width:100%}
+.stamp{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.stamp>img,.stamp>svg,.chooseArt img,.chooseArt svg{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.decal{overflow:visible;filter:drop-shadow(2rem 0 white) drop-shadow(-2rem 0 white) drop-shadow(0 2rem white) drop-shadow(0 -2rem white) drop-shadow(0 3rem 3rem #57203528)}
+.picked{outline:1px dashed #b86f7c}
+.stamp button.grip{display:none;position:absolute;bottom:-12rem;right:-12rem;background:white;border-radius:50%;width:35rem;height:35rem;padding:0;touch-action:none;font-size:21rem}
+.picked button.grip{display:block}
+.stampActions{position:absolute;bottom:7rem;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fffaf4;box-shadow:0 2rem 12rem #56202d25;border-radius:10rem;padding:3rem}
+.stampActions button[type=button]{font-size:14rem;padding:9rem 8rem}
+dialog.library{width:574rem;padding:25rem 32rem;outline:none}
+.library::backdrop{background:#35122438}
+.packs{display:flex;justify-content:space-between;margin:12rem 0 20rem;border-bottom:var(--l)}
+.packs button[type=button]{padding:10rem 4rem;color:#473438}
+.packs button.activeTab{box-shadow:0 2rem var(--b);color:var(--b)}
+.library h3{font:400 19rem m;margin:0 0 15rem;color:var(--b);overflow-wrap:anywhere;max-width:60%}
+.library .uploadPack{float:right;font-size:14rem;padding:4rem}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10rem;margin:14rem 0 20rem;clear:both}
+.tiles:empty{display:block}
+.tiles>div{position:relative;background:#faeae7;border-radius:10rem}
+.tiles>div:nth-child(3n){background:#f9eee2}
+.tiles button.chooseArt{display:block;width:100%;height:106rem;padding:21rem 20rem 13rem}
+.tiles button.favorite{position:absolute;top:0;right:0;font:20rem Georgia;padding:2rem;width:30rem;height:30rem}
+.hint{text-align:center;font-size:14rem;color:#87616b}
+.stamp button.grip{top:auto;left:auto}
+.library button.dropPack{font-size:14rem;padding:4rem 0 15rem}
+.tiles.isEmpty{display:block;color:#805e65}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -1347,7 +1376,212 @@ let pencil=btn(bar,'Перо',()=>mode(false)),rub=btn(bar,'Ластик',()=>mo
 function mode(v){eraser=v;pencil.classList.toggle('selected',!v);rub.classList.toggle('selected',v)}mode(false)
 btn(bar,'↶',()=>{if(lines.length)redo.push(lines.pop());paint();save()}).title='Отменить'
 btn(bar,'↷',()=>{if(redo.length)lines.push(redo.pop());paint();save()}).title='Повторить'
-btn(bar,'Очистить',()=>{if(lines.length&&confirm('Очистить рисунок?')){lines.length=0;redo=[];paint();save()}})
+btn(bar,'Очистить',()=>{if(lines.length&&confirm('Очистить штрихи пера? Стикеры останутся на листе.')){lines.length=0;redo=[];paint();save()}})
+const wine='#96233f',pink='#f5b5c2',green='#859368',cream='#fff0ce'
+function decal(i){
+const p=(d,fill='none',stroke=wine,w=2)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const arts=[
+()=>p('M28 66Q55 43 53 10Q54 41 74 61','none','#586340',3)+p('M53 12Q22 4 14 29Q39 34 53 12M53 12Q83 8 88 34Q66 34 53 12',green,'none')+circle(27,71,20,wine)+circle(74,68,19,'#c43c51')+p('M14 68q1-7 9-9M62 65q3-8 9-8','none','#ffddda',4),
+()=>p('M49 42Q28 4 15 21Q-1 48 46 45Q28 53 19 85L31 78L36 89Q38 62 51 48Q65 62 67 88L74 79L86 83Q77 54 56 44Q101 52 86 21Q74 2 49 42Z',pink)+p('M49 42Q22 44 20 29Q26 23 49 42M51 42Q82 42 82 29Q74 23 51 42',wine)+circle(50,43,9,'#d2657c'),
+()=>p('M50 89Q-6 55 11 25Q29 3 50 32Q72 0 91 28Q103 54 50 89',wine)+p('M21 36Q21 27 30 26','none',pink,4),
+()=>p('M12 43H76Q79 80 46 82Q14 79 12 43M76 46Q105 41 81 65L70 68',pink)+p('M9 85Q50 94 87 85M32 34Q40 26 33 19M50 33Q59 23 50 12','none',wine,3)+p('M43 69Q27 53 44 57Q59 52 43 69',wine),
+()=>p('M50 4Q54 47 94 49Q54 54 50 96Q43 54 6 49Q44 46 50 4',cream,'#b67e33')+p('M78 4L82 15L93 18L82 21L78 32L74 21L64 18L74 15Z','#e7ac52','none'),
+()=>Array.from({length:8},(_,k)=>'<ellipse cx="50" cy="27" rx="12" ry="22" transform="rotate('+45*k+' 50 50)" fill="'+pink+'" stroke="#b9596e" stroke-width="1.2"/>').join('')+circle(50,50,13,'#edae45'),
+()=>p('M20 20H80L71 91H29Z','#bac58b','#667045')+p('M19 19Q50 7 81 19Q51 31 19 19','#8d9f59','#667045')+p('M52 39L65 4','none','#495931',5)+p('M30 29L36 76','none','#fff7cc',4),
+()=>p('M9 24H92V80H9Z','#ffe3dc')+p('M9 24L50 57L92 24M9 80L40 50M92 80L60 50')+circle(50,55,11,wine)+circle(50,55,6,'#cf687a'),
+()=>p('M49 90C27 86 0 29 28 24Q49 15 73 24C101 32 68 90 49 90','#dc5567')+p('M48 22Q28 3 19 14L33 23L18 36L40 30L50 44L57 29L80 34L66 22L74 9L54 19L47 4Z',green,'#637848')+p('M31 44l1 3M43 52l1 3M65 45l-1 3M55 58l-1 3M44 70l1 3','none',cream,3),
+()=>p('M10 28H89V77H10Z',cream)+p('M10 33L24 25H45L50 33H89V77H10Z',pink)+circle(52,55,20,wine)+circle(52,55,13,'#ffded7')+circle(48,50,5,'white')+circle(79,41,3,wine),
+()=>p('M12 12H88V66L65 88H12Z','#fae2ac','#d69860')+p('M65 88V66H88M24 36H76M24 47H76M24 58H56','none','#ac7053')+p('M34 6H69V21H34Z',pink,'none'),
+()=>p('M17 76L72 11L89 25L33 89L9 95Z',pink)+p('M17 76L33 89L9 95Z',cream)+p('M25 82L78 19M65 20L82 33')+p('M9 95L13 85L19 92Z',wine)
+]
+return '<svg class="decal" viewBox="0 0 100 100">'+arts[i]()+'</svg>'
+}
+const sheet=document.createElement('div')
+sheet.className='drawingSheet';c.before(sheet);sheet.append(c)
+const pieces=d.stickers??=[]
+const catalog=db.stickerKit??={packs:[],stars:[],recent:[]}
+const base=['Вишни','Бант','Сердце','Кофе','Искры','Цветок','Матча','Письмо','Клубника','Камера','Заметка','Карандаш'].map((name,id)=>({name,id}))
+const artCache=new Map()
+function art(el,id){
+ if(typeof id==='number'){el.innerHTML=decal(id);return}
+ const img=new Image();img.draggable=false;img.alt='Стикер';el.append(img)
+ if(!artCache.has(id))artCache.set(id,images('readonly',store=>store.get(id)).then(blob=>URL.createObjectURL(blob)))
+ artCache.get(id).then(src=>img.src=src).catch(()=>img.alt='Недоступно')
+}
+let selected=null,selectedNode=null
+const strip=document.createElement('div');strip.className='stampActions';strip.hidden=true;paper.append(strip)
+function unpick(){
+ selectedNode?.classList.remove('picked');selectedNode=selected=null;strip.hidden=true
+}
+function pick(el,model){
+ unpick();selected=model;selectedNode=el;el.classList.add('picked');strip.hidden=false
+}
+const bounded=(x,a,b)=>Math.max(a,Math.min(b,x))
+function position(el,obj){
+ const w=sheet.clientWidth,h=sheet.clientHeight
+ if(!w||!h)return
+ const size=bounded(obj.size,.105,.68)*Math.min(w,h)
+ const x=bounded(obj.x*w,size/2,w-size/2),y=bounded(obj.y*h,size/2,h-size/2)
+ Object.assign(el.style,{left:x+'px',top:y+'px',width:size+'px',height:size+'px',transform:'translate(-50%,-50%) rotate('+obj.angle+'deg)'})
+}
+function place(obj){
+ const el=document.createElement('div');el.className='stamp';sheet.append(el)
+ art(el,obj.id)
+ const grip=btn(el,'↗',()=>{});grip.className='grip';grip.setAttribute('aria-label','Размер и поворот')
+ position(el,obj)
+ let origin,points=new Map()
+ function measure(){
+  const [a,b]=points.values()
+  if(!a)return
+  const x=b?(a.x+b.x)/2:a.x,y=b?(a.y+b.y)/2:a.y
+  const dx=b?b.x-a.x:a.x-el.offsetLeft,dy=b?b.y-a.y:a.y-el.offsetTop
+  return {x,y,length:Math.max(1,Math.hypot(dx,dy)),angle:Math.atan2(dy,dx)*180/Math.PI}
+ }
+ function pointAt(e){
+  const rect=sheet.getBoundingClientRect()
+  return {x:e.clientX-rect.left,y:e.clientY-rect.top}
+ }
+ function start(handle){
+  origin={...obj,x:el.offsetLeft/sheet.clientWidth,y:el.offsetTop/sheet.clientHeight,pose:measure(),handle}
+ }
+ el.onpointerdown=e=>{
+  if(points.size>=2)return
+  e.preventDefault();pick(el,obj);el.setPointerCapture(e.pointerId)
+  points.set(e.pointerId,pointAt(e));start(e.target===grip)
+ }
+ el.onpointermove=e=>{
+  if(!points.has(e.pointerId))return
+  points.set(e.pointerId,pointAt(e));const now=measure()
+  if(!origin.handle){
+   obj.x=origin.x+(now.x-origin.pose.x)/sheet.clientWidth
+   obj.y=origin.y+(now.y-origin.pose.y)/sheet.clientHeight
+  }
+  if(origin.handle||points.size===2){
+   obj.size=bounded(origin.size*now.length/origin.pose.length,.105,.68)
+   obj.angle=origin.angle+now.angle-origin.pose.angle
+  }
+  position(el,obj)
+ }
+ el.onlostpointercapture=e=>{
+  if(!points.delete(e.pointerId))return
+  obj.x=el.offsetLeft/sheet.clientWidth;obj.y=el.offsetTop/sheet.clientHeight
+  if(points.size)start(false)
+  save()
+ }
+ return el
+}
+function insert(obj){pieces.push(obj);pick(place(obj),obj);save()}
+btn(strip,'Вперёд',()=>{
+ pieces.splice(pieces.indexOf(selected),1);pieces.push(selected);sheet.append(selectedNode);save()
+}).title='На передний план'
+btn(strip,'Копия',()=>insert({...selected,x:selected.x+(selected.x>.65?-.13:.13),y:selected.y+(selected.y>.65?-.1:.1)}))
+btn(strip,'Удалить',()=>{
+ const index=pieces.indexOf(selected),obj=selected
+ pieces.splice(index,1);selectedNode.remove();unpick();save()
+ clearTimeout(undoTimer);$('.undo')?.remove()
+ const toast=document.createElement('div');toast.className='undo';toast.textContent='Стикер удалён';document.body.append(toast)
+ btn(toast,'Вернуть',()=>{pieces.splice(index,0,obj);const next=sheet.querySelectorAll('.stamp')[index];const el=place(obj);if(next)sheet.insertBefore(el,next);pick(el,obj);save();toast.remove()})
+ undoTimer=setTimeout(()=>toast.remove(),6500)
+})
+btn(strip,'Готово',unpick)
+for(const obj of pieces)place(obj)
+new ResizeObserver(()=>sheet.querySelectorAll('.stamp').forEach((el,i)=>position(el,pieces[i]))).observe(sheet)
+document.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('.stamp,.stampActions,.undo'))unpick()
+},true)
+const launch=btn(bar,'Стикеры',library)
+launch.className='stickerLaunch';rub.after(launch)
+function library(){
+ const dialog=document.createElement('dialog');dialog.className='library';document.body.append(dialog)
+ dialog.innerHTML='<div class="editor-head"><h2>Стикеры</h2><button class="close" type="button" aria-label="Закрыть">'+icon('M6 6L18 18M6 18L18 6')+'</button></div><div class="packs"></div><div class="shelf"></div><div class="hint">Нажми на стикер, чтобы добавить его на лист</div>'
+ const shelf=dialog.querySelector('.shelf'),tabs=dialog.querySelector('.packs')
+ dialog.querySelector('.close').onclick=()=>dialog.close()
+ dialog.onclose=()=>{launch.classList.remove('selected');dialog.remove()}
+ launch.classList.add('selected')
+ function page(i){
+  shelf.replaceChildren()
+  ;[...tabs.children].forEach((b,j)=>b.classList.toggle('activeTab',i===j))
+  const packs=[{name:'CHÉRIE',items:base},...catalog.packs]
+  const entries=packs.flatMap(pack=>pack.items)
+  const list=i===0?packs:i===3?catalog.packs:[{name:i===1?'Избранное':'Недавние',items:(i===1?catalog.stars:catalog.recent).map(id=>entries.find(v=>v.id===id)).filter(Boolean)}]
+  const upload=btn(shelf,'＋ Загрузить набор',()=>importPack(()=>page(3)))
+  upload.className='uploadPack'
+  if(!list.length){const p=document.createElement('p');p.textContent='Выбери один или несколько файлов PNG или WebP.';shelf.append(p)}
+  for(const pack of list){
+   const label=document.createElement('h3');label.textContent=pack.name+' · '+pack.items.length;shelf.append(label)
+   const tiles=document.createElement('div');tiles.className='tiles';shelf.append(tiles)
+   if(!pack.items.length)tiles.classList.add('isEmpty')
+   if(!pack.items.length)tiles.textContent=i===1?'Нажми на звёздочку рядом со стикером.':'Здесь появятся последние добавленные стикеры.'
+   for(const {id,name} of pack.items){
+    const tile=document.createElement('div');tiles.append(tile)
+    const pickArt=btn(tile,'',()=>{
+     catalog.recent=[id,...catalog.recent.filter(x=>x!==id)].slice(0,24)
+     dialog.close();insert({id,x:.5,y:.46,size:.29,angle:0})
+    })
+    pickArt.className='chooseArt';pickArt.setAttribute('aria-label',name);art(pickArt,id)
+    const star=btn(tile,'',()=>{
+     if(catalog.stars.includes(id))catalog.stars=catalog.stars.filter(x=>x!==id)
+     else catalog.stars.push(id)
+     save();if(i===1)page(i);else paintStar()
+    })
+    function paintStar(){
+     const yes=catalog.stars.includes(id)
+     star.textContent=yes?'★':'☆';star.setAttribute('aria-pressed',yes)
+     star.setAttribute('aria-label',yes?'Убрать из избранного':'В избранное')
+    }
+    star.className='favorite';paintStar()
+   }
+   if(i===3)btn(shelf,'Удалить набор',async()=>{
+    if(!confirm('Убрать набор из библиотеки? Стикеры на страницах останутся.'))return
+    const ids=new Set(pack.items.map(x=>x.id))
+    const used=new Set(Object.values(db.days).flatMap(day=>(day.stickers||[]).map(x=>x.id)))
+    catalog.packs=catalog.packs.filter(v=>v!==pack)
+    catalog.stars=catalog.stars.filter(id=>!ids.has(id))
+    catalog.recent=catalog.recent.filter(id=>!ids.has(id))
+    save();page(3)
+    for(const id of ids)if(!used.has(id)){
+     try{await images('readwrite',store=>store.delete(id))}catch{warn()}
+    }
+   }).className='dropPack'
+  }
+ }
+ ;['Все','Избранное','Недавние','Мои наборы'].forEach((title,i)=>btn(tabs,title,()=>page(i)))
+ page(0);dialog.showModal()
+}
+function importPack(done){
+ const box=document.createElement('dialog');document.body.append(box)
+ box.innerHTML='<form><div class="editor-head"><h2>Новый набор</h2><button class="close" type="button" aria-label="Закрыть">×</button></div><label>Название<input name="pack" maxlength="60" required></label><p>PNG или WebP с прозрачностью. Один файл — один стикер. Можно выбрать несколько.</p><input type="file" name="files" accept="image/png,image/webp" multiple required><p role="status"></p><div class="row"><button type="submit">Загрузить</button></div></form>'
+ const form=box.querySelector('form'),status=box.querySelector('[role=status]'),submit=form.querySelector('[type=submit]')
+ box.onclose=()=>box.remove();box.querySelector('.close').onclick=()=>box.close()
+ form.pack.value='Мой набор '+(catalog.packs.length+1)
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const files=[...form.elements.files.files],pack={name:form.pack.value.trim()||'Мой набор',items:[]}
+  submit.disabled=true;box.querySelector('.close').disabled=true;box.oncancel=e=>e.preventDefault()
+  for(const [i,file] of files.entries()){
+   status.textContent='Загружаю '+(i+1)+' из '+files.length
+   try{
+    if(!['image/png','image/webp'].includes(file.type))throw Error()
+    const img=new Image(),url=URL.createObjectURL(file)
+    try{img.src=url;await img.decode()}finally{URL.revokeObjectURL(url)}
+    const canvas=document.createElement('canvas'),ratio=Math.min(1,1024/Math.max(img.naturalWidth,img.naturalHeight))
+    canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio))
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'))
+    if(!blob)throw Error()
+    const id=crypto.randomUUID()
+    await images('readwrite',store=>store.put(blob,id))
+    pack.items.push({id,name:file.name})
+   }catch{}
+  }
+  if(pack.items.length){catalog.packs.unshift(pack);save();done()}
+  if(pack.items.length<files.length)alert('Загружено '+pack.items.length+' из '+files.length+'. Проверь формат файлов и свободное место.')
+  box.close()
+ }
+ box.showModal()
+}
+
 }
 })()
 </script>
