@@ -7,7 +7,7 @@ header,nav,.row,a,.task,.tools{display:flex;align-items:center}header,.row{justi
 main{padding:0 50rem}h1,h2,p{margin:0}h1,h2{font:normal 59rem Georgia;letter-spacing:-2.8rem}h2{font-size:30rem;letter-spacing:-1rem}small{font:650 12rem m;letter-spacing:1.6rem;text-transform:uppercase;color:#62676c}i{color:var(--b)}.hero{position:relative;height:242rem;padding-top:51rem}.hero h1{margin:15rem 0}.hero canvas{position:absolute;right:-50rem;top:0;width:1194rem;height:100%;z-index:-1}.cols{display:grid;grid-template-columns:1fr 1fr;gap:72rem;margin-top:38rem}.task{height:56rem;border-bottom:var(--l);gap:14rem}.task em{border:1.4rem solid #aaa;width:21rem;height:21rem;border-radius:50%;display:grid;place-items:center;color:white;font:14rem m}.task.done em{background:var(--b);border:0}.done span{text-decoration:line-through;color:#868883}.task time{width:58rem;font-variant-numeric:tabular-nums;color:var(--b)}.task label{margin-left:auto;font-size:13rem;color:#787975}.row+h2,.row+.task{margin-top:12rem}.link{color:var(--b);font-size:14rem}.note{margin-top:30rem;position:relative;background:radial-gradient(#cbcaca .75rem,transparent 1rem) 0 0/19rem 19rem,#f2f1e9;padding:20rem 25rem;height:160rem;border-radius:8rem}.ink{font:59rem h,cursive;color:var(--b);transform:rotate(-3deg);margin:14rem 0}.flower{position:absolute;right:26rem;bottom:15rem;width:83rem;height:96rem;color:var(--b);stroke-width:2}.habit{margin-top:32rem}.habit .row{margin-bottom:18rem}.habit span{display:inline-block;width:25rem;height:25rem;border-radius:100%;border:var(--l);margin-left:10rem;text-align:center;font-size:16rem;color:white}.habit .yes{background:var(--b)}
 </style>
 <body><script>
-const n=["home","week","day","month","projects","goals","habits","budget"].includes(location.search.slice(1))?location.search.slice(1):"home",icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',pen=icon('M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4'),row=(a,b)=>'<div class="row">'+a+'<div class="link">'+b+'</div></div>',title=(a,b)=>row('<h2>'+a+'</h2>',b),tasks=(list)=>list.map(t=>{let [a,b,c='']=t.split('|');return '<div class="task '+(a=='x'?'done':'')+'">'+(a.length>1?'<time>'+a+'</time>':'<em>'+(a?'✓':'')+'</em>')+'<span>'+b+'</span><label>'+c+'</label></div>'}).join('')
+const n=["home","week","day","month","projects","goals","habits","budget"].includes(location.search.slice(1).split("&")[0])?location.search.slice(1).split("&")[0]:"home",icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',pen=icon('M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4'),row=(a,b)=>'<div class="row">'+a+'<div class="link">'+b+'</div></div>',title=(a,b)=>row('<h2>'+a+'</h2>',b),tasks=(list)=>list.map(t=>{let [a,b,c='']=t.split('|');return '<div class="task '+(a=='x'?'done':'')+'">'+(a.length>1?'<time>'+a+'</time>':'<em>'+(a?'✓':'')+'</em>')+'<span>'+b+'</span><label>'+c+'</label></div>'}).join('')
 const top3=tasks(['x|Собрать мудборд для «Флоры»','|Нарисовать эскизы упаковки','|Выбрать фотографии для печати']),events=tasks(['11:00|Обсудить концепцию с Аней|30 мин','14:00|Эскизы для «Флоры»|2 ч','18:30|Йога в студии|1 ч']),flower='<svg class="flower" viewBox="0 0 90 110"><path d="M37 106Q56 65 44 38Q21 15 34 8Q46 1 46 33Q62 -4 71 11Q75 21 50 36Q88 18 84 36Q81 47 51 41Q80 57 65 63Q57 67 46 44Q46 74 31 68Q22 64 41 43Q4 64 6 45Q5 36 38 38Q4 30 14 17Q21 10 43 37M44 84Q14 61 12 73Q20 89 43 87Q68 64 79 71Q72 82 44 88"/></svg>'
 document.body.innerHTML='<header><strong>CHÉRIE</strong><nav>'+['Главная','Неделя','День','Проекты','Дневник','Ещё ⌄'].map((t,j)=>'<a '+(j<3?'href="?'+['home','week','day'][j]+'"':'')+' class="'+(n==['home','week','day'][j]?'on':'')+'">'+t+'</a>').join('')+'</nav><div class="tools">'+icon('M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0')+pen+'<b>+</b></div></header><main></main>'
 let main=document.querySelector('main')
@@ -166,7 +166,9 @@ main{min-width:0;padding-bottom:38rem}
 @keyframes mark{from,40%{background:#fbe2e2}to{background:transparent}}
 .head{padding-bottom:32rem;gap:8rem}
 .head>div:first-child{min-width:0}
-.head h1{font-size:36rem;white-space:nowrap}
+:root{--section-heading:clamp(29px,36rem,36px)}
+main .head h1,main .hero h1,main .hero h1 i{font:300 var(--section-heading)/1.12 m;letter-spacing:-1rem;text-transform:uppercase}
+.head h1{white-space:nowrap}
 .arrows{display:flex;flex:none;align-items:center;margin-top:24rem}
 .arrows button[type=button]{display:grid;place-items:center;min-width:46rem;min-height:46rem;line-height:1;font-size:16rem;padding:0 6rem}
 body:not(.fold) .arrows button svg{transform:none}
@@ -175,7 +177,7 @@ body:not(.fold) .arrows button svg{transform:none}
 .day .paper{margin-bottom:0}
 @media(orientation:portrait){
  .day section>div+div{margin-top:0}
- .head h1{font-size:29rem}
+ :root{--section-heading:clamp(26px,29rem,29px)}
  .day section{grid-template-columns:repeat(2,minmax(0,1fr))}
  .cols .habit span{margin-left:9rem}
 }
@@ -317,6 +319,14 @@ dialog .removeObject{align-self:flex-start;background:transparent;color:var(--b)
 dialog .removeObject:hover,dialog .removeObject:focus-visible{text-decoration:underline}
 dialog .objectName{font:400 20rem/1.35 m;overflow-wrap:anywhere}
 dialog .consequences{font:400 16rem/1.5 m;margin:12rem 0 20rem}
+.project:has(.openProject){position:relative}
+.project:has(.openProject) .row{padding-right:36rem}
+.project button.openProject,.project button.projectTrash{position:absolute;background:transparent;padding:0;margin:0}
+.project button.openProject{inset:0;width:100%;height:100%}
+.project button.projectTrash{right:4rem;top:14rem;width:clamp(40px,44rem,48px);height:clamp(40px,44rem,48px);display:grid;place-items:center;color:#8b4556}
+.projectTrash svg{width:19rem;height:19rem}
+.project button.projectTrash:is(:hover,:focus-visible){background:#f5ced5}
+.project button.openProject:is(:hover,:focus-visible){background:#89243c06}
 .taskFields label:nth-child(3){grid-column:1/-1}
 .cover:before{width:12%}.cover{padding-right:17%;min-height:110rem}
 .goalLinks{display:flex;flex-wrap:wrap;margin:-12rem 0 15rem}
@@ -349,7 +359,6 @@ dialog .consequences{font:400 16rem/1.5 m;margin:12rem 0 20rem}
 .fold nav a{height:clamp(39rem,5.9dvh,56rem)}
 .tracking .head{height:146rem;padding-bottom:24rem}
 .tracking .head:after{bottom:8rem;height:14rem}
-.tracking .head h1{font-size:41rem}
 .week article h2{font-size:28rem}
 .tracking button.new{background:var(--b);color:white;padding:13rem 19rem}
 .tracking .period{display:flex;align-items:center;justify-content:space-between;height:82rem}
@@ -406,7 +415,6 @@ button.heart:hover:not(:disabled){background:#f4cbd2}
 .moneyRow div,.finance span{overflow-wrap:anywhere}
 .finance label{flex:none}.finance p{margin:16rem 0}
 @media(orientation:portrait){
-.tracking .head h1{font-size:34rem}
 .week article h2{font-size:26rem}
 .strip{grid-template-columns:146rem repeat(var(--days),minmax(0,1fr)) 39rem}
 .blocks{grid-template-columns:1fr 1fr}
@@ -520,9 +528,10 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 let s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-function go(v,t=s){
+const version='&v=15'
+function go(v,t=s,draw=false){
  db.selected=t;save()
- const target='?'+v+($('.fold')?'#mini':'#full')
+ const target='?'+v+version+(draw?'&draw':'')+($('.fold')?'#mini':'#full')
  if(v===n){history.replaceState(null,'',target);location.reload()}
  else location.href=target
 }
@@ -574,10 +583,11 @@ function tool(label,path,fn){
  const button=btn(tools,'',fn)
  button.innerHTML=icon(path);button.title=label;button.setAttribute('aria-label',label)
 }
-tool('Сегодня','M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4M17 3v4M3 10h18M8 15l3 3 5-5',()=>go(['projects','goals'].includes(n)?'day':n,iso(new Date())))
+tool('Сегодня','M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4M17 3v4M3 10h18M8 15l3 3 5-5',()=>go('day',iso(new Date())))
+let startDrawing
 tool('Рисовать в листе дня','M10 15l1-4L19 3q1-1 2 0l1 1q1 1 0 2l-8 8zM17 5l3 3M7 15c-8 2-6 7 0 5s9-4 14-1',()=>{
- if(n==='day')$('.paper').scrollIntoView({block:'center'})
- else go('day')
+ if(n==='day')startDrawing()
+ else go('day',s,true)
 })
 tool('Добавить запись','M5 12h14M12 5v14',()=>n==='habits'?habitForm():n==='budget'?transaction():item())
 let opened=null,undoTimer
@@ -705,7 +715,6 @@ function editProject(p){
   db.current=p.id;archive=!!p.archived
  })
  if(p){
-  removal(f,p,'project')
   f.elements.title.value=p.name;f.info.value=p.description;f.due.value=p.deadline
   btn(f.querySelector('.row'),p.archived?'Восстановить':'В архив',()=>{
    p.archived=!p.archived;archive=false;db.current=db.projects.find(v=>!v.archived)?.id;save();f.closest('dialog').close();render()
@@ -731,7 +740,10 @@ function renderProjects(){
   card.querySelector('h2').textContent=v.name
   card.querySelector('p').textContent=v.description||'Без описания'
   card.querySelector('.meter div').style.width=(items.length?100*count/items.length:0)+'%'
-  action(card,()=>{db.current=v.id;save();render()},v.name);$('.spread aside').append(card)
+  const open=btn(card,'',()=>{db.current=v.id;save();render()})
+  open.className='openProject';open.setAttribute('aria-label',v.name)
+  removal(card,v,'project')
+  $('.spread aside').append(card)
  }
  const card=$('.project.current')
  if(card.offsetLeft+card.offsetWidth>$('.spread aside').clientWidth)$('.spread aside').scrollLeft=card.offsetLeft
@@ -864,12 +876,12 @@ function removal(form,obj,kind){
     for(const h of copy.routines||[])if(h.goal===obj.id)h.goal=''
    }else{
     copy.projects=copy.projects.filter(p=>p.id!==obj.id)
-    copy.current=copy.projects.find(p=>!!p.archived===archive)?.id
+    if(copy.current===obj.id)copy.current=copy.projects.find(p=>!!p.archived===archive)?.id
     for(const g of copy.goals)g.projects=g.projects.filter(id=>id!==obj.id)
    }
    try{localStorage.setItem(key,JSON.stringify(copy))}catch{alert('Не удалось сохранить изменения. Удаление отменено.');return false}
    db=copy;d=db.days[s]
-   form.closest('dialog').close()
+   form.closest('dialog')?.close()
    if(!goal)for(const photo of obj.photos||[])images('readwrite',store=>store.delete(photo.id)).catch(()=>alert('Не удалось удалить файл фото из хранилища.'))
   })
   confirmForm.querySelector('.objectName').textContent=obj.name
@@ -880,7 +892,12 @@ function removal(form,obj,kind){
   confirmForm.elements.handling.onchange=e=>submit.textContent=e.target.value==='drop'?'Удалить вместе с записями':label
   btn(confirmForm.querySelector('.row'),'Назад',()=>confirmForm.closest('dialog').close())
  })
- remove.className='removeObject'
+ if(goal)remove.className='removeObject'
+ else{
+  remove.className='projectTrash'
+  remove.setAttribute('aria-label',label+' «'+obj.name+'»')
+  remove.innerHTML=icon('M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7')
+ }
 }
 const goalNav=all('nav a')[5]
 goalNav.href='?goals'+(document.body.classList.contains('fold')?'#mini':'#full')
@@ -1419,6 +1436,7 @@ function reservePanel(month,net){
  }
 }
 
+for(const link of all('nav a[href]'))link.search+=version
 function render(){
 if(n==='habits'||n==='budget'){renderTracking();return}
 if(n==='goals'){renderGoals();return}
@@ -1746,6 +1764,15 @@ function importPack(done){
  box.showModal()
 }
 
+startDrawing=()=>{
+ active=0;picker.hidden=true;refresh()
+ c.tabIndex=-1;c.focus({preventScroll:true})
+ paper.scrollIntoView({block:'start'})
+}
+if(new URLSearchParams(location.search).has('draw')){
+ history.replaceState(null,'','?day'+version+location.hash)
+ document.fonts.ready.then(()=>requestAnimationFrame(startDrawing))
+}
 }
 })()
 </script>
