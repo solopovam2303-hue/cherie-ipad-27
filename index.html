@@ -628,6 +628,96 @@ body:not(.fold) .yearSwitch button svg{transform:none}
 .inputMode .inkChoice[aria-pressed=true]:before{content:'✓';float:right;color:var(--b)}
 .inputMode .inkChoice span{display:block;font:400 14rem/1.45 m;color:#755058;margin-top:5rem}
 .inputMode button.clearInk{margin-top:16rem;padding-left:0;font-size:15rem}
+.phoneDock,.phoneTop{display:none}
+@media(max-width:700px){
+html{--u:clamp(.94px,.8px + .052vw,1.05px);--dock:calc(65 * var(--u) + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+html.compactPage{font-size:var(--u)}
+body,body.fold{display:flex;flex-direction:column;width:100%;height:100dvh;margin:0}
+body header{display:none}
+body main{width:100%;flex:1;min-height:0;height:auto}
+.phoneDock,.phoneTop{display:flex;flex:none;width:100%;align-items:center;justify-content:center;z-index:25;background:#fffaf4}
+.phoneDock{height:var(--dock);padding:calc(5 * var(--u)) calc(6 * var(--u)) calc(5 * var(--u) + env(safe-area-inset-bottom));background:#fbe5e4;border-top:1px solid #f1d9d7}
+.phoneDock a,.phoneDock button[type=button]{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;height:100%;gap:calc(4 * var(--u));padding:0;text-decoration:none;color:#542733;font:400 calc(11 * var(--u)) m;border-radius:calc(10 * var(--u));margin:0}
+.phoneDock svg,.phoneMore a svg,body .phoneDock button svg{width:calc(21 * var(--u));height:calc(21 * var(--u));stroke-width:1.55;transform:none;color:#84223d}
+.phoneDock button svg path{stroke-width:3}
+.phoneDock [aria-current=page]{background:#fffaf4}
+dialog.phoneMore{width:min(92vw,420px);padding:calc(22 * var(--u))}
+.phoneMore a{display:flex;align-items:center;gap:calc(16 * var(--u));font:400 calc(17 * var(--u)) m;text-decoration:none;color:#45252f;min-height:calc(52 * var(--u));border-bottom:var(--l)}
+.phoneMore h2{font-size:calc(22 * var(--u))}
+.phoneMore a[aria-current]{background:#fbe5e4}
+.phoneTop{position:relative;height:calc(56 * var(--u));font:400 calc(23 * var(--u)) Georgia,serif;color:#541f30}
+body .phoneTop button{position:absolute;inset:auto 16px auto auto;background:var(--b);border-radius:50%;width:calc(34 * var(--u));height:calc(34 * var(--u));display:grid;place-items:center;padding:0;color:white}
+.phoneTop button svg{width:calc(20 * var(--u));height:calc(20 * var(--u))}
+body .undo{bottom:calc(var(--dock) + 10px)}
+.compactPage body main{padding:4rem 16rem 40rem;font:400 16rem/1.45 m}
+.compactPage .hero{margin:0;padding:0;height:auto;background:none;display:block}
+.compactPage .hero:after,.compactPage .head:after{content:'';position:static;display:block;width:100%;height:7rem;background:var(--stripe);border:none;margin-top:16rem}
+.compactPage .hero .oval{display:flex;align-items:center;text-align:left;background:#fbe3e3;border:none;box-shadow:none;padding:17rem 14rem;position:relative;width:100%;height:auto;min-height:100rem;border-radius:10rem;justify-content:flex-start}
+.compactPage .hero .oval>div{font-size:0;max-width:76%}
+.compactPage main .hero h1,.compactPage main .hero h1 i{font:italic 24rem/1.2 Georgia,serif;letter-spacing:-.7rem;text-transform:none;margin:8rem 0 0}
+.compactPage main .hero .cherry{position:absolute;inset:auto 10rem auto auto;width:22%;height:82rem;transform:none}
+.compactPage main .hero small,.compactPage .head small{font:400 11rem/1.4 m;letter-spacing:.8rem;margin:0;display:block}
+.compactPage .head{height:auto;display:grid;grid-template-columns:1fr auto;padding:10rem 0 0;align-items:end;gap:0}
+.compactPage .head:after{grid-column:1/-1}
+.compactPage main .head h1{font:300 22rem/1.25 m;letter-spacing:-1rem;white-space:normal;margin:6rem 0 0}
+.compactPage .arrows{gap:0;display:flex;align-items:center;margin:0}
+.compactPage .arrows button[type=button]{font:400 13rem m;padding:4rem;min-width:28rem;height:36rem}
+.compactPage .arrows button svg{width:15rem;height:15rem}
+.compactPage .cols,.compactPage .day section{display:flex;flex-direction:column;margin:26rem 0 0;gap:36rem;padding:0;min-height:0}
+.compactPage .cols>section,.compactPage .day section>div{width:100%;padding:0;margin:0;min-width:0}
+.compactPage main .day{display:block;margin:0;padding:0}
+.compactPage main .cols h2,.compactPage main .day h2,.compactPage .note small{font:400 15rem/1.4 m;letter-spacing:.5rem;text-transform:uppercase}
+.compactPage .row .link{font-size:12rem;white-space:nowrap}
+.compactPage .stack{margin-top:11rem}
+.compactPage main .task{font:400 15rem/1.4 m;gap:9rem;min-height:47rem}
+.compactPage .task button.badge{font-size:11rem;max-width:26%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.compactPage .task time{width:44rem;font-size:14rem}
+.compactPage .stack>button[type=button]{font-size:14rem;min-height:38rem}
+.compactPage .cols .habit{margin-top:36rem}
+.compactPage .habit .homeLine{display:flex;justify-content:space-between;border-bottom:var(--l)}
+.compactPage .homeLine:not(:has(.hname)),.compactPage .homeLine :is(small,.heart:not(.selectedDate)){display:none}
+.compactPage .homeLine button.heart{width:42rem;flex:none;background:none;font-size:23rem}
+.compactPage .homeLine button.hname{padding:10rem 0}
+.compactPage .week{display:block;border:none;margin-top:14rem}
+.compactPage .week article:not(.note){display:grid;grid-template-columns:50rem minmax(0,1fr) 15rem;gap:3rem 12rem;padding:16rem 8rem;height:auto;min-height:82rem;border:none;border-bottom:var(--l);align-content:center;position:relative}
+.compactPage .week article.active{background:#fbe2e2;border-radius:8rem}
+.compactPage .week article:not(.note):after{content:'›';position:absolute;right:9rem;top:50%;transform:translateY(-50%);font-size:23rem;color:#88545b}
+.compactPage .week article:not(.note)>.row{grid-column:1;grid-row:1/6;align-self:stretch;display:flex;flex-direction:column;justify-content:center;margin:0;border-right:var(--l);padding-right:10rem}
+.compactPage .week article h2{font:300 23rem/1.1 m;letter-spacing:-1rem}
+.compactPage .week article:not(.note) small{font-size:11rem;letter-spacing:.5rem}
+.compactPage .week article:not(.note) p,.compactPage .week .more{grid-column:2;margin:0;padding-block:0;font:400 14rem/1.4 m}
+.compactPage main :is(.cols,.week) .note{height:auto;min-height:124rem;padding:18rem;border:1px dashed #e2a6ac;border-radius:10rem}
+.compactPage .week .note{margin:30rem 0 0}
+.compactPage main .note .ink{margin:14rem 0 0;font:italic 20rem/1.35 Georgia;max-height:none;overflow-wrap:anywhere}
+.compactPage .note .flower{width:50rem;height:60rem;right:9rem;bottom:10rem}
+.compactPage .day .paper{margin:36rem 0 0;height:clamp(470rem,70dvh,750rem);padding:0 10rem 14rem;width:100%}
+.compactPage .paper .bar{flex-wrap:wrap;justify-content:center;height:auto;gap:2rem;padding-block:8rem}
+.compactPage .paper .bar button{padding:4rem;min-width:30rem}
+.compactPage .paper .bar .tool span{display:none}
+.compactPage .paper textarea{font-size:16px}
+.compactPage dialog{width:min(94vw,420rem);max-height:90dvh;padding:18rem}
+.compactPage dialog :is(input,textarea,select){font-size:16px}
+.compactPage dialog h2{font-size:19rem}
+}
+@media(max-width:700px){
+.phoneTop{order:-1}
+.compactPage .week article:not(.note) .row small{font-size:0;letter-spacing:0}
+.compactPage .week article:not(.note) .row small:after{content:attr(data-short);font-size:11rem;letter-spacing:.7rem}
+.compactPage .week article:not(.note)>.row{gap:4rem}
+.compactPage .stack .task button.badge{min-height:26rem;padding:4rem 6rem}
+.compactPage .arrows button[type=button]{min-height:36rem}
+.compactPage .phoneTop button.expandPaper{left:16rem;right:auto;background:none;color:var(--b)}
+.compactPage body.phoneDrawing :is(.head,.day section,.phoneDock,.phoneTop button:not(.expandPaper)){display:none}
+.compactPage body.phoneDrawing main{padding:0 6rem}
+.compactPage body.phoneDrawing .day .paper{height:calc(100dvh - 56rem);margin:0}
+.compactPage .inkPanel .inkActions button{font-size:13rem;padding:7rem}
+.compactPage .inkPanel .bar .divider{display:none}
+.compactPage .inkPanel .bar button{min-width:clamp(25rem,8vw,40rem);padding:3rem}
+.compactPage .inkPanel .pickbox{padding:14rem 11rem}
+.compactPage .inkPanel .colors>*{width:clamp(19rem,6.1vw,30rem);height:clamp(19rem,6.1vw,30rem)}
+.compactPage .inkPanel .colors{gap:4rem}
+.compactPage .inkPanel .eraseMenu{left:2%;max-width:96%}
+}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -645,7 +735,7 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 let s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-const version='&v=20'
+const version='&v=21'
 function go(v,t=s,draw=false){
  db.selected=t;save()
  const target='?'+v+version+(draw?'&draw':'')+($('.fold')?'#mini':'#full')
@@ -2347,6 +2437,50 @@ return ()=>{selectTool(0);dismiss();paper.scrollIntoView({block:'start'})}
 }
 
 for(const link of all('nav a[href]'))link.search+=version
+const mobileTabs=['home','week','day','month']
+const compactPages=mobileTabs.slice(0,3)
+if(compactPages.includes(n))document.documentElement.classList.add('compactPage')
+const phoneTop=document.createElement('div')
+phoneTop.className='phoneTop'
+phoneTop.innerHTML='<span>CHÉRIE</span>'
+const quick=btn(phoneTop,'',()=>tools.lastElementChild.click())
+quick.setAttribute('aria-label','Добавить запись');quick.innerHTML=icon('M5 12h14M12 5v14')
+const dock=document.createElement('div')
+dock.className='phoneDock';dock.setAttribute('role','navigation');dock.setAttribute('aria-label','Разделы')
+document.body.append(phoneTop,dock)
+function phoneLink(parent,id){
+ const source=all('nav a[href]').find(a=>a.search.split('&')[0]==='?'+id)
+ const a=source.cloneNode(true)
+ a.className=''
+ a.href='?'+id+version
+ if(id===n)a.setAttribute('aria-current','page')
+ if(id==='day')a.innerHTML=icon('M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0')+'День'
+ parent.append(a)
+}
+mobileTabs.forEach(id=>phoneLink(dock,id))
+const morePhone=btn(dock,'',()=>{
+ const box=document.createElement('dialog');box.className='phoneMore'
+ box.innerHTML='<div class="editor-head"><h2>Ещё</h2><button class="close" aria-label="Закрыть">'+icon('M6 6L18 18M6 18L18 6')+'</button></div>'
+ for(const id of ['year','projects','goals','habits','wishlist','budget'])phoneLink(box,id)
+ document.body.append(box);box.querySelector('button').onclick=()=>box.close()
+ box.onclose=()=>box.remove();box.showModal()
+})
+morePhone.innerHTML=icon('M4 12h.2M12 12h.2M20 12h.2')+'Ещё'
+if(!mobileTabs.includes(n))morePhone.setAttribute('aria-current','page')
+if(n==='week')all('.week article:not(.note) .row small').forEach((el,i)=>el.dataset.short=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i])
+if(n==='day'){
+ const expand=btn(phoneTop,'',()=>{
+  const full=document.body.classList.toggle('phoneDrawing')
+  expand.setAttribute('aria-pressed',full)
+  expand.setAttribute('aria-label',full?'Свернуть лист':'Развернуть лист')
+  expand.innerHTML=icon(full?'M3 9h6V3M21 15h-6v6M3 15h6v6M21 9h-6V3':'M3 9V3h6M21 15v6h-6M3 15v6h6M21 9V3h-6')
+  if(!full)document.querySelector('.paper').scrollIntoView({block:'nearest'})
+ })
+ expand.className='expandPaper'
+ expand.setAttribute('aria-label','Развернуть лист')
+ expand.innerHTML=icon('M3 9V3h6M21 15v6h-6M3 15v6h6M21 9V3h-6')
+}
+
 function render(){
 if(n==='year')return renderYear()
 if(n==='wishlist')return renderWishes()
