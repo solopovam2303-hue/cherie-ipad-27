@@ -313,6 +313,10 @@ dialog.viewer{width:fit-content;padding:0;max-width:94vw}
 .projects .task{min-height:57rem}
 .cover{padding-right:34%}
 }
+dialog .removeObject{align-self:flex-start;background:transparent;color:var(--b);font:400 15rem m;padding:12rem 0}
+dialog .removeObject:hover,dialog .removeObject:focus-visible{text-decoration:underline}
+dialog .objectName{font:400 20rem/1.35 m;overflow-wrap:anywhere}
+dialog .consequences{font:400 16rem/1.5 m;margin:12rem 0 20rem}
 .taskFields label:nth-child(3){grid-column:1/-1}
 .cover:before{width:12%}.cover{padding-right:17%;min-height:110rem}
 .goalLinks{display:flex;flex-wrap:wrap;margin:-12rem 0 15rem}
@@ -454,6 +458,41 @@ dialog.library{width:574rem;padding:25rem 32rem;outline:none}
 .stamp button.grip{top:auto;left:auto}
 .library button.dropPack{font-size:14rem;padding:4rem 0 15rem}
 .tiles.isEmpty{display:block;color:#805e65}
+
+.paper .bar{gap:4rem;flex-wrap:nowrap;min-height:74rem;justify-content:space-between}
+.paper .bar .tool{display:flex;align-items:center;justify-content:center;gap:6rem;padding:10rem 8rem;font-size:14rem;color:#663e47;border-radius:8rem}
+.paper .bar .tool svg,.paper .bar .tiny{width:20rem;height:20rem}
+.paper .bar .chosen{background:#f5ced5;color:#84223d}
+.tool .pigment{width:12rem;height:12rem;border-radius:100%}
+.paper .bar .divider{height:23rem;width:1px;background:#d8b8ba}
+.pickbox{position:absolute;background:#fffdf9;top:69rem;left:18rem;width:min(390rem,96%);box-shadow:0 7rem 28rem #6023331a;border:1px solid #e8d9d4;padding:20rem 22rem;border-radius:16rem;color:#352729;z-index:20}
+.pickbox.marker{left:min(92rem, max(2%, 98% - 390rem))}
+.pickbox:before{content:'';position:absolute;top:-7rem;left:50rem;width:12rem;height:12rem;border:solid #e8d9d4;border-width:1px 0 0 1px;transform:rotate(45deg);background:#fffdf9}
+.pickbox small{font:400 15rem m;letter-spacing:0;text-transform:none;color:#40282c}
+.colors,.widths{display:flex;justify-content:space-between;margin:13rem 0 21rem;gap:6rem}
+.colors button,.colors label{width:29rem;height:29rem;border-radius:100%;display:grid;place-items:center}
+.colors button[aria-pressed=true]{outline:1.5rem solid #80666a;outline-offset:3rem}
+.colors label{border:var(--l);font-size:20rem;color:#844454}
+.widths{margin-bottom:0}
+.widths button{flex:1;background:#f8f2ed;border-radius:8rem;height:46rem;display:grid;place-items:center}
+.widths .current{background:#f7dce0}
+.widths i{width:68%;border-radius:8rem}
+.marker .widths i{transform:skew(-12deg);opacity:.62;border-radius:1rem}
+.pickbox .value{color:#92616a;font-size:13rem}
+
+.paper{position:relative;container-type:inline-size}
+.paper .bar button{margin:0;justify-content:center;min-width:32rem;padding:5rem}
+.paper .bar button svg{width:20rem;height:20rem}
+.paper .bar button:last-child{margin:0}
+.pickbox .row{display:flex;justify-content:space-between}
+.pickbox button,.colors label{padding:0;cursor:pointer;min-width:0}
+.colors label{position:relative}
+.colors input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pickbox button:hover,.bar button:hover{filter:brightness(.93)}
+.colors label:focus-within,.paper button:focus-visible{outline:2rem solid #80666a}
+@container(max-width:465rem){.paper .bar .tool span:first-of-type{display:none}.paper .bar .tool{padding:5rem}}
+@container(min-width:465rem) and (max-width:555rem){.paper .bar .tool{padding-inline:3rem;gap:3rem;font-size:13rem}}
+.paper .bar button:last-child svg path{stroke-width:4}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -653,6 +692,7 @@ function editProject(p){
   db.current=p.id;archive=!!p.archived
  })
  if(p){
+  removal(f,p,'project')
   f.elements.title.value=p.name;f.info.value=p.description;f.due.value=p.deadline
   btn(f.querySelector('.row'),p.archived?'Восстановить':'В архив',()=>{
    p.archived=!p.archived;archive=false;db.current=db.projects.find(v=>!v.archived)?.id;save();f.closest('dialog').close();render()
@@ -789,6 +829,46 @@ function taskRow({day,x},parent){
   if(n==='goals')projectBadge(line,{project:x.project})
   swipeRow(parent,line,x)
  }
+
+function removal(form,obj,kind){
+ const goal=kind==='goal',label=goal?'Удалить цель':'Удалить проект'
+ const remove=btn(form,label,()=>{
+  const linked=x=>x[kind]===obj.id
+  const eligible=x=>linked(x)&&!(goal&&x.project)
+  const count=lists().flatMap(r=>r.list).filter(eligible).length
+  const confirmForm=pop(label+'?', '<p class="objectName"></p><p class="consequences"></p><label>Задач и событий · '+count+'<select name="handling"><option value="keep">Оставить</option><option value="drop">Удалить вместе с '+(goal?'целью':'проектом')+'</option></select></label>',f=>{
+   const drop=count&&f.elements.handling.value==='drop'
+   const copy=JSON.parse(JSON.stringify(db))
+   for(const list of [...Object.values(copy.days).map(day=>day.items),copy.unscheduled]){
+    for(let i=list.length-1;i>=0;i--){
+     if(drop&&eligible(list[i]))list.splice(i,1)
+     else if(linked(list[i]))delete list[i][kind]
+    }
+   }
+   if(goal){
+    copy.goals=copy.goals.filter(g=>g.id!==obj.id)
+    delete copy.goalId
+    for(const h of copy.routines||[])if(h.goal===obj.id)h.goal=''
+   }else{
+    copy.projects=copy.projects.filter(p=>p.id!==obj.id)
+    copy.current=copy.projects.find(p=>!!p.archived===archive)?.id
+    for(const g of copy.goals)g.projects=g.projects.filter(id=>id!==obj.id)
+   }
+   try{localStorage.setItem(key,JSON.stringify(copy))}catch{alert('Не удалось сохранить изменения. Удаление отменено.');return false}
+   db=copy;d=db.days[s]
+   form.closest('dialog').close()
+   if(!goal)for(const photo of obj.photos||[])images('readwrite',store=>store.delete(photo.id)).catch(()=>alert('Не удалось удалить файл фото из хранилища.'))
+  })
+  confirmForm.querySelector('.objectName').textContent=obj.name
+  confirmForm.querySelector('.consequences').textContent=(goal?'Проекты, их задачи и привычки останутся. Выбор касается только записей без проекта.':'Заметки, ссылки и фото проекта удалятся. Цели останутся.')+' Отменить удаление нельзя.'
+  confirmForm.querySelector('label').hidden=!count
+  const submit=confirmForm.querySelector('[type=submit]')
+  submit.textContent=label
+  confirmForm.elements.handling.onchange=e=>submit.textContent=e.target.value==='drop'?'Удалить вместе с записями':label
+  btn(confirmForm.querySelector('.row'),'Назад',()=>confirmForm.closest('dialog').close())
+ })
+ remove.className='removeObject'
+}
 const goalNav=all('nav a')[5]
 goalNav.href='?goals'+(document.body.classList.contains('fold')?'#mini':'#full')
 if(!db.goals){
@@ -850,6 +930,7 @@ function editGoal(g){
   db.goalId=g.id;achieved=stats(g).done
  })
  if(g){
+  removal(f,g,'goal')
   f.elements.title.value=g.name;f.area.value=g.area;f.due.value=g.deadline||'';f.why.value=g.why||''
   f.mode.value=g.mode;f.unit.value=g.unit||'';f.amount.value=g.value;f.targetValue.value=g.target||''
  }
@@ -1386,17 +1467,65 @@ let bar=$('.bar'),note=$('.paper textarea'),c=$('.paper canvas'),ctx=c.getContex
 note.value=d.text||'';note.oninput=()=>{d.text=note.value;save()}
 function paint(){
 let w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.lineJoin=ctx.lineCap='round'
-for(let l of lines){ctx.globalCompositeOperation=l.erase?'destination-out':'source-over';ctx.lineWidth=l.erase?38:4;ctx.strokeStyle='#86213b';ctx.beginPath();l.points.forEach(([x,y])=>ctx.lineTo(x*w,y*h));ctx.stroke()}}
+for(let l of lines){ctx.globalCompositeOperation=l.erase?'destination-out':'source-over';ctx.globalAlpha=l.marker ? .46 : 1;ctx.lineWidth=l.erase?38:(l.width||2)*2;ctx.strokeStyle=l.color||'#86213b';ctx.beginPath();l.points.forEach(([x,y])=>ctx.lineTo(x*w,y*h));ctx.stroke()}}
 new ResizeObserver(()=>{c.width=c.clientWidth*2;c.height=c.clientHeight*2;paint()}).observe(c)
 function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
-c.onpointerdown=e=>{if(current)return;c.setPointerCapture(e.pointerId);let [x,y]=point(e);current=e.pointerId;lines.push({erase:eraser,points:[[x,y],[x+.0001,y]]});redo=[];paint()}
+c.onpointerdown=e=>{if(current)return;c.setPointerCapture(e.pointerId);let [x,y]=point(e);current=e.pointerId;lines.push({...stroke(),points:[[x,y],[x+.0001,y]]});redo=[];paint()}
 c.onpointermove=e=>{if(current===e.pointerId){lines.at(-1).points.push(point(e));paint()}}
 c.onlostpointercapture=e=>{if(current===e.pointerId){current=null;save()}}
-let pencil=btn(bar,'Перо',()=>mode(false)),rub=btn(bar,'Ластик',()=>mode(true))
-function mode(v){eraser=v;pencil.classList.toggle('selected',!v);rub.classList.toggle('selected',v)}mode(false)
-btn(bar,'↶',()=>{if(lines.length)redo.push(lines.pop());paint();save()}).title='Отменить'
-btn(bar,'↷',()=>{if(redo.length)lines.push(redo.pop());paint();save()}).title='Повторить'
-btn(bar,'Очистить',()=>{if(lines.length&&confirm('Очистить штрихи пера? Стикеры останутся на листе.')){lines.length=0;redo=[];paint();save()}})
+const colors=['#87263E','#D68E9F','#67463F','#383638','#91A38A','#ADA0CB','#90B4D1','#F1D99B']
+const icons=['M3 21l3-10 9-7 5 5-7 9zM3 21l6-6M11 7l6 6M16 5l2-2 3 3-2 2','M4 16L15 3l6 6-12 11zM5 17l-2 4h6M10 9l6 6','M3 14L14 3l7 7-11 11H9zM8 9l7 7M10 21h11','M21 12V6Q21 3 18 3H6Q3 3 3 6V18Q3 21 6 21H12L21 12H15Q12 12 12 15V21M8 8h.1M14 8h.1M7 12q2 2 3 1']
+const shades=['Винный','Розовый','Кофейный','Графит','Шалфей','Сирень','Голубой','Сливочный']
+const widths=[[1.4,3,6],[7,12,18]]
+const prefs=db.brushes??=[{color:colors[0],size:1},{color:colors[7],size:2}]
+let active=0
+function stroke(){return active===2?{erase:true}:{marker:active===1,color:prefs[active].color,width:widths[active][prefs[active].size]}}
+const picker=document.createElement('div')
+paper.append(picker);picker.hidden=true
+const tools=['Перо','Маркер','Ластик'].map((name,i)=>{
+ const b=btn(bar,'',()=>{const hide=i===2||active===i&&!picker.hidden;active=i;picker.hidden=hide;refresh()})
+ b.className='tool';b.setAttribute('aria-label',name)
+ b.innerHTML=icon(icons[i])+'<span>'+name+'</span>'+(i<2?'<span class="pigment"></span>':'')
+ return b
+})
+const rub=tools[2]
+function refresh(){
+ tools.forEach((b,i)=>{
+  b.classList.toggle('chosen',i===active);b.setAttribute('aria-pressed',i===active)
+  if(i<2){b.lastChild.style.background=prefs[i].color;b.setAttribute('aria-expanded',active===i&&!picker.hidden)}
+ })
+ if(picker.hidden)return
+ const pref=prefs[active]
+ picker.className='pickbox'+(active?' marker':'')
+ picker.innerHTML='<div class="row"><small>Цвет '+(active?'маркера':'пера')+'</small><div class="value"></div></div><div class="colors"></div><div class="row"><small>Толщина</small><div class="value"></div></div><div class="widths"></div>'
+ picker.querySelector('.value').textContent=shades[colors.indexOf(pref.color)]||pref.color
+ const sizes=active?['Узкий','Средний','Широкий']:['Тонкая','Средняя','Толстая']
+ picker.querySelectorAll('.value')[1].textContent=sizes[pref.size]
+ function set(change){Object.assign(pref,change);save();refresh()}
+ const palette=picker.querySelector('.colors')
+ colors.forEach((color,i)=>{
+  const b=btn(palette,'',()=>set({color}))
+  b.style.background=color;b.setAttribute('aria-label',shades[i]);b.setAttribute('aria-pressed',color===pref.color)
+ })
+ palette.insertAdjacentHTML('beforeend','<label>+<input type="color" aria-label="Свой цвет"></label>')
+ const input=palette.querySelector('input');input.value=pref.color;input.onchange=()=>set({color:input.value.toUpperCase()})
+ widths[active].forEach((w,size)=>{
+  const b=btn(picker.querySelector('.widths'),'',()=>set({size}))
+  b.setAttribute('aria-label',sizes[size]);b.classList.toggle('current',size===pref.size)
+  b.innerHTML='<i></i>';b.firstChild.style.background=pref.color;b.firstChild.style.height=w+'rem'
+ })
+}
+refresh()
+function dismiss(){if(!picker.hidden){picker.hidden=true;refresh()}}
+document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target)&&!tools.some(t=>t.contains(e.target)))dismiss()},true)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()})
+bar.insertAdjacentHTML('beforeend','<div class="divider"></div>')
+function command(name,path,fn){
+ const b=btn(bar,'',fn);b.title=name;b.setAttribute('aria-label',name);b.innerHTML=icon(path)
+}
+command('Отменить','M4 10h10a6 6 0 0 1 0 12M9 5l-5 5 5 5',()=>{if(lines.length)redo.push(lines.pop());paint();save()})
+command('Повторить','M20 10H10a6 6 0 0 0 0 12M15 5l5 5-5 5',()=>{if(redo.length)lines.push(redo.pop());paint();save()})
+command('Очистить рисунок','M4 12h1M11 12h1M18 12h1',()=>{if(lines.length&&confirm('Очистить рисунок? Стикеры и текст останутся.')){lines.length=0;redo=[];paint();save()}})
 const wine='#96233f',pink='#f5b5c2',green='#859368',cream='#fff0ce'
 function decal(i){
 const p=(d,fill='none',stroke=wine,w=2)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
@@ -1511,7 +1640,7 @@ document.addEventListener('pointerdown',e=>{
  if(!e.target.closest('.stamp,.stampActions,.undo'))unpick()
 },true)
 const launch=btn(bar,'Стикеры',library)
-launch.className='stickerLaunch';rub.after(launch)
+launch.className='stickerLaunch tool';launch.setAttribute('aria-label','Стикеры');launch.innerHTML=icon(icons[3])+'<span>Стикеры</span>';rub.after(launch)
 function library(){
  const dialog=document.createElement('dialog');dialog.className='library';document.body.append(dialog)
  dialog.innerHTML='<div class="editor-head"><h2>Стикеры</h2><button class="close" type="button" aria-label="Закрыть">'+icon('M6 6L18 18M6 18L18 6')+'</button></div><div class="packs"></div><div class="shelf"></div><div class="hint">Нажми на стикер, чтобы добавить его на лист</div>'
