@@ -291,7 +291,7 @@ dialog input[type=date]{-webkit-appearance:none;appearance:none}
 .project p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .project{min-width:0}
 .cover{padding-right:34%;min-height:145rem}
-.cover h2{font-size:36rem}
+.cover h2{font-size:30rem}
 .projects .task{height:auto;min-height:49rem;padding-block:9rem}
 .projects .task span{min-width:0;overflow-wrap:anywhere;white-space:normal}
 .projects .note .ink{max-height:none;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -324,7 +324,7 @@ dialog.viewer{width:fit-content;padding:0;max-width:94vw}
 .goals .project h2{margin:9rem 0 17rem}
 .goals .project small{font:400 14rem m;text-transform:none;letter-spacing:0;overflow-wrap:anywhere;color:#81525d}
 .goals .project .row{gap:7rem}
-.goals .cover h2{font:400 32rem/1.16 m;letter-spacing:-.7rem;text-transform:none}
+.goals .cover h2{font:400 28rem/1.16 m;letter-spacing:-.7rem;text-transform:none}
 .goals .cover small,.outcome h3{overflow-wrap:anywhere}
 .goals .cover{margin-bottom:20rem}
 .outcome{margin-bottom:29rem}
@@ -345,7 +345,8 @@ dialog.viewer{width:fit-content;padding:0;max-width:94vw}
 .fold nav a{height:clamp(39rem,5.9dvh,56rem)}
 .tracking .head{height:146rem;padding-bottom:24rem}
 .tracking .head:after{bottom:8rem;height:14rem}
-.tracking .head h1{font-size:47rem}
+.tracking .head h1{font-size:41rem}
+.projects .head h1,main:has(.week) .head h1{font-size:clamp(26rem,4.25vw,45rem)}
 .tracking button.new{background:var(--b);color:white;padding:13rem 19rem}
 .tracking .period{display:flex;align-items:center;justify-content:space-between;height:82rem}
 .period h2,.finance h2{font-size:23rem}
@@ -385,14 +386,24 @@ button.heart:hover:not(:disabled){background:#f4cbd2}
 .overview,.finance{display:grid;gap:22rem;grid-template-columns:repeat(3,minmax(0,1fr))}
 .overview>div{background:#fbe6e6;padding:22rem 18rem}
 .overview p{font-size:25rem;margin-top:14rem;overflow-wrap:anywhere}
-.finance{grid-template-columns:1.45fr 1fr;margin-top:34rem;gap:34rem}
-.finance h2{margin-bottom:15rem}
-.finance .meter{margin:12rem 0 34rem}
+.finance{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-top:24rem;gap:22rem;align-items:start}
+.finance>section,.finance>aside{background:#fcf0ed;padding:24rem 26rem;min-width:0;width:100%}
+.finance button[type=button]{display:flex;align-items:center;gap:6rem;text-align:left;padding:0;min-height:44rem}
+.finance button svg{width:15rem;height:15rem;stroke-width:1.9;flex:none}
+.finance button:hover{background:transparent;text-decoration:underline}
+.finance h2+div,.finance h2+button{margin-top:4rem}
+.finance h2:not(:first-child){border-top:var(--l);padding-top:22rem;margin-top:22rem}
+.finance .row{gap:12rem}
+.finance .moneyRow:last-child{border-bottom:0}
+.finance .empty{color:#806562;font-size:14rem}
+.finance h2{font-size:21rem;margin:0}
+.finance .meter{margin:10rem 0 0}
 .moneyRow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:15rem;align-items:center;padding:18rem 0;border-bottom:var(--l)}
 .moneyRow div,.finance span{overflow-wrap:anywhere}
 .finance label{flex:none}.finance p{margin:16rem 0}
 @media(orientation:portrait){
-.tracking .head h1{font-size:39rem}
+.tracking .head h1{font-size:34rem}
+.projects .head h1,main:has(.week) .head h1{font-size:clamp(23rem,3.8vw,35rem)}
 .strip{grid-template-columns:146rem repeat(var(--days),minmax(0,1fr)) 39rem}
 .blocks{grid-template-columns:1fr 1fr}
 .blocks .note{grid-column:1/-1}
@@ -412,7 +423,7 @@ button.heart:hover:not(:disabled){background:#f4cbd2}
 .fundNumbers p{font-size:18rem;margin-top:8rem}
 .reserve summary{padding:14rem 0 4rem;color:var(--b)}
 dialog form>p{margin:14rem 0}
-.expenses{margin-bottom:26rem}
+.finance .expenses{margin-bottom:0}
 @media(orientation:portrait){.reserve>.row{align-items:flex-start;flex-direction:column;gap:6rem}.fundNumbers small{display:block;min-height:36rem}.vaultActions{gap:4rem}.reserve{padding-inline:16rem}}
 .paper .bar{gap:4rem;flex-wrap:wrap;min-height:64rem;height:auto;padding-block:6rem}
 .paper .bar button{font-size:15rem;min-height:40rem;padding-inline:8rem}
@@ -1221,7 +1232,16 @@ function budget(month){
   line.lastChild.textContent=(x.kind==='in'?'+ ':'− ')+rub(x.amount)
   action(line,()=>transaction(x),'Изменить запись '+x.category);(x.kind==='in'?receipts:log).append(line)
  }
- btn(log,'＋ Расход',()=>transaction());btn(receipts,'＋ Доход',()=>transaction(null,'in'))
+ function addAction(el,label){
+  el.innerHTML=icon('M2 12H22M12 2V22')
+  el.append(label)
+ }
+ for(const [container,label,kind] of [[log,'Расход','out'],[receipts,'Доход','in']]){
+  const add=btn(container,'',()=>transaction(null,kind))
+  addAction(add,label);container.prepend(add)
+ }
+ if(!limit){addAction(button,'Установить лимит');aside.querySelector('.meter').hidden=true}
+ if(!cats.size)aside.insertAdjacentHTML('beforeend','<p class="empty">В этом месяце пока нет расходов.</p>')
  for(const [cat,value] of [...cats].sort((a,b)=>b[1]-a[1])){
   const line=document.createElement('p');line.className='row';line.innerHTML='<span></span><label>'+rub(value)+'</label>';line.firstChild.textContent=cat;aside.append(line)
  }
