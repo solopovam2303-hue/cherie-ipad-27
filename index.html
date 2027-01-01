@@ -166,7 +166,7 @@ main{min-width:0;padding-bottom:38rem}
 @keyframes mark{from,40%{background:#fbe2e2}to{background:transparent}}
 .head{padding-bottom:32rem;gap:8rem}
 .head>div:first-child{min-width:0}
-.head h1{font-size:clamp(28rem,5vw,53rem);white-space:nowrap}
+.head h1{font-size:36rem;white-space:nowrap}
 .arrows{display:flex;flex:none;align-items:center;margin-top:24rem}
 .arrows button[type=button]{display:grid;place-items:center;min-width:46rem;min-height:46rem;line-height:1;font-size:16rem;padding:0 6rem}
 body:not(.fold) .arrows button svg{transform:none}
@@ -175,7 +175,7 @@ body:not(.fold) .arrows button svg{transform:none}
 .day .paper{margin-bottom:0}
 @media(orientation:portrait){
  .day section>div+div{margin-top:0}
- .head h1{font-size:clamp(25rem,4.2vw,40rem)}
+ .head h1{font-size:29rem}
  .day section{grid-template-columns:repeat(2,minmax(0,1fr))}
  .cols .habit span{margin-left:9rem}
 }
@@ -291,7 +291,7 @@ dialog input[type=date]{-webkit-appearance:none;appearance:none}
 .project p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .project{min-width:0}
 .cover{padding-right:34%;min-height:145rem}
-.cover h2{font-size:30rem}
+.cover h2{font-size:23rem;letter-spacing:-.5rem}
 .projects .task{height:auto;min-height:49rem;padding-block:9rem}
 .projects .task span{min-width:0;overflow-wrap:anywhere;white-space:normal}
 .projects .note .ink{max-height:none;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -324,7 +324,7 @@ dialog.viewer{width:fit-content;padding:0;max-width:94vw}
 .goals .project h2{margin:9rem 0 17rem}
 .goals .project small{font:400 14rem m;text-transform:none;letter-spacing:0;overflow-wrap:anywhere;color:#81525d}
 .goals .project .row{gap:7rem}
-.goals .cover h2{font:400 28rem/1.16 m;letter-spacing:-.7rem;text-transform:none}
+.goals .cover h2{font:400 21rem/1.3 m;letter-spacing:-.3rem;text-transform:none}
 .goals .cover small,.outcome h3{overflow-wrap:anywhere}
 .goals .cover{margin-bottom:20rem}
 .outcome{margin-bottom:29rem}
@@ -346,7 +346,7 @@ dialog.viewer{width:fit-content;padding:0;max-width:94vw}
 .tracking .head{height:146rem;padding-bottom:24rem}
 .tracking .head:after{bottom:8rem;height:14rem}
 .tracking .head h1{font-size:41rem}
-.projects .head h1,main:has(.week) .head h1{font-size:clamp(26rem,4.25vw,45rem)}
+.week article h2{font-size:28rem}
 .tracking button.new{background:var(--b);color:white;padding:13rem 19rem}
 .tracking .period{display:flex;align-items:center;justify-content:space-between;height:82rem}
 .period h2,.finance h2{font-size:23rem}
@@ -403,7 +403,7 @@ button.heart:hover:not(:disabled){background:#f4cbd2}
 .finance label{flex:none}.finance p{margin:16rem 0}
 @media(orientation:portrait){
 .tracking .head h1{font-size:34rem}
-.projects .head h1,main:has(.week) .head h1{font-size:clamp(23rem,3.8vw,35rem)}
+.week article h2{font-size:26rem}
 .strip{grid-template-columns:146rem repeat(var(--days),minmax(0,1fr)) 39rem}
 .blocks{grid-template-columns:1fr 1fr}
 .blocks .note{grid-column:1/-1}
