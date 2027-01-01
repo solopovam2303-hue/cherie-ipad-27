@@ -596,6 +596,32 @@ body:not(.fold) header .tools{justify-content:space-around}
 .yearPhotos{grid-template-columns:repeat(2,minmax(0,32%));justify-content:center}
 }
 body:not(.fold) .yearSwitch button svg{transform:none}
+.inkPanel{container-type:inline-size}
+.inkPanel .bar{display:flex;align-items:center;justify-content:space-between;gap:2rem;width:100%;flex-wrap:wrap}
+.inkPanel .bar button{display:flex;align-items:center;justify-content:center;min-height:40rem;min-width:32rem;gap:4rem;padding:5rem;font:400 14rem m;color:#663e47}
+.inkPanel .bar button svg,body:not(.fold) .inkPanel .bar button svg{transform:none;width:20rem;height:20rem}
+.inkPanel .bar button:last-child svg path{stroke-width:4}
+.inkPanel .bar button.chosen,.eraseMenu button[aria-pressed=true]{background:#f5ced5}
+.inkPanel button:disabled{opacity:.42}
+.inkPanel .bar .tool{padding:5rem}
+@container(max-width:780rem){.inkPanel .bar .tool span:not(.pigment){display:none}}
+.inkPanel .pickbox{top:100%;left:0;max-width:98%;z-index:30}
+.paper.inkPanel .pickbox{top:70rem}
+.inkPanel .pickbox.marker{left:min(12%,max(0%,100% - 390rem))}
+.inkPanel .eraseMenu{left:16%;width:auto;max-width:82%;padding:10rem}
+.inkActions:not(:empty){display:flex;justify-content:center;position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:12;white-space:nowrap;background:#fffaf4;box-shadow:0 3rem 12rem #72334425;border-radius:10rem;padding:5rem;font-size:14rem}
+.paper .inkActions:not(:empty){top:73rem}
+.wishes .wishExtras{z-index:15;display:block;padding:4rem 0}
+.wall canvas.inkSurface{position:absolute;left:0;width:100%;z-index:8;touch-action:none;clip-path:inset(0 4% 0 0)}
+.wishSticker img{width:100%;height:auto;object-fit:contain}
+.wall .wishEmpty[hidden]{display:none}
+.inkPanel .inkSurface{touch-action:none}
+.inkPanel .stampActions{z-index:12}
+.paper .bar[data-mode="2"] .tool.chosen,.paper .bar[data-mode="3"] .tool.chosen,.paper .bar[data-mode="4"] .tool.chosen{color:#812039}
+.inkPanel .inkSurface{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.inkPanel .bar .tool[aria-pressed=true]{background:#f5ced5}
+.inkPanel .eraseMenu button{min-height:42rem}
+.inkPanel .bar button[aria-label="Выбор"] svg{transform:none}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -613,7 +639,7 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 let s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-const version='&v=17'
+const version='&v=18'
 function go(v,t=s,draw=false){
  db.selected=t;save()
  const target='?'+v+version+(draw?'&draw':'')+($('.fold')?'#mini':'#full')
@@ -779,13 +805,13 @@ function taskFields(box,task){
  select.onchange=time.oninput=sync;sync()
  box.querySelector('textarea').after(fields)
 }
-function pop(title,html,submit){
+function pop(title,html,submit,redraw=true){
  const dialog=document.createElement('dialog');document.body.append(dialog)
  dialog.innerHTML='<form><div class="editor-head"><h2></h2><button class="close" type="button" aria-label="Закрыть">'+icon('M6 6l12 12M18 6L6 18')+'</button></div>'+html+'<div class="row"><button type="submit">Сохранить</button></div></form>'
  dialog.querySelector('h2').textContent=title
  const f=dialog.querySelector('form')
  dialog.querySelector('.close').onclick=()=>dialog.close()
- f.onsubmit=e=>{e.preventDefault();if(submit(f)===false)return;save();dialog.close();render()}
+ f.onsubmit=e=>{e.preventDefault();if(submit(f)===false)return;save();dialog.close();if(redraw)render()}
  dialog.onclose=()=>dialog.remove()
  dialog.showModal();return f
 }
@@ -1628,6 +1654,7 @@ function wishForm(old){
  }
 }
 function renderWishes(){
+ disposeInk?.()
  const scroll=main.scrollTop
  wishNav.className='on';main.className='tracking wishes'
  wishURLs.forEach(u=>URL.revokeObjectURL(u));wishURLs=[]
@@ -1648,7 +1675,7 @@ function renderWishes(){
   Object.assign(el.style,{left:pos.x+'%',top:pos.y+'cqw',width:pos.w+'%',transform:'rotate('+pos.a+'deg)'})
  }
  function grow(){
-  bottom=Math.max(0,...items.map(w=>w.positions[board].y+w.positions[board].w+9),...art.stickers.map(o=>o.y+o.w),...art.marks.map(m=>m.end))
+  bottom=Math.max(0,...items.map(w=>w.positions[board].y+w.positions[board].w+9),...art.stickers.map(o=>o.y+o.w),...art.marks.map(m=>m.end||0))
   const height=Math.max(62,bottom+20)
   wall.style.height=height+'cqw'
   wall.querySelector('.wishInk')?.setAttribute('viewBox','0 0 1000 '+height*10)
@@ -1718,48 +1745,17 @@ function renderWishes(){
  if(db.showWish||placed){delete db.showWish;save()}
  if(!grid){
   const extras=document.createElement('div');extras.className='wishExtras';wall.before(extras)
-  extras.classList.toggle('editing',drawing)
-  
-  const draw=btn(extras,drawing?'Закончить рисунок':'Перо',()=>{drawing=!drawing;render()})
-  draw.setAttribute('aria-pressed',drawing)
-  btn(extras,'↶ Штрих',()=>{art.marks.pop();update()}).disabled=!art.marks.length
-  btn(extras,'Стикеры',()=>{
-   const f=pop('Стикеры','<div class="wishKit"></div>',()=>false)
-   f.querySelector('.row').remove()
-   for(let j=0;j<12;j++){
-    const b=btn(f.querySelector('.wishKit'),'',()=>{
-     art.stickers.push({x:43,y:Math.max(3,(innerHeight*.45-wall.getBoundingClientRect().top)*100/wall.clientWidth),w:15,a:0,id:j})
-     drawing=false;f.closest('dialog').close();update()
-    })
-    b.innerHTML=decal(j);b.setAttribute('aria-label','Стикер '+(j+1))
-   }
-  })
+  extras.innerHTML='<div class="bar"></div>'
   for(const st of art.stickers){
-   const el=document.createElement('div');el.className='wishSticker';wall.append(el);el.innerHTML=decal(st.id);movable(el,st,true)
+   const el=document.createElement('div');el.className='wishSticker';wall.append(el);stickerArt(el,st.id);movable(el,st,true)
   }
   grow()
-  const layer=document.createElementNS('http://www.w3.org/2000/svg','svg')
-  layer.classList.add('wishInk');wall.append(layer)
-  layer.setAttribute('viewBox','0 0 1000 '+parseFloat(wall.style.height)*10)
-  layer.setAttribute('preserveAspectRatio','none')
-  function path(m){
-   const line=document.createElementNS(layer.namespaceURI,'polyline');line.setAttribute('points',m.points);layer.append(line);return line
-  }
-  art.marks.forEach(path)
-  if(drawing){
-   layer.classList.add('drawing')
-   let line,m
-   layer.onpointerdown=e=>{
-    if(!e.isPrimary)return
-    layer.setPointerCapture(e.pointerId);m={points:'',end:0};line=path(m);layer.onpointermove(e)
-   }
-   layer.onpointermove=e=>{
-    if(!line||!e.isPrimary)return
-    const r=wall.getBoundingClientRect(),x=Math.round((e.clientX-r.left)*1000/r.width),y=Math.round((e.clientY-r.top)*1000/r.width)
-    m.end=Math.max(m.end,y/10);m.points+=x+','+y+' ';line.setAttribute('points',m.points)
-   }
-   layer.onlostpointercapture=()=>{if(line){art.marks.push(m);line=null;update()}}
-  }
+  const canvas=document.createElement('canvas')
+  wall.append(canvas)
+  inkPanel(extras,extras.firstChild,canvas,wall,art,true,({id})=>{
+   art.stickers.push({x:43,y:Math.max(3,(innerHeight*.45-wall.getBoundingClientRect().top)*100/wall.clientWidth),w:15,a:0,id})
+   update()
+  },grow)
  }
  if(!items.length&&!drawing&&(grid||!art.stickers.length&&!art.marks.length)){
   const empty=btn(wall,'',()=>wishForm())
@@ -1900,6 +1896,409 @@ function renderYear(){
  })
 }
 
+const catalog=db.stickerKit??={packs:[],stars:[],recent:[]}
+const base=['Вишни','Бант','Сердце','Кофе','Искры','Цветок','Матча','Письмо','Клубника','Камера','Заметка','Карандаш'].map((name,id)=>({name,id}))
+const artCache=new Map()
+function stickerArt(el,id){
+ if(typeof id==='number'){el.innerHTML=decal(id);return}
+ const img=new Image();img.draggable=false;img.alt='Стикер';el.append(img)
+ if(!artCache.has(id))artCache.set(id,images('readonly',store=>store.get(id)).then(blob=>URL.createObjectURL(blob)))
+ artCache.get(id).then(src=>img.src=src).catch(()=>img.alt='Недоступно')
+}
+
+function stickerLibrary(launch,insert){
+function library(){
+ const dialog=document.createElement('dialog');dialog.className='library';document.body.append(dialog)
+ dialog.innerHTML='<div class="editor-head"><h2>Стикеры</h2><button class="close" type="button" aria-label="Закрыть">'+icon('M6 6L18 18M6 18L18 6')+'</button></div><div class="packs"></div><div class="shelf"></div><div class="hint">Нажми на стикер, чтобы добавить его на лист</div>'
+ const shelf=dialog.querySelector('.shelf'),tabs=dialog.querySelector('.packs')
+ dialog.querySelector('.close').onclick=()=>dialog.close()
+ dialog.onclose=()=>{launch.classList.remove('selected');dialog.remove()}
+ launch.classList.add('selected')
+ function page(i){
+  shelf.replaceChildren()
+  ;[...tabs.children].forEach((b,j)=>b.classList.toggle('activeTab',i===j))
+  const packs=[{name:'CHÉRIE',items:base},...catalog.packs]
+  const entries=packs.flatMap(pack=>pack.items)
+  const list=i===0?packs:i===3?catalog.packs:[{name:i===1?'Избранное':'Недавние',items:(i===1?catalog.stars:catalog.recent).map(id=>entries.find(v=>v.id===id)).filter(Boolean)}]
+  const upload=btn(shelf,'＋ Загрузить набор',()=>importPack(()=>page(3)))
+  upload.className='uploadPack'
+  if(!list.length){const p=document.createElement('p');p.textContent='Выбери один или несколько файлов PNG или WebP.';shelf.append(p)}
+  for(const pack of list){
+   const label=document.createElement('h3');label.textContent=pack.name+' · '+pack.items.length;shelf.append(label)
+   const tiles=document.createElement('div');tiles.className='tiles';shelf.append(tiles)
+   if(!pack.items.length)tiles.classList.add('isEmpty')
+   if(!pack.items.length)tiles.textContent=i===1?'Нажми на звёздочку рядом со стикером.':'Здесь появятся последние добавленные стикеры.'
+   for(const {id,name} of pack.items){
+    const tile=document.createElement('div');tiles.append(tile)
+    const pickArt=btn(tile,'',()=>{
+     catalog.recent=[id,...catalog.recent.filter(x=>x!==id)].slice(0,24)
+     dialog.close();insert({id,x:.5,y:.46,size:.29,angle:0})
+    })
+    pickArt.className='chooseArt';pickArt.setAttribute('aria-label',name);stickerArt(pickArt,id)
+    const star=btn(tile,'',()=>{
+     if(catalog.stars.includes(id))catalog.stars=catalog.stars.filter(x=>x!==id)
+     else catalog.stars.push(id)
+     save();if(i===1)page(i);else paintStar()
+    })
+    function paintStar(){
+     const yes=catalog.stars.includes(id)
+     star.textContent=yes?'★':'☆';star.setAttribute('aria-pressed',yes)
+     star.setAttribute('aria-label',yes?'Убрать из избранного':'В избранное')
+    }
+    star.className='favorite';paintStar()
+   }
+   if(i===3)btn(shelf,'Удалить набор',async()=>{
+    if(!confirm('Убрать набор из библиотеки? Стикеры на страницах останутся.'))return
+    const ids=new Set(pack.items.map(x=>x.id))
+    const used=new Set(Object.values(db.days).flatMap(day=>(day.stickers||[]).map(x=>x.id)))
+    for(const a of Object.values(db.art||{}))for(const st of a.stickers)used.add(st.id)
+    catalog.packs=catalog.packs.filter(v=>v!==pack)
+    catalog.stars=catalog.stars.filter(id=>!ids.has(id))
+    catalog.recent=catalog.recent.filter(id=>!ids.has(id))
+    save();page(3)
+    for(const id of ids)if(!used.has(id)){
+     try{await images('readwrite',store=>store.delete(id))}catch{warn()}
+    }
+   }).className='dropPack'
+  }
+ }
+ ;['Все','Избранное','Недавние','Мои наборы'].forEach((title,i)=>btn(tabs,title,()=>page(i)))
+ page(0);dialog.showModal()
+}
+function importPack(done){
+ const box=document.createElement('dialog');document.body.append(box)
+ box.innerHTML='<form><div class="editor-head"><h2>Новый набор</h2><button class="close" type="button" aria-label="Закрыть">×</button></div><label>Название<input name="pack" maxlength="60" required></label><p>PNG или WebP с прозрачностью. Один файл — один стикер. Можно выбрать несколько.</p><input type="file" name="files" accept="image/png,image/webp" multiple required><p role="status"></p><div class="row"><button type="submit">Загрузить</button></div></form>'
+ const form=box.querySelector('form'),status=box.querySelector('[role=status]'),submit=form.querySelector('[type=submit]')
+ box.onclose=()=>box.remove();box.querySelector('.close').onclick=()=>box.close()
+ form.pack.value='Мой набор '+(catalog.packs.length+1)
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const files=[...form.elements.files.files],pack={name:form.pack.value.trim()||'Мой набор',items:[]}
+  submit.disabled=true;box.querySelector('.close').disabled=true;box.oncancel=e=>e.preventDefault()
+  for(const [i,file] of files.entries()){
+   status.textContent='Загружаю '+(i+1)+' из '+files.length
+   try{
+    if(!['image/png','image/webp'].includes(file.type))throw Error()
+    const img=new Image(),url=URL.createObjectURL(file)
+    try{img.src=url;await img.decode()}finally{URL.revokeObjectURL(url)}
+    const canvas=document.createElement('canvas'),ratio=Math.min(1,1024/Math.max(img.naturalWidth,img.naturalHeight))
+    canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio))
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'))
+    if(!blob)throw Error()
+    const id=crypto.randomUUID()
+    await images('readwrite',store=>store.put(blob,id))
+    pack.items.push({id,name:file.name})
+   }catch{}
+  }
+  if(pack.items.length){catalog.packs.unshift(pack);save();done()}
+  if(pack.items.length<files.length)alert('Загружено '+pack.items.length+' из '+files.length+'. Проверь формат файлов и свободное место.')
+  box.close()
+ }
+ box.showModal()
+}
+
+library()
+}
+
+let disposeInk
+function inkPanel(paper,bar,c,sheet,model,board,insert,grow=()=>{}){
+ const controller=new AbortController(),signal=controller.signal
+ const ctx=c.getContext('2d')
+ paper.classList.add('inkPanel')
+ c.classList.add('inkSurface')
+const colors=['#87263E','#D68E9F','#67463F','#383638','#91A38A','#ADA0CB','#90B4D1','#F1D99B']
+const icons=['M3 21l3-10 9-7 5 5-7 9zM3 21l6-6M11 7l6 6M16 5l2-2 3 3-2 2','M4 16L15 3l6 6-12 11zM5 17l-2 4h6M10 9l6 6','M3 14L14 3l7 7-11 11H9zM8 9l7 7M10 21h11','M21 12V6Q21 3 18 3H6Q3 3 3 6V18Q3 21 6 21H12L21 12H15Q12 12 12 15V21M8 8h.1M14 8h.1M7 12q2 2 3 1']
+const shades=['Винный','Розовый','Кофейный','Графит','Шалфей','Сирень','Голубой','Сливочный']
+const widths=[[1.4,3,6],[7,12,18]]
+const prefs=db.brushes??=[{color:colors[0],size:1},{color:colors[7],size:2}]
+let active=board?5:0
+function stroke(){return active===2?{erase:true}:{marker:active===1,color:prefs[active].color,width:widths[active][prefs[active].size]}}
+const picker=document.createElement('div')
+paper.append(picker);picker.hidden=true
+icons.push('M19 11C23 1 4 1 2 10S17 21 20 12M6 17Q4 22 12 22M8 16a2 2 0 1 1-4 0 2 2 0 1 1 4 0','M4 7V4H20V7M12 4V20M8 20H16','M3 3L19 13L12 14L9 21Z')
+const tools=['Перо','Маркер','Ластик','Лассо','Текст','Выбор'].map((name,i)=>{
+ const b=btn(bar,'',()=>{selectTool(i)})
+ b.title=name;b.className='tool';b.setAttribute('aria-label',name)
+ b.innerHTML=icon(icons[i<3?i:i+1])+'<span>'+name+'</span>'+(i<2?'<span class="pigment"></span>':'')
+ return b
+})
+
+function refresh(){
+ c.style.zIndex=active===5?'':(board?'8':'2')
+ c.style.pointerEvents=active===5?'none':'auto'
+ bar.dataset.mode=active
+ tools[2].title=db.wholeStroke?'Ластик · Весь штрих':'Ластик · Фрагмент'
+ 
+ tools.forEach((b,i)=>{
+  b.classList.toggle('chosen',i===active);b.setAttribute('aria-pressed',i===active)
+  if(i<2){b.lastChild.style.background=prefs[i].color;b.setAttribute('aria-expanded',active===i&&!picker.hidden)}
+ })
+ if(picker.hidden)return
+ if(active===2){
+  picker.className='pickbox eraseMenu';picker.replaceChildren()
+  ;['Фрагмент','Весь штрих'].forEach((name,i)=>{
+   const b=btn(picker,name,()=>{db.wholeStroke=!!i;save();dismiss();refresh()})
+   b.setAttribute('aria-pressed',!!db.wholeStroke===!!i)
+  })
+  return
+ }
+ const pref=prefs[active]
+ picker.className='pickbox'+(active?' marker':'')
+ picker.innerHTML='<div class="row"><small>Цвет '+(active?'маркера':'пера')+'</small><div class="value"></div></div><div class="colors"></div><div class="row"><small>Толщина</small><div class="value"></div></div><div class="widths"></div>'
+ picker.querySelector('.value').textContent=shades[colors.indexOf(pref.color)]||pref.color
+ const sizes=active?['Узкий','Средний','Широкий']:['Тонкая','Средняя','Толстая']
+ picker.querySelectorAll('.value')[1].textContent=sizes[pref.size]
+ function set(change){Object.assign(pref,change);save();refresh()}
+ const palette=picker.querySelector('.colors')
+ colors.forEach((color,i)=>{
+  const b=btn(palette,'',()=>set({color}))
+  b.style.background=color;b.setAttribute('aria-label',shades[i]);b.setAttribute('aria-pressed',color===pref.color)
+ })
+ palette.insertAdjacentHTML('beforeend','<label>+<input type="color" aria-label="Свой цвет"></label>')
+ const input=palette.querySelector('input');input.value=pref.color;input.onchange=()=>set({color:input.value.toUpperCase()})
+ widths[active].forEach((w,size)=>{
+  const b=btn(picker.querySelector('.widths'),'',()=>set({size}))
+  b.setAttribute('aria-label',sizes[size]);b.classList.toggle('current',size===pref.size)
+  b.innerHTML='<i></i>';b.firstChild.style.background=pref.color;b.firstChild.style.height=w+'rem'
+ })
+}
+refresh()
+function dismiss(){if(!picker.hidden){picker.hidden=true;refresh()}}
+document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target)&&!tools.some(t=>t.contains(e.target)))dismiss()},{capture:true,signal})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){dismiss();clearSelection()}},{signal})
+const keyLines=board?'marks':'lines'
+let lines=(model[keyLines]||[]).map(l=>typeof l.points==='string'?{...l,width:2,color:'#87263e',points:l.points.trim().split(/\s+/).filter(Boolean).map(pair=>pair.split(',').map(v=>Number(v)/1000))}:l)
+let W,H,offset=0,gesture,selection=[],poly=[],box,undo=[],redo=[],baseline=lines
+const actions=document.createElement('div')
+actions.className='inkActions';paper.append(actions)
+const launch=btn(bar,'',()=>{selectTool(5);stickerLibrary(launch,insert)})
+launch.className='stickerLaunch tool';launch.title='Стикеры';launch.setAttribute('aria-label','Стикеры')
+launch.innerHTML=icon(icons[3])+'<span>Стикеры</span>'
+function command(name,path,fn){
+ const b=btn(bar,'',fn);b.title=name;b.setAttribute('aria-label',name);b.innerHTML=icon(path);return b
+}
+const back=command('Отменить','M4 10h10a6 6 0 0 1 0 12M9 5l-5 5 5 5',()=>historyStep(undo,redo))
+const forward=command('Повторить','M20 10H10a6 6 0 0 0 0 12M15 5l5 5-5 5',()=>historyStep(redo,undo))
+command('Очистить рисунок','M4 12h1M11 12h1M18 12h1',()=>{
+ if(lines.length&&confirm('Убрать все штрихи? Текст, фото и стикеры останутся.')){lines=lines.filter(l=>l.text);commit()}
+})
+function selectTool(i){
+ if(gesture)return
+ const hide=i>2||(active!==i&&i<2)||active===i&&!picker.hidden
+ active=i;picker.hidden=hide;clearSelection();refresh()
+}
+function persist(){
+ if(board)lines=lines.map(l=>({...l,end:l.points.reduce((v,p)=>Math.max(v,p[1]*100),0)}))
+ const previous=model[keyLines]
+ model[keyLines]=lines
+ try{localStorage.setItem(key,JSON.stringify(db))}catch{
+  model[keyLines]=previous;lines=baseline;warn();return false
+ }
+ baseline=lines;grow()
+ sheet.querySelector('.wishEmpty')?.toggleAttribute('hidden',!!lines.length)
+ return true
+}
+function commit(){
+ const old=baseline
+ if(persist()){undo.push(old);if(undo.length>40)undo.shift();redo=[]}
+ clearSelection()
+}
+function historyStep(from,to){
+ if(!from.length||gesture)return
+ const old=baseline;lines=from.at(-1)
+ if(persist()){to.push(old);from.pop()}
+ clearSelection()
+}
+function clearSelection(){selection=[];poly=[];box=null;actions.replaceChildren();paint()}
+function xy([x,y]){return [x*W,y*H]}
+function norm(x,y){return [Math.round(x/W*1e5)/1e5,Math.round(y/H*1e5)/1e5]}
+function point(e){const r=sheet.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function resize(){
+ W=sheet.clientWidth;H=board?W:sheet.clientHeight
+ if(!W||!H)return
+ const height=board?Math.min(sheet.clientHeight,innerHeight+300):H
+ if(board){
+  offset=Math.min(sheet.clientHeight-height,Math.max(0,Math.floor(-sheet.getBoundingClientRect().top)-150))
+  c.style.top=offset+'px';c.style.height=height+'px'
+ }
+ if(c.width!==W*2)c.width=W*2
+ if(c.height!==height*2)c.height=height*2
+ paint()
+}
+function textRect(l){
+ const [x,y]=xy(l.points[0]),size=l.size||21
+ ctx.font='400 '+size+'px m'
+ const rows=l.text.split('\n')
+ return [x,y,x+Math.max(...rows.map(t=>ctx.measureText(t).width)),y+rows.length*size*1.3]
+}
+function paint(){
+ if(!W||!H)return
+ back.disabled=!undo.length;forward.disabled=!redo.length
+ ctx.setTransform(2,0,0,2,0,-2*offset);ctx.clearRect(0,offset,W,c.height/2)
+ ctx.lineJoin=ctx.lineCap='round'
+ for(const l of lines){
+  if(l.end&&l.end*H/100<offset-80)continue
+  ctx.save()
+  if(l.text){
+   const [x,y]=textRect(l)
+   ctx.fillStyle=l.color;ctx.textBaseline='top'
+   l.text.split('\n').forEach((t,i)=>ctx.fillText(t,x,y+i*l.size*1.3))
+  }else{
+   ctx.globalCompositeOperation=l.erase?'destination-out':'source-over'
+   ctx.globalAlpha=l.marker ? .46 : 1;ctx.lineWidth=l.erase?19:l.width||2;ctx.strokeStyle=l.color||'#86213b'
+   ctx.beginPath();for(const p of l.points)ctx.lineTo(...xy(p));ctx.stroke()
+  }
+  ctx.restore()
+ }
+ ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle='#8c2345';ctx.lineWidth=1.5
+ if(poly.length){ctx.beginPath();poly.forEach(p=>ctx.lineTo(...p));ctx.closePath();ctx.stroke()}
+ if(box)ctx.strokeRect(box[0]-6,box[1]-6,box[2]-box[0]+12,box[3]-box[1]+12)
+ ctx.restore()
+}
+const ro=new ResizeObserver(resize);ro.observe(sheet)
+if(board){
+ main.addEventListener('scroll',()=>{if(Math.abs(-sheet.getBoundingClientRect().top-offset-150)>70)resize()},{signal})
+ disposeInk=()=>{ro.disconnect();controller.abort()}
+}
+function inside([x,y],r,pad=0){return r&&x>=r[0]-pad&&x<=r[2]+pad&&y>=r[1]-pad&&y<=r[3]+pad}
+function enclosed([x,y]){
+ let hit=false
+ for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+  const [a,b]=poly[i],[u,v]=poly[j]
+  if((b>y)!==(v>y)&&x<(u-a)*(y-b)/(v-b)+a)hit=!hit
+ }
+ return hit
+}
+function updateBox(){
+ box=[Infinity,Infinity,-Infinity,-Infinity]
+ for(const i of selection)for(const p of lines[i].points){
+  const [x,y]=xy(p)
+  box=[Math.min(box[0],x),Math.min(box[1],y),Math.max(box[2],x),Math.max(box[3],y)]
+ }
+}
+function transform(source,center,dx,dy,scale,angle){
+ const [a,b]=center,cos=Math.cos(angle)*scale,sin=Math.sin(angle)*scale
+ lines=source.slice()
+ for(const i of selection){
+  const l=source[i]
+  lines[i]={...l,end:0,width:(l.width||2)*scale,points:l.points.map(p=>{
+   const [x,y]=xy(p);return norm(a+dx+(x-a)*cos-(y-b)*sin,b+dy+(x-a)*sin+(y-b)*cos)
+  })}
+ }
+ updateBox()
+ if(box[0]<0||box[2]>W||box[1]<0||box[3]>sheet.clientHeight){
+  const sx=Math.max(-box[0],Math.min(0,W-box[2])),sy=Math.max(-box[1],Math.min(0,sheet.clientHeight-box[3]))
+  for(const i of selection)lines[i].points=lines[i].points.map(p=>norm(p[0]*W+sx,p[1]*H+sy))
+  updateBox()
+ }
+ paint()
+}
+function selectedActions(){
+ actions.replaceChildren()
+ btn(actions,'Размер и поворот',()=>{
+  const source=lines,center=[(box[0]+box[2])/2,(box[1]+box[3])/2]
+  let saved=false
+  const f=pop('Выделение','<label>Размер<input type="range" min="25" max="200" value="100" name="scale"></label><label>Поворот<input type="range" min="-180" max="180" value="0" name="angle"></label>',()=>{saved=true;commit()},false)
+  f.oninput=()=>transform(source,center,0,0,+f.scale.value/100,+f.angle.value*Math.PI/180)
+  f.closest('dialog').addEventListener('close',()=>{if(!saved){lines=source;updateBox();paint()}})
+ })
+ btn(actions,'Удалить',()=>{lines=lines.filter((_,i)=>!selection.includes(i));commit()})
+ btn(actions,'Готово',clearSelection)
+}
+function typeAt(p){
+ const i=lines.findLastIndex(l=>l.text&&inside(p,textRect(l),6)),old=lines[i]
+ const f=pop('Надпись','<textarea required maxlength="500" name="caption" placeholder="Напиши текст"></textarea><label>Размер<input name="fontsize" type="range" min="12" max="48"></label><label>Цвет<input type="color" name="tone"></label>',()=>{
+  const text=f.caption.value.trim();if(!text)return false
+  const l={text,size:+f.fontsize.value,color:f.tone.value,points:old?.points||[norm(...p)]}
+  const [x,y,r,b]=textRect(l)
+  if(r-x>W-4||b-y>sheet.clientHeight){alert('Добавь перенос строки или уменьши размер текста.');return false}
+  l.points=[norm(Math.min(x,W-4-r+x),Math.min(y,sheet.clientHeight-b+y))]
+  lines=lines.slice();lines[old?i:lines.length]=l;commit()
+ },false)
+ f.caption.value=old?.text||'';f.fontsize.value=old?.size||21;f.tone.value=old?.color||prefs[0].color
+ if(old)btn(f.querySelector('.row'),'Удалить',()=>{lines=lines.filter((_,j)=>i!==j);commit();f.closest('dialog').close()})
+ f.caption.focus()
+}
+function eraseAt([x,y],whole,legacy=false){
+ const result=[]
+ for(const l of lines){
+  if(l.text||l.erase){result.push(l);continue}
+  const radius=legacy?9.5:9+(l.width||2)/2
+  let chunk=[],parts=[],hit=false
+  for(let i=0;i<l.points.length;i++){
+   const p=l.points[i],a=xy(l.points[Math.max(0,i-1)]),b=xy(p)
+   const far=x<Math.min(a[0],b[0])-radius||x>Math.max(a[0],b[0])+radius||y<Math.min(a[1],b[1])-radius||y>Math.max(a[1],b[1])+radius
+   const steps=far?1:Math.max(1,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/2))
+   for(let j=1;j<=steps;j++){
+    const u=a[0]+(b[0]-a[0])*j/steps,v=a[1]+(b[1]-a[1])*j/steps
+    if(Math.hypot(u-x,v-y)<=radius){
+     hit=true;if(chunk.length>1)parts.push(chunk);chunk=[]
+    }else chunk.push(j===steps?p:norm(u,v))
+   }
+  }
+  if(!hit)result.push(l)
+  else if(!whole){
+   if(chunk.length>1)parts.push(chunk)
+   for(const points of parts)result.push({...l,points})
+  }
+ }
+ lines=result
+}
+function segment(a,b,fn){
+ const steps=Math.max(1,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/5))
+ for(let i=1;i<=steps;i++)fn([a[0]+(b[0]-a[0])*i/steps,a[1]+(b[1]-a[1])*i/steps])
+}
+c.onpointerdown=e=>{
+ if(active===5||gesture||e.button!==0)return
+ dismiss()
+ const p=point(e)
+ if(active===4){typeAt(p);return}
+ c.setPointerCapture(e.pointerId)
+ gesture={id:e.pointerId,start:p,last:p,source:lines,move:active===3&&inside(p,box,12)}
+ if(active<2){const [x,y]=norm(...p);lines=[...lines,{...stroke(),points:[[x,y],[x+.0001,y]]}]}
+ if(active===2)eraseAt(p,db.wholeStroke)
+ if(active===3&&!gesture.move){clearSelection();poly=[p]}
+ paint()
+}
+c.onpointermove=e=>{
+ if(e.pointerId!==gesture?.id)return
+ const p=point(e)
+ if(active<2)lines.at(-1).points.push(norm(...p))
+ if(active===2)segment(gesture.last,p,pt=>eraseAt(pt,db.wholeStroke))
+ if(active===3){
+  if(gesture.move)transform(gesture.source,[0,0],p[0]-gesture.start[0],p[1]-gesture.start[1],1,0)
+  else poly.push(p)
+ }
+ gesture.last=p;paint()
+}
+c.onpointercancel=e=>{if(gesture?.id===e.pointerId){lines=gesture.source;gesture=null;clearSelection()}}
+c.onlostpointercapture=e=>{
+ if(gesture?.id!==e.pointerId)return
+ const moving=gesture.move;gesture=null
+ if(active===3&&!moving){
+  lines.forEach((l,i)=>{if(!l.text&&!l.erase&&l.points.some(p=>enclosed(xy(p))))selection.push(i)})
+  poly=[]
+  if(selection.length){updateBox();selectedActions()}
+  paint();return
+ }
+ const picked=selection
+ commit()
+ if(moving){selection=picked;updateBox();selectedActions();paint()}
+}
+resize()
+// Older day drawings stored erasing as masks. Resolve them before moving ink.
+if(!board&&lines.some(l=>l.erase)){
+ const original=lines;lines=[]
+ for(const l of original){
+  if(!l.erase){lines.push(l);continue}
+  l.points.forEach((p,i)=>segment(xy(l.points[Math.max(0,i-1)]),xy(p),q=>eraseAt(q,false,true)))
+ }
+ baseline=lines;paint()
+}
+return ()=>{selectTool(0);dismiss();paper.scrollIntoView({block:'start'})}
+}
+
 for(const link of all('nav a[href]'))link.search+=version
 function render(){
 if(n==='year')return renderYear()
@@ -1962,81 +2361,11 @@ render()
 if(n==='day'){
 let paper=$('.paper')
 paper.innerHTML='<div class="bar"></div><textarea maxlength="4000" placeholder="Напечатать заметку…" aria-label="Заметка дня"></textarea><canvas aria-label="Лист для рисунка"></canvas>'
-let bar=$('.bar'),note=$('.paper textarea'),c=$('.paper canvas'),ctx=c.getContext('2d'),lines=d.lines??=[],redo=[],current,eraser=false
+let bar=$('.bar'),note=$('.paper textarea'),c=$('.paper canvas')
 note.value=d.text||'';note.oninput=()=>{d.text=note.value;save()}
-function paint(){
-let w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.lineJoin=ctx.lineCap='round'
-for(let l of lines){ctx.globalCompositeOperation=l.erase?'destination-out':'source-over';ctx.globalAlpha=l.marker ? .46 : 1;ctx.lineWidth=l.erase?38:(l.width||2)*2;ctx.strokeStyle=l.color||'#86213b';ctx.beginPath();l.points.forEach(([x,y])=>ctx.lineTo(x*w,y*h));ctx.stroke()}}
-new ResizeObserver(()=>{c.width=c.clientWidth*2;c.height=c.clientHeight*2;paint()}).observe(c)
-function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
-c.onpointerdown=e=>{if(current)return;c.setPointerCapture(e.pointerId);let [x,y]=point(e);current=e.pointerId;lines.push({...stroke(),points:[[x,y],[x+.0001,y]]});redo=[];paint()}
-c.onpointermove=e=>{if(current===e.pointerId){lines.at(-1).points.push(point(e));paint()}}
-c.onlostpointercapture=e=>{if(current===e.pointerId){current=null;save()}}
-const colors=['#87263E','#D68E9F','#67463F','#383638','#91A38A','#ADA0CB','#90B4D1','#F1D99B']
-const icons=['M3 21l3-10 9-7 5 5-7 9zM3 21l6-6M11 7l6 6M16 5l2-2 3 3-2 2','M4 16L15 3l6 6-12 11zM5 17l-2 4h6M10 9l6 6','M3 14L14 3l7 7-11 11H9zM8 9l7 7M10 21h11','M21 12V6Q21 3 18 3H6Q3 3 3 6V18Q3 21 6 21H12L21 12H15Q12 12 12 15V21M8 8h.1M14 8h.1M7 12q2 2 3 1']
-const shades=['Винный','Розовый','Кофейный','Графит','Шалфей','Сирень','Голубой','Сливочный']
-const widths=[[1.4,3,6],[7,12,18]]
-const prefs=db.brushes??=[{color:colors[0],size:1},{color:colors[7],size:2}]
-let active=0
-function stroke(){return active===2?{erase:true}:{marker:active===1,color:prefs[active].color,width:widths[active][prefs[active].size]}}
-const picker=document.createElement('div')
-paper.append(picker);picker.hidden=true
-const tools=['Перо','Маркер','Ластик'].map((name,i)=>{
- const b=btn(bar,'',()=>{const hide=i===2||active===i&&!picker.hidden;active=i;picker.hidden=hide;refresh()})
- b.className='tool';b.setAttribute('aria-label',name)
- b.innerHTML=icon(icons[i])+'<span>'+name+'</span>'+(i<2?'<span class="pigment"></span>':'')
- return b
-})
-const rub=tools[2]
-function refresh(){
- tools.forEach((b,i)=>{
-  b.classList.toggle('chosen',i===active);b.setAttribute('aria-pressed',i===active)
-  if(i<2){b.lastChild.style.background=prefs[i].color;b.setAttribute('aria-expanded',active===i&&!picker.hidden)}
- })
- if(picker.hidden)return
- const pref=prefs[active]
- picker.className='pickbox'+(active?' marker':'')
- picker.innerHTML='<div class="row"><small>Цвет '+(active?'маркера':'пера')+'</small><div class="value"></div></div><div class="colors"></div><div class="row"><small>Толщина</small><div class="value"></div></div><div class="widths"></div>'
- picker.querySelector('.value').textContent=shades[colors.indexOf(pref.color)]||pref.color
- const sizes=active?['Узкий','Средний','Широкий']:['Тонкая','Средняя','Толстая']
- picker.querySelectorAll('.value')[1].textContent=sizes[pref.size]
- function set(change){Object.assign(pref,change);save();refresh()}
- const palette=picker.querySelector('.colors')
- colors.forEach((color,i)=>{
-  const b=btn(palette,'',()=>set({color}))
-  b.style.background=color;b.setAttribute('aria-label',shades[i]);b.setAttribute('aria-pressed',color===pref.color)
- })
- palette.insertAdjacentHTML('beforeend','<label>+<input type="color" aria-label="Свой цвет"></label>')
- const input=palette.querySelector('input');input.value=pref.color;input.onchange=()=>set({color:input.value.toUpperCase()})
- widths[active].forEach((w,size)=>{
-  const b=btn(picker.querySelector('.widths'),'',()=>set({size}))
-  b.setAttribute('aria-label',sizes[size]);b.classList.toggle('current',size===pref.size)
-  b.innerHTML='<i></i>';b.firstChild.style.background=pref.color;b.firstChild.style.height=w+'rem'
- })
-}
-refresh()
-function dismiss(){if(!picker.hidden){picker.hidden=true;refresh()}}
-document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target)&&!tools.some(t=>t.contains(e.target)))dismiss()},true)
-document.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()})
-bar.insertAdjacentHTML('beforeend','<div class="divider"></div>')
-function command(name,path,fn){
- const b=btn(bar,'',fn);b.title=name;b.setAttribute('aria-label',name);b.innerHTML=icon(path)
-}
-command('Отменить','M4 10h10a6 6 0 0 1 0 12M9 5l-5 5 5 5',()=>{if(lines.length)redo.push(lines.pop());paint();save()})
-command('Повторить','M20 10H10a6 6 0 0 0 0 12M15 5l5 5-5 5',()=>{if(redo.length)lines.push(redo.pop());paint();save()})
-command('Очистить рисунок','M4 12h1M11 12h1M18 12h1',()=>{if(lines.length&&confirm('Очистить рисунок? Стикеры и текст останутся.')){lines.length=0;redo=[];paint();save()}})
 const sheet=document.createElement('div')
 sheet.className='drawingSheet';c.before(sheet);sheet.append(c)
 const pieces=d.stickers??=[]
-const catalog=db.stickerKit??={packs:[],stars:[],recent:[]}
-const base=['Вишни','Бант','Сердце','Кофе','Искры','Цветок','Матча','Письмо','Клубника','Камера','Заметка','Карандаш'].map((name,id)=>({name,id}))
-const artCache=new Map()
-function art(el,id){
- if(typeof id==='number'){el.innerHTML=decal(id);return}
- const img=new Image();img.draggable=false;img.alt='Стикер';el.append(img)
- if(!artCache.has(id))artCache.set(id,images('readonly',store=>store.get(id)).then(blob=>URL.createObjectURL(blob)))
- artCache.get(id).then(src=>img.src=src).catch(()=>img.alt='Недоступно')
-}
 let selected=null,selectedNode=null
 const strip=document.createElement('div');strip.className='stampActions';strip.hidden=true;paper.append(strip)
 function unpick(){
@@ -2055,7 +2384,7 @@ function position(el,obj){
 }
 function place(obj){
  const el=document.createElement('div');el.className='stamp';sheet.append(el)
- art(el,obj.id)
+ stickerArt(el,obj.id)
  const grip=btn(el,'↗',()=>{});grip.className='grip';grip.setAttribute('aria-label','Размер и поворот')
  position(el,obj)
  let origin,points=new Map()
@@ -2118,103 +2447,8 @@ new ResizeObserver(()=>sheet.querySelectorAll('.stamp').forEach((el,i)=>position
 document.addEventListener('pointerdown',e=>{
  if(!e.target.closest('.stamp,.stampActions,.undo'))unpick()
 },true)
-const launch=btn(bar,'Стикеры',library)
-launch.className='stickerLaunch tool';launch.setAttribute('aria-label','Стикеры');launch.innerHTML=icon(icons[3])+'<span>Стикеры</span>';rub.after(launch)
-function library(){
- const dialog=document.createElement('dialog');dialog.className='library';document.body.append(dialog)
- dialog.innerHTML='<div class="editor-head"><h2>Стикеры</h2><button class="close" type="button" aria-label="Закрыть">'+icon('M6 6L18 18M6 18L18 6')+'</button></div><div class="packs"></div><div class="shelf"></div><div class="hint">Нажми на стикер, чтобы добавить его на лист</div>'
- const shelf=dialog.querySelector('.shelf'),tabs=dialog.querySelector('.packs')
- dialog.querySelector('.close').onclick=()=>dialog.close()
- dialog.onclose=()=>{launch.classList.remove('selected');dialog.remove()}
- launch.classList.add('selected')
- function page(i){
-  shelf.replaceChildren()
-  ;[...tabs.children].forEach((b,j)=>b.classList.toggle('activeTab',i===j))
-  const packs=[{name:'CHÉRIE',items:base},...catalog.packs]
-  const entries=packs.flatMap(pack=>pack.items)
-  const list=i===0?packs:i===3?catalog.packs:[{name:i===1?'Избранное':'Недавние',items:(i===1?catalog.stars:catalog.recent).map(id=>entries.find(v=>v.id===id)).filter(Boolean)}]
-  const upload=btn(shelf,'＋ Загрузить набор',()=>importPack(()=>page(3)))
-  upload.className='uploadPack'
-  if(!list.length){const p=document.createElement('p');p.textContent='Выбери один или несколько файлов PNG или WebP.';shelf.append(p)}
-  for(const pack of list){
-   const label=document.createElement('h3');label.textContent=pack.name+' · '+pack.items.length;shelf.append(label)
-   const tiles=document.createElement('div');tiles.className='tiles';shelf.append(tiles)
-   if(!pack.items.length)tiles.classList.add('isEmpty')
-   if(!pack.items.length)tiles.textContent=i===1?'Нажми на звёздочку рядом со стикером.':'Здесь появятся последние добавленные стикеры.'
-   for(const {id,name} of pack.items){
-    const tile=document.createElement('div');tiles.append(tile)
-    const pickArt=btn(tile,'',()=>{
-     catalog.recent=[id,...catalog.recent.filter(x=>x!==id)].slice(0,24)
-     dialog.close();insert({id,x:.5,y:.46,size:.29,angle:0})
-    })
-    pickArt.className='chooseArt';pickArt.setAttribute('aria-label',name);art(pickArt,id)
-    const star=btn(tile,'',()=>{
-     if(catalog.stars.includes(id))catalog.stars=catalog.stars.filter(x=>x!==id)
-     else catalog.stars.push(id)
-     save();if(i===1)page(i);else paintStar()
-    })
-    function paintStar(){
-     const yes=catalog.stars.includes(id)
-     star.textContent=yes?'★':'☆';star.setAttribute('aria-pressed',yes)
-     star.setAttribute('aria-label',yes?'Убрать из избранного':'В избранное')
-    }
-    star.className='favorite';paintStar()
-   }
-   if(i===3)btn(shelf,'Удалить набор',async()=>{
-    if(!confirm('Убрать набор из библиотеки? Стикеры на страницах останутся.'))return
-    const ids=new Set(pack.items.map(x=>x.id))
-    const used=new Set(Object.values(db.days).flatMap(day=>(day.stickers||[]).map(x=>x.id)))
-    catalog.packs=catalog.packs.filter(v=>v!==pack)
-    catalog.stars=catalog.stars.filter(id=>!ids.has(id))
-    catalog.recent=catalog.recent.filter(id=>!ids.has(id))
-    save();page(3)
-    for(const id of ids)if(!used.has(id)){
-     try{await images('readwrite',store=>store.delete(id))}catch{warn()}
-    }
-   }).className='dropPack'
-  }
- }
- ;['Все','Избранное','Недавние','Мои наборы'].forEach((title,i)=>btn(tabs,title,()=>page(i)))
- page(0);dialog.showModal()
-}
-function importPack(done){
- const box=document.createElement('dialog');document.body.append(box)
- box.innerHTML='<form><div class="editor-head"><h2>Новый набор</h2><button class="close" type="button" aria-label="Закрыть">×</button></div><label>Название<input name="pack" maxlength="60" required></label><p>PNG или WebP с прозрачностью. Один файл — один стикер. Можно выбрать несколько.</p><input type="file" name="files" accept="image/png,image/webp" multiple required><p role="status"></p><div class="row"><button type="submit">Загрузить</button></div></form>'
- const form=box.querySelector('form'),status=box.querySelector('[role=status]'),submit=form.querySelector('[type=submit]')
- box.onclose=()=>box.remove();box.querySelector('.close').onclick=()=>box.close()
- form.pack.value='Мой набор '+(catalog.packs.length+1)
- form.onsubmit=async e=>{
-  e.preventDefault()
-  const files=[...form.elements.files.files],pack={name:form.pack.value.trim()||'Мой набор',items:[]}
-  submit.disabled=true;box.querySelector('.close').disabled=true;box.oncancel=e=>e.preventDefault()
-  for(const [i,file] of files.entries()){
-   status.textContent='Загружаю '+(i+1)+' из '+files.length
-   try{
-    if(!['image/png','image/webp'].includes(file.type))throw Error()
-    const img=new Image(),url=URL.createObjectURL(file)
-    try{img.src=url;await img.decode()}finally{URL.revokeObjectURL(url)}
-    const canvas=document.createElement('canvas'),ratio=Math.min(1,1024/Math.max(img.naturalWidth,img.naturalHeight))
-    canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio))
-    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
-    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'))
-    if(!blob)throw Error()
-    const id=crypto.randomUUID()
-    await images('readwrite',store=>store.put(blob,id))
-    pack.items.push({id,name:file.name})
-   }catch{}
-  }
-  if(pack.items.length){catalog.packs.unshift(pack);save();done()}
-  if(pack.items.length<files.length)alert('Загружено '+pack.items.length+' из '+files.length+'. Проверь формат файлов и свободное место.')
-  box.close()
- }
- box.showModal()
-}
 
-startDrawing=()=>{
- active=0;picker.hidden=true;refresh()
- c.tabIndex=-1;c.focus({preventScroll:true})
- paper.scrollIntoView({block:'start'})
-}
+startDrawing=inkPanel(paper,bar,c,sheet,d,false,insert)
 if(new URLSearchParams(location.search).has('draw')){
  history.replaceState(null,'','?day'+version+location.hash)
  document.fonts.ready.then(()=>requestAnimationFrame(startDrawing))
