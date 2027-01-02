@@ -847,6 +847,35 @@ body dialog.cfg25 h2{font-size:calc(20 * var(--u))}
 .compactPage .tracking .strip>:first-child{position:sticky;left:0;background:#fbe7e5;z-index:1}
 .compactPage .tracking .strip .hname{font-size:13rem}
 }
+@media(max-width:700px){
+.compactPage body main .swipe .phoneTask{
+ display:grid;grid-template-columns:21rem minmax(0,1fr);align-items:start;
+ gap:5rem 11rem;height:auto;min-height:0;padding:13rem 0;font:400 15rem/1.5 m
+}
+.compactPage .phoneTask em{margin:1rem 0 0;position:relative}
+.phoneTask em:before{content:'';position:absolute;inset:-10rem -6rem -10rem -10rem}
+.compactPage main .phoneTask>span{white-space:normal;overflow-wrap:anywhere;text-wrap:pretty;letter-spacing:0;font:inherit}
+.compactPage .phoneTask.done>span{text-decoration:line-through;color:#897577}
+.phoneTask .taskInfo{grid-column:2;display:flex;align-items:baseline;gap:6rem 12rem;flex-wrap:wrap;min-width:0}
+.compactPage body main .phoneTask .taskInfo :is(label,time,button.badge){
+ display:block;margin:0;padding:0;width:auto;height:auto;min-height:0;max-width:100%;
+ font:400 12rem/1.5 m;color:#87616a;white-space:normal;overflow-wrap:anywhere;background:none
+}
+.compactPage body main .phoneTask .taskInfo button.badge{color:var(--b);margin-left:auto;text-align:right}
+.compactPage .phoneTask .taskInfo button.badge:hover{text-decoration:underline}
+.compactPage .week article:not(.note)>.swipe{grid-column:2;min-width:0}
+.compactPage .week article.active .phoneTask{background:#fbe2e2}
+.compactPage .week article:not(.note)>.swipe:last-of-type .task{border:0}
+.compactPage .goals .next>.row{margin-bottom:10rem}
+.compactPage .projects:not(.goals) .head{height:auto;align-items:center}
+.compactPage .projects:not(.goals) .head button{font-size:12rem;padding:9rem 6rem;letter-spacing:0;margin:0}
+.compactPage .projects .spread{display:block}
+.compactPage .projects .spread aside{display:flex;overflow:auto;gap:10rem;margin:20rem 0}
+.compactPage .projects .spread .project{flex:0 0 82%;padding:16rem}
+.compactPage .projects .cover h2{font:400 19rem/1.35 m}
+.compactPage .projects .spread section>.row h2{font-size:17rem}
+.compactPage .projects .spread section>.row{flex-wrap:wrap;gap:6rem}
+}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -864,7 +893,7 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 let s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-const version='&v=25'
+const version='&v=26'
 function go(v,t=s,draw=false){
  db.selected=t;save()
  const target='?'+v+version+(draw?'&draw':'')+($('.fold')?'#mini':'#full')
@@ -1174,6 +1203,7 @@ function materials(panel,p){
 }
 
 function taskRow({day,x},parent){
+  if(phoneTasks.matches)return phoneTask(parent,x,day)
   const line=document.createElement('div')
   line.className='task'+(x.done?' done':'');line.dataset.cat=category(x)
   line.innerHTML='<em></em><span></span><label></label>'
@@ -2655,7 +2685,7 @@ return ()=>{selectTool(0);dismiss();paper.scrollIntoView({block:'start'})}
 
 for(const link of all('nav a[href]'))link.search+=version
 const mobileTabs=['home','week','day','month']
-const compactPages=[...mobileTabs,'year','goals','habits']
+const compactPages=[...mobileTabs,'projects','year','goals','habits']
 if(compactPages.includes(n))document.documentElement.classList.add('compactPage')
 const phoneTop=document.createElement('div')
 phoneTop.className='phoneTop'
@@ -2769,7 +2799,34 @@ function syncGroups(){
 new MutationObserver(syncGroups).observe(document.body,{attributes:true,attributeFilter:['class']})
 if(n==='goals'&&!location.hash&&matchMedia('(min-width:701px)').matches)fold(false)
 syncGroups()
-if(n==='goals')matchMedia('(min-width:701px)').addEventListener('change',()=>render())
+const phoneTasks=matchMedia('(max-width:700px)')
+if(['home','day','week','projects','goals'].includes(n))phoneTasks.addEventListener('change',()=>render())
+function phoneTask(parent,x,day){
+ const line=document.createElement('div')
+ line.className='task phoneTask'+(x.done?' done':'')
+ line.dataset.cat=category(x)
+ line.innerHTML='<em></em><span></span><div class="taskInfo"></div>'
+ const [mark,text,info]=line.children
+ mark.textContent=x.done?'✓':''
+ text.textContent=x.text
+ action(mark,()=>{x.done=!x.done;save();render()},'Отметить '+x.text)
+ action(text,()=>n==='week'?go('day',day):item(x),x.text)
+ if(n==='projects'||n==='goals'){
+  const when=document.createElement('label')
+  when.textContent=day?((day===iso(new Date())?'Сегодня':fmt(day,{day:'numeric',month:'short'}))+(x.time?' · '+x.time:'')):'Без даты'
+  action(when,()=>day?go('day',day):item(x),day?'Открыть день':'Назначить дату')
+  info.append(when)
+ }else if(x.time){
+  const time=document.createElement('time')
+  time.textContent=x.time
+  action(time,()=>n==='week'?go('day',day):item(x),x.time)
+  info.append(time)
+ }
+ if(n!=='projects')projectBadge(info,n==='goals'?{project:x.project}:x)
+ if(!info.childElementCount)info.remove()
+ swipeRow(parent,line,x)
+ return line
+}
 
 function render(){
 if(n==='year')return renderYear()
@@ -2781,10 +2838,18 @@ if(n==='month'){renderMonth();return}
 if(n==='week'){
 all('.week article:not(.note)').forEach((a,i)=>{
 let t=shift(monday,i);a.classList.toggle('active',t===s);a.querySelector('h2').textContent=date(t).getDate()
-a.querySelectorAll('p,.more').forEach(p=>p.remove())
-const entries=[...dueEntries(t),...(db.days[t]?.items||[])];for(let x of entries.slice(0,3)){let p=document.createElement('p');p.dataset.cat=category(x);p.textContent=(x.done?'✓ ':'')+(x.time?x.time+' ':'')+x.text;if(x.done)p.style.textDecoration='line-through';a.append(p)}
+a.querySelectorAll('p,.more,.swipe').forEach(p=>p.remove())
+const entries=[...dueEntries(t),...(db.days[t]?.items||[])];for(let x of entries.slice(0,3)){
+ if(phoneTasks.matches&&!x.g){
+  const line=phoneTask(a,x,t)
+  line.onclick=e=>e.stopPropagation()
+  line.onkeydown=e=>e.stopPropagation()
+  continue
+ }
+ let p=document.createElement('p');p.dataset.cat=category(x);p.textContent=(x.done?'✓ ':'')+(x.time?x.time+' ':'')+x.text;if(x.done)p.style.textDecoration='line-through';a.append(p)}
 if(entries.length>3){let more=document.createElement('div');more.className='link more';more.textContent='Ещё '+(entries.length-3)+' →';a.append(more)}
-action(a,()=>go('day',t),'Открыть '+t)})
+action(a,()=>go('day',t),'Открыть '+t)
+ if(phoneTasks.matches)a.querySelectorAll('.swipe').forEach(w=>w.onclick=e=>e.stopPropagation())})
 let f=$('.week .note');f.querySelector('.ink').textContent=db.focus[monday]||'Добавить фокус';action(f,()=>edit('Фокус недели',db.focus[monday]||'',v=>db.focus[monday]=v),'Изменить фокус');return
 }
 showDue(main,s)
@@ -2800,7 +2865,9 @@ else if(n==='home'){
  action(link,()=>go('day'),'Открыть день')
 }
 else link.textContent=''
-list.forEach(x=>{let line=document.createElement('div');line.dataset.cat=category(x);line.className='task'+(x.done?' done':'');let mark=document.createElement(i?'time':'em');mark.textContent=i?x.time:x.done?'✓':'';action(mark,()=>{x.done=!x.done;save();render()},'Отметить '+x.text);let text=document.createElement('span');text.textContent=x.text;action(text,()=>item(x),x.text);line.append(mark,text);projectBadge(line,x);swipeRow(stack,line,x)
+list.forEach(x=>{let line
+if(phoneTasks.matches)line=phoneTask(stack,x,s)
+else{line=document.createElement('div');line.dataset.cat=category(x);line.className='task'+(x.done?' done':'');let mark=document.createElement(i?'time':'em');mark.textContent=i?x.time:x.done?'✓':'';action(mark,()=>{x.done=!x.done;save();render()},'Отметить '+x.text);let text=document.createElement('span');text.textContent=x.text;action(text,()=>item(x),x.text);line.append(mark,text);projectBadge(line,x);swipeRow(stack,line,x)}
  if(reveal===x){
   reveal=null;line.classList.add('saved')
   requestAnimationFrame(()=>line.scrollIntoView({block:'nearest'}))
