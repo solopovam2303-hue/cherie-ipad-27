@@ -753,7 +753,7 @@ body .undo{bottom:calc(var(--dock) + 10px)}
 @media(max-width:700px){
 .compactPage .calendar .grid{margin-top:14rem;border-left:0}
 .compactPage .grid small{border-right:none;font:400 11rem m;padding:9rem 0}
-.compactPage .calendar .cell{min-height:clamp(39rem,10.6vw,48rem);padding:4rem 0 2rem;border-right:none;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;column-gap:3rem;background:transparent;font:400 15rem/1.2 m;position:relative;isolation:isolate}
+.compactPage .calendar .cell{min-height:clamp(39rem,10.6vw,48rem);padding:4rem 0 2rem;border-right:none;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;column-gap:3rem;background:transparent;font:400 15rem/1.2 m;position:relative;inset:auto;isolation:isolate}
 .calendar .cell.selected:before{content:'';position:absolute;inset:2rem max(1rem,50% - 19rem);border-radius:10rem;background:#f8d7dc;z-index:-1}
 .calendar .cell.muted{color:#ae9c98}
 .calendar .cell>div:first-child{width:100%;margin:0;justify-content:center;padding-bottom:7rem}
@@ -876,6 +876,65 @@ body dialog.cfg25 h2{font-size:calc(20 * var(--u))}
 .compactPage .projects .spread section>.row h2{font-size:17rem}
 .compactPage .projects .spread section>.row{flex-wrap:wrap;gap:6rem}
 }
+.cards27 .head{height:142rem}
+.cards27 .head small{letter-spacing:1rem}
+.filters27{display:flex;align-items:center;margin:10rem 0 20rem;gap:7rem;flex-wrap:wrap}
+.filters27 button[type=button]{font:400 14rem m;color:#755660;border-radius:22rem;padding:10rem 16rem}
+.filters27 button[aria-pressed=true]{background:#fbe2e2;color:var(--b)}
+.filters27 button:last-child{margin-left:auto;padding:9rem}
+.filters27 svg{width:21rem;height:21rem}
+.grid27{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18rem;align-items:start}
+.habit27{min-width:0;background:#fffdfa;border:var(--l);border-radius:13rem;padding:6rem 17rem 0;overflow-wrap:anywhere}
+.habit27.muted27{background:#faf4ef}
+.habit27 .row{margin:0;gap:5rem}
+.habit27 .row:first-child{min-height:36rem;flex-wrap:nowrap}
+.habit27 .row button[type=button]{padding:6rem;letter-spacing:2rem;margin-right:-5rem}
+.sphere27{font:400 12rem m;color:#765960;display:flex;align-items:center;gap:8rem}
+.sphere27:before,.homeLine[style] .hname:before{content:'';display:inline-block;width:10rem;height:10rem;background:var(--tone);border-radius:50%;flex:none}
+.homeLine[style] .hname:before{margin-right:8rem}
+.habit27 h3{margin:0 0 12rem;font:500 17rem/1.4 m;letter-spacing:0;text-wrap:pretty}
+.score27{font:500 14rem m}
+.score27 span+span,.habit27 .foot27 .checked27{color:var(--tone)}
+.habit27 .meter{height:5rem;border-radius:6rem;overflow:hidden;background:#eee5df;margin:10rem 0}
+.habit27 .meter div{height:100%;background:var(--tone);border-radius:6rem}
+.days27{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2rem;margin:0 -3rem}
+.habit27 button.day27{display:grid;place-items:center;position:relative;inset:auto;isolation:isolate;width:100%;padding:0;aspect-ratio:1;font:400 13rem m;color:#54403c;background:transparent}
+.day27:before{content:'';position:absolute;inset:10%;z-index:-1;background:#f6f3ef;border-radius:50%}
+.day27.past27:before{background:#f7eae6}
+.habit27 button.day27[aria-pressed=true]{color:white}
+.day27[aria-pressed=true]:before{background:var(--tone)}
+.day27[aria-current]:before,.day27:enabled:hover:before{outline:1.5rem solid var(--tone);outline-offset:1.5rem}
+.day27:disabled:not([aria-pressed=true]){opacity:.42}
+.foot27{display:flex;align-items:center;justify-content:space-between;gap:6rem;flex-wrap:wrap;min-height:44rem;border-top:var(--l);margin-top:9rem;color:#806668;font:400 12rem m}
+.foot27 button[type=button]{padding:10rem 0;font:500 12rem m}
+.habitActions{display:grid;gap:6rem;margin-top:16rem;overflow-wrap:anywhere}
+.habitActions button[type=button]{text-align:left;background:#fbe5e4;padding:12rem}
+.habitActions+div{display:none}
+@media(orientation:portrait){.grid27{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+.grid27{grid-template-columns:minmax(0,1fr);gap:16rem}
+.cards27 .head small{font-size:10rem;letter-spacing:.3rem}
+.compactPage body .cards27 .head button.new{white-space:nowrap;font-size:clamp(11rem,3.3vw,13rem);padding:10rem 8rem}
+.filters27{gap:1rem;margin:10rem 0 15rem}
+.filters27 button[type=button]{padding:9rem clamp(5rem,2vw,12rem);font-size:13rem}
+.filters27 button:last-child{padding:7rem}
+.habit27 button.day27{max-height:44rem;max-width:44rem;justify-self:center}
+.compactPage .pickDays:not([hidden]){flex-wrap:wrap}
+.compactPage .pickDays label{display:flex;align-items:center;gap:4rem}
+.compactPage .pickDays label input{margin:0}
+}
+.habit27 .day27.future27{color:#8e8481}
+.habit27 .day27[aria-pressed=true]:disabled{opacity:.82}
+.habit27 .foot27 span{white-space:nowrap}
+.habit27 .row:first-child button{flex:none}
+dialog:has(.habitActions) p{overflow-wrap:anywhere}
+dialog label.showHome{display:flex;align-items:center}
+dialog label.showHome input{width:22rem;height:22rem;margin:0;flex:none}
+@supports(grid-template-rows:subgrid){
+.grid27{row-gap:16rem}
+.habit27{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}
+.habit27 .days27{align-self:start}
+}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -893,7 +952,7 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 let s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-const version='&v=26'
+const version='&v=27'
 function go(v,t=s,draw=false){
  db.selected=t;save()
  const target='?'+v+version+(draw?'&draw':'')+($('.fold')?'#mini':'#full')
@@ -1398,7 +1457,7 @@ function goalPanel(panel,g){
   action(line,()=>{db.current=p.id;go('projects')},p.name);panel.append(line)
  }
  for(const h of db.routines.filter(h=>h.goal===g.id)){
-  btn(panel,'♡　'+h.name+'　→',()=>{db.routine=h.id;go('habits')}).className='habitRef'
+  btn(panel,'♡　'+habitText(h.name)+'　→',()=>{db.routine=h.id;go('habits&focus=1')}).className='habitRef'
  }
  const next=document.createElement('div');next.className='next';next.innerHTML=title('Ближайшие шаги','＋ Задача');panel.append(next)
  action(next.querySelector('.link'),()=>item({goal:g.id}),'Добавить задачу')
@@ -1419,11 +1478,11 @@ function manageAreas(){
  const f=pop('Сферы жизни','<div class="areaRows"></div><p>При удалении сферы её цели останутся без сферы.</p>',()=>{
   const names=draft.map(a=>a.name.trim())
   if(names.includes('')||new Set(names.map(x=>x.toLowerCase())).size!==names.length){alert('Введи разные названия сфер');return false}
-  for(const g of db.goals)g.area=draft.find(a=>a.old===g.area)?.name.trim()||''
+  for(const g of [...db.goals,...db.routines])g.area=draft.find(a=>a.old===g.area)?.name.trim()||''
   db.areas=draft.map(({name,color})=>({name:name.trim(),color}))
   sphereFilter=''
   if(n!=='goals')return
- },n==='goals')
+ },n==='goals'||n==='habits')
  const box=f.querySelector('.areaRows')
  function add(a){
   const r=document.createElement('div')
@@ -1578,11 +1637,11 @@ let activeH=db.routine,zoom=matchMedia('(max-width:700px)').matches
 function period(h,t){return h.mode==='weekly'?mondayOf(t):h.mode==='monthly'?monthKey(t):t}
 function marked(h,t){return h.marks.some(v=>period(h,v)===period(h,t))}
 function paused(h,t){return h.pauses.some(([a,b])=>t>=a&&(!b||t<b))}
-function live(h,t){return t>=h.start&&(!h.duration||t<shift(h.start,h.duration))&&!paused(h,t)}
+function live(h,t){return (!h.finished||t<=h.finished)&&t>=h.start&&(!h.duration||t<shift(h.start,h.duration))&&!paused(h,t)}
 function due(h,t){return live(h,t)&&(h.mode!=='days'||h.days.includes(weekIndex(t)))}
 function interval(h,t){
- if(h.mode==='weekly')return 'Раз в неделю'
- if(h.mode==='monthly')return 'Раз в месяц'
+ if(h.mode==='weekly')return 'Раз в неделю'
+ if(h.mode==='monthly')return 'Раз в месяц'
  if(h.mode==='days')return h.days.map(i=>weekdays[i]).join(', ')
  if(h.mode==='quota')return h.count+' / нед.'
  return 'Каждый день'
@@ -1603,7 +1662,7 @@ function heart(h,t,compact=false){
 }
 function homeHabits(){
  const box=$('.habit')
- const list=db.routines.filter(h=>h.home&&live(h,s))
+ const list=db.routines.filter(h=>h.home&&live(h,s)&&!h.finished)
  const plan=list.filter(h=>due(h,s))
  box.innerHTML=title('Привычки',plan.filter(h=>marked(h,s)).length+' из '+plan.length+'　→')
  action(box.querySelector('.row'),()=>go('habits'),'Открыть трекер')
@@ -1612,7 +1671,8 @@ function homeHabits(){
  labels.innerHTML='<small>'+pretty(s)+'</small>'+weekdays.map(v=>'<small>'+v+'</small>').join('');box.append(labels)
  for(const h of list){
   const line=document.createElement('div');line.className='homeLine'
-  btn(line,h.name,()=>{db.routine=h.id;go('habits')}).className='hname'
+  line.style.setProperty('--tone',habitArea(h)?.color||'#952540')
+  btn(line,habitText(h.name),()=>{db.routine=h.id;go('habits&focus=1')}).className='hname'
   if(['weekly','monthly'].includes(h.mode)){
    const caption=document.createElement('small');caption.textContent=interval(h);caption.style.gridColumn='2/8';line.append(caption,heart(h,s))
   }else for(let i=0;i<7;i++)line.append(heart(h,shift(monday,i)))
@@ -1621,13 +1681,13 @@ function homeHabits(){
 }
 function habitForm(h){
  const form=pop(h?'Привычка':'Новая привычка',
- '<label>Название<input name="title" maxlength="70" required pattern=".*\\S.*"></label><div class="taskFields"><label>Начало<input type="date" name="start" required></label><label>Длительность<select name="duration"><option value="0">Без срока</option><option value="21">21 день</option><option value="30">30 дней</option><option value="90">90 дней</option></select></label></div><label>Повтор<select name="frequency"><option value="daily">Каждый день</option><option value="days">По дням недели</option><option value="quota">Несколько раз в неделю</option><option value="weekly">Раз в неделю</option><option value="monthly">Раз в месяц</option></select></label><div class="pickDays"></div><label hidden>Раз в неделю<input type="number" min="1" max="7" name="count" value="3"></label><label>Цель<select name="goal"></select></label><label class="showHome"><input name="home" type="checkbox">Показывать на главной</label>',f=>{
+ '<label>Название<input name="title" maxlength="70" required pattern=".*\\S.*"></label><div class="taskFields"><label>Начало<input type="date" name="start" required></label><label>Длительность<select name="duration"><option value="0">Без срока</option><option value="7">7 дней</option><option value="21">21 день</option><option value="30">30 дней</option><option value="90">90 дней</option></select></label></div><label>Повтор<select name="frequency"><option value="daily">Каждый день</option><option value="days">По дням недели</option><option value="quota">Несколько раз в неделю</option><option value="weekly">Раз в неделю</option><option value="monthly">Раз в месяц</option></select></label><div class="pickDays"></div><label hidden>Раз в неделю<input type="number" min="1" max="7" name="count" value="3"></label><label>Сфера жизни<select name="sphere"></select></label><label>Цель<select name="goal"></select></label><label class="showHome"><input name="home" type="checkbox">Показывать на главной</label>',f=>{
   const days=[...f.querySelectorAll('.pickDays :checked')].map(e=>Number(e.value))
   if(f.frequency.value==='days'&&!days.length){alert('Выбери дни недели');return false}
   if(!h){h={id:crypto.randomUUID(),marks:[],pauses:[]};db.routines.push(h)}
-  Object.assign(h,{name:f.elements.title.value.trim(),start:f.start.value,duration:+f.duration.value,mode:f.frequency.value,days,count:+f.count.value,goal:f.goal.value,home:f.home.checked})
-  db.routine=activeH=h.id
-  if(!live(h,s)&&!paused(h,s))changePeriod(h.start)
+  Object.assign(h,{area:f.sphere.value,name:f.elements.title.value.trim(),start:f.start.value,duration:+f.duration.value,mode:f.frequency.value,days,count:+f.count.value,goal:f.goal.value,home:f.home.checked})
+  habitFilter='all';focusHabit=h.id;db.routine=activeH=h.id
+  if(!h.finished&&!live(h,s)&&!paused(h,s))changePeriod(h.start)
  })
  for(const [i,name] of weekdays.entries()){
   const l=document.createElement('label')
@@ -1636,7 +1696,10 @@ function habitForm(h){
  }
  form.goal.add(new Option('Без цели',''));for(const g of db.goals)form.goal.add(new Option(g.name,g.id))
  form.start.value=h?.start||s;form.goal.value=h?.goal||'';form.elements.title.value=h?.name||''
- form.home.checked=h?.home??true;form.duration.value=h?.duration||0;form.frequency.value=h?.mode||'daily';form.count.value=h?.count||3
+ form.sphere.add(new Option('Как у цели',''))
+ for(const a of areas())form.sphere.add(new Option(a.name,a.name))
+ form.sphere.value=h?.area||''
+ form.home.checked=h?.home??true;form.duration.value=h?.duration??21;form.frequency.value=h?.mode||'daily';form.count.value=h?.count||3
  form.frequency.onchange=()=>{
   form.querySelector('.pickDays').hidden=form.frequency.value!=='days'
   form.count.parentElement.hidden=form.frequency.value!=='quota';form.count.disabled=form.count.parentElement.hidden
@@ -1647,6 +1710,7 @@ function habitForm(h){
 function changePeriod(t){s=db.selected=t;monday=mondayOf(t);d=db.days[t]??={items:[]};save()}
 function renderTracking(){
  const habits=n==='habits',month=monthKey(s),first=month+'-01',last=iso(new Date(date(s).getFullYear(),date(s).getMonth()+1,0))
+ if(habits&&!habitCalendar)return renderCards()
  main.className='tracking'
  main.innerHTML='<div class="head"><div><small>'+fmt(s,{day:'numeric',month:'long',year:'numeric'})+'</small><h1>'+(habits?'Привычки':'Бюджет')+'</h1></div></div><div class="period"><h2>'+fmt(s,{month:'long',year:'numeric'}).replace(' г.','')+'</h2><div class="arrows"></div></div>'
  btn($('.head'),habits?'＋ Новая привычка':'＋ Расход',()=>habits?habitForm():transaction()).className='new'
@@ -1659,6 +1723,7 @@ function renderTracking(){
   if(dir){b.innerHTML=icon(dir<0?'M15 5L8 12L15 19':'M9 5L16 12L9 19');b.setAttribute('aria-label',dir<0?'Назад':'Вперёд')}
  }
  if(!habits){budget(month);return}
+ btn($('.period'),'Карточки',()=>{habitCalendar=false;render()})
  const days=Array.from({length:date(last).getDate()},(_,i)=>shift(first,i))
  const list=db.routines.filter(h=>!['weekly','monthly'].includes(h.mode))
  const tabs=document.createElement('div');tabs.className='trackerTabs';$('.period h2').after(tabs)
@@ -1677,7 +1742,7 @@ function renderTracking(){
   head.insertAdjacentHTML('beforeend','<small>Итог</small>');grid.append(head)
   for(const h of list){
    const line=document.createElement('div');line.className='strip'+(selected===h?' current':'')
-   const name=btn(line,h.name,()=>{db.routine=activeH=h.id;save();render()});name.className='hname'
+   const name=btn(line,habitText(h.name),()=>{habitFilter='all';focusHabit=h.id;db.routine=activeH=h.id;save();render()});name.className='hname'
    for(const t of dates)line.append(heart(h,t))
    const total=document.createElement('div')
    total.textContent=dates.filter(t=>marked(h,t)).length+(zoom&&h.mode==='quota'?' / '+h.count:'')
@@ -1688,12 +1753,12 @@ function renderTracking(){
  const blocks=document.createElement('div');blocks.className='blocks'
  for(const type of ['weekly','monthly']){
   const part=document.createElement('section')
-  part.innerHTML='<h3>'+(type==='weekly'?'Раз в неделю':'Раз в месяц')+'</h3>'
+  part.innerHTML='<h3>'+(type==='weekly'?'Раз в неделю':'Раз в месяц')+'</h3>'
   const times=type==='weekly'?days.filter(t=>t===first||weekIndex(t)===0):[s]
   const entries=db.routines.filter(h=>h.mode===type)
   for(const h of entries){
    const line=document.createElement('div');line.className='minor'
-   btn(line,h.name,()=>{activeH=db.routine=h.id;save();render()}).className='hname'
+   btn(line,habitText(h.name),()=>{activeH=db.routine=h.id;save();render()}).className='hname'
    for(const t of times){
     const stamp=live(h,s)&&period(h,s)===period(h,t)?s:days.find(v=>period(h,t)===period(h,v)&&live(h,v))
     const col=document.createElement('div');col.innerHTML=type==='weekly'?'<small>'+date(t).getDate()+'</small>':'';col.append(heart(h,stamp||t));line.append(col)
@@ -1709,11 +1774,11 @@ function renderTracking(){
  blocks.append(note);main.append(blocks)
  if(selected)habitInfo(selected,days)
 }
-window.addEventListener('resize',()=>{if(n==='habits'&&!$('dialog')&&(innerWidth<innerHeight)!==!!$('.sheet + .sheet')&&!zoom)render()})
+window.addEventListener('resize',()=>{if(n==='habits'&&habitCalendar&&!$('dialog')&&(innerWidth<innerHeight)!==!!$('.sheet + .sheet')&&!zoom)render()})
 function habitInfo(h,days){
  const panel=document.createElement('section');panel.className='habitInfo'
  panel.innerHTML='<div class="row"><h3></h3><div></div></div><p></p>'
- panel.querySelector('h3').textContent=h.name
+ panel.querySelector('h3').textContent=habitText(h.name)
  const controls=panel.querySelector('.row div')
  btn(controls,'Изменить',()=>habitForm(h))
  const pause=h.pauses.find(([a,b])=>s>=a&&(!b||s<b))
@@ -1890,6 +1955,146 @@ function reservePanel(month,net){
   action(line,()=>movement(entry.kind,entry),'Изменить запись за '+pretty(entry.when));swipeRow(history,line,entry,()=>fund.entries,entries=>valid(fund.opening,entries))
  }
 }
+
+let habitCalendar=false,habitFilter='all',focusHabit=location.search.includes('focus=1')?db.routine:null
+const habitText=text=>text.replace(/(?<!\S)(в|к|с|у|о|и|а|на|по|от|до|за|из|для|со|во|не|без|под|при|над|об|про|через|перед|после)\s+(?=\S)/giu,'$1\u00a0')
+function habitArea(h){
+ const name=h.area||db.goals.find(g=>g.id===h.goal)?.area
+ return areas().find(a=>a.name===name)
+}
+function habitRange(h){
+ const start=h.duration?h.start:monthKey(h.finished||s)+'-01'
+ const len=h.duration||new Date(date(start).getFullYear(),date(start).getMonth()+1,0).getDate()
+ return Array.from({length:len},(_,i)=>shift(start,i))
+}
+function habitScore(h,dates){
+ const buckets=new Map()
+ for(const t of dates){
+  const pending=t>=s&&t>=h.start&&!h.finished&&h.pauses.some(([a,b])=>!b&&a<=t)
+  if(t<h.start)continue
+  if(!due(h,t)&&!(pending&&(h.mode!=='days'||h.days.includes(weekIndex(t))))&&!h.marks.includes(t))continue
+  const key=h.mode==='quota'?mondayOf(t):period(h,t)
+  const b=buckets.get(key)||[0,0]
+  b[0]++;if(marked(h,t))b[1]++
+  buckets.set(key,b)
+ }
+ let target=0,value=0
+ for(const [days,marks] of buckets.values()){
+  const cap=h.mode==='quota'?Math.min(days,h.count):1
+  target+=cap;value+=Math.min(marks,cap)
+ }
+ return {target,value,pct:target?Math.round(value*100/target):0}
+}
+function habitMenu(h){
+ const f=pop('Привычка','<p></p><div class="habitActions"></div>',()=>false)
+ f.lastElementChild.remove()
+ f.querySelector('p').textContent=habitText(h.name)
+ const controls=f.querySelector('.habitActions')
+ const add=(name,fn)=>btn(controls,name,()=>{f.closest('dialog').close();fn()})
+ const update=()=>{habitFilter='all';save();render()}
+ add('Изменить',()=>habitForm(h))
+ const goal=db.goals.find(g=>g.id===h.goal)
+ if(goal)add('◎ '+habitText(goal.name)+' →',()=>openGoal(goal))
+ const pause=h.pauses.find(([a,b])=>s>=a&&(!b||s<b))
+ const ended=h.finished||h.duration&&s>=shift(h.start,h.duration)
+ if(!ended&&s>=h.start){
+  add(pause?'Продолжить':'На паузу',()=>{
+   if(pause)pause[1]=s
+   else h.pauses.push([s,h.pauses.map(([a])=>a).filter(a=>a>s).sort()[0]||null])
+   update()
+  })
+  add('Завершить цикл',()=>{if(confirm('Завершить цикл и сохранить отметки?')){h.finished=s;update()}})
+ }
+ if(ended)add('Начать новый цикл',()=>restart27(h))
+ for(const old of [...(h.history||[])].reverse()){
+  const row=document.createElement('details'),summary=document.createElement('summary')
+  summary.textContent='Цикл от '+fmt(old.start,{dateStyle:'medium'})+' · '+old.marks.length+' отм.'
+  row.append(summary,old.marks.slice().sort().map(pretty).join(', ')||'Нет отметок');controls.append(row)
+ }
+ add('Удалить привычку',()=>{if(confirm('Удалить привычку со всей историей?')){db.routines.splice(db.routines.indexOf(h),1);update()}})
+}
+function renderCards(){
+ main.className='tracking cards27'
+ main.innerHTML='<div class="head"><div><small></small><h1>Привычки</h1></div></div><div class="filters27"></div><div class="grid27"></div>'
+ const heading=$('.head small')
+ heading.textContent=fmt(s,{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+ action(heading,()=>{changePeriod(iso(new Date()));render()},'Перейти к сегодняшней дате')
+ if(s!==iso(new Date()))heading.textContent+='  ↺'
+ btn($('.head'),'＋ Новая привычка',()=>habitForm()).className='new'
+ const filters=$('.filters27'),grid=$('.grid27')
+ const plan=db.routines.filter(h=>!h.finished&&due(h,s))
+ const resting=db.routines.filter(h=>!h.finished&&paused(h,s))
+ for(const [key,label] of [['all','Все '+db.routines.length],['today',(s===iso(new Date())?'Сегодня':pretty(s))+'  '+plan.filter(h=>marked(h,s)).length+'/'+plan.length],['pause','На паузе '+resting.length]]){
+  const b=btn(filters,label,()=>{habitFilter=key;render()})
+  b.setAttribute('aria-pressed',key===habitFilter)
+ }
+ const cal=btn(filters,'',()=>{habitCalendar=true;render()})
+ cal.innerHTML=icon('M3 5h18v16H3zM3 10h18M8 3v4M16 3v4');cal.title='Календарь и история';cal.setAttribute('aria-label',cal.title)
+ const list=habitFilter==='today'?plan:habitFilter==='pause'?resting:db.routines
+ for(const h of list){
+  const dates=habitRange(h),area=habitArea(h),score=habitScore(h,dates)
+  const card=document.createElement('section')
+  card.className='habit27';grid.append(card)
+  card.style.setProperty('--tone',area?.color||'#9b455d')
+  card.innerHTML='<div class="row"><div class="sphere27"></div></div><h3></h3><div class="row score27"><span></span><span></span></div><div class="meter"><div></div></div><div class="days27"></div><div class="foot27"><span></span></div>'
+  const field=card.querySelector('.sphere27'),title=card.querySelector('h3')
+  field.textContent=habitText(area?.name||'Без сферы')
+  const more=btn(field.parentNode,'•••',()=>habitMenu(h));more.setAttribute('aria-label','Меню · '+h.name)
+  title.textContent=habitText(h.name);action(title,()=>habitForm(h),'Изменить '+h.name)
+  const [amount,percent]=card.querySelector('.score27').children
+  amount.textContent=score.value+' из '+score.target
+  percent.textContent=score.pct+'%'
+  card.querySelector('.meter div').style.width=score.pct+'%'
+  const days=card.querySelector('.days27')
+  for(const t of dates){
+   const b=heart(h,t)
+   b.className='day27'
+   b.textContent=date(t).getDate()
+   b.disabled=!!h.finished||!due(h,t)
+   if(t>s&&!h.marks.includes(t))b.classList.add('future27')
+   b.setAttribute('aria-label',h.name+' · '+fmt(t,{dateStyle:'long'}))
+   if(t===s)b.setAttribute('aria-current','date')
+   if(t<s&&!b.disabled)b.classList.add('past27')
+   if(['weekly','monthly'].includes(h.mode)){
+    b.setAttribute('aria-pressed',h.marks.includes(t))
+    b.onclick=()=>{
+     const hit=h.marks.includes(t)
+     h.marks=h.marks.filter(m=>period(h,m)!==period(h,t))
+     if(!hit)h.marks.push(t)
+     save();render()
+    }
+   }
+   days.append(b)
+  }
+  const foot=card.querySelector('.foot27')
+  const ended=h.finished||s>dates.at(-1),pause=!ended&&paused(h,s)
+  card.classList.toggle('muted27',!!pause||!!ended)
+  foot.firstChild.textContent=ended?'Завершено':pause?'На паузе':s<h.start?'С '+pretty(h.start):h.mode!=='daily'?habitText(interval(h)):h.duration?(dates.indexOf(s)+1)+'-й день':fmt(s,{month:'long'})
+  if(ended||pause){
+   btn(foot,ended?'Новый цикл':'Продолжить',()=>{
+    if(ended)return restart27(h)
+    h.pauses.find(([a,b])=>s>=a&&(!b||s<b))[1]=s;habitFilter='all';save();render()
+   })
+  }else if(due(h,s)){
+   const done=marked(h,s)
+   const b=btn(foot,done?'✓ Выполнено':s===iso(new Date())?'Отметить сегодня':'Отметить · '+pretty(s),()=>heart(h,s).click())
+   b.classList.toggle('checked27',done)
+  }
+  if(h.id===focusHabit)requestAnimationFrame(()=>card.scrollIntoView({block:'nearest'}))
+ }
+ focusHabit=null
+ if(!list.length)grid.textContent=habitFilter==='pause'?'Нет привычек на паузе':habitFilter==='today'?'На этот день ничего не запланировано':'Добавь первую привычку'
+}
+
+function restart27(h){
+  const start=pop('Новый цикл','<label>Начало<input type="date" name="start" required></label>',form=>{
+   const {history,...old}=h
+   h.history=[...(history||[]),structuredClone(old)]
+   h.start=form.start.value;h.marks=[];h.pauses=[];delete h.finished
+   changePeriod(h.start);focusHabit=h.id;habitFilter='all'
+  })
+  start.start.value=s
+ }
 
 const wine='#96233f',pink='#f5b5c2',green='#859368',cream='#fff0ce'
 function decal(i){
