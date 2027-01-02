@@ -7,7 +7,7 @@ header,nav,.row,a,.task,.tools{display:flex;align-items:center}header,.row{justi
 main{padding:0 50rem}h1,h2,p{margin:0}h1,h2{font:normal 59rem Georgia;letter-spacing:-2.8rem}h2{font-size:30rem;letter-spacing:-1rem}small{font:650 12rem m;letter-spacing:1.6rem;text-transform:uppercase;color:#62676c}i{color:var(--b)}.hero{position:relative;height:242rem;padding-top:51rem}.hero h1{margin:15rem 0}.hero canvas{position:absolute;right:-50rem;top:0;width:1194rem;height:100%;z-index:-1}.cols{display:grid;grid-template-columns:1fr 1fr;gap:72rem;margin-top:38rem}.task{height:56rem;border-bottom:var(--l);gap:14rem}.task em{border:1.4rem solid #aaa;width:21rem;height:21rem;border-radius:50%;display:grid;place-items:center;color:white;font:14rem m}.task.done em{background:var(--b);border:0}.done span{text-decoration:line-through;color:#868883}.task time{width:58rem;font-variant-numeric:tabular-nums;color:var(--b)}.task label{margin-left:auto;font-size:13rem;color:#787975}.row+h2,.row+.task{margin-top:12rem}.link{color:var(--b);font-size:14rem}.note{margin-top:30rem;position:relative;background:radial-gradient(#cbcaca .75rem,transparent 1rem) 0 0/19rem 19rem,#f2f1e9;padding:20rem 25rem;height:160rem;border-radius:8rem}.ink{font:59rem h,cursive;color:var(--b);transform:rotate(-3deg);margin:14rem 0}.flower{position:absolute;right:26rem;bottom:15rem;width:83rem;height:96rem;color:var(--b);stroke-width:2}.habit{margin-top:32rem}.habit .row{margin-bottom:18rem}.habit span{display:inline-block;width:25rem;height:25rem;border-radius:100%;border:var(--l);margin-left:10rem;text-align:center;font-size:16rem;color:white}.habit .yes{background:var(--b)}
 </style>
 <body><script>
-const n=["home","week","day","month","projects","goals","habits","budget","vision","wishlist","year","balance"].includes(location.search.slice(1).split("&")[0])?location.search.slice(1).split("&")[0]:"home",icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',pen=icon('M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4'),row=(a,b)=>'<div class="row">'+a+'<div class="link">'+b+'</div></div>',title=(a,b)=>row('<h2>'+a+'</h2>',b),tasks=(list)=>list.map(t=>{let [a,b,c='']=t.split('|');return '<div class="task '+(a=='x'?'done':'')+'">'+(a.length>1?'<time>'+a+'</time>':'<em>'+(a?'✓':'')+'</em>')+'<span>'+b+'</span><label>'+c+'</label></div>'}).join('')
+const n=["home","week","day","month","projects","goals","habits","budget","vision","wishlist","year","balance","thoughts","wins","letters","shelf","customize"].includes(location.search.slice(1).split("&")[0])?location.search.slice(1).split("&")[0]:"home",icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',pen=icon('M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4'),row=(a,b)=>'<div class="row">'+a+'<div class="link">'+b+'</div></div>',title=(a,b)=>row('<h2>'+a+'</h2>',b),tasks=(list)=>list.map(t=>{let [a,b,c='']=t.split('|');return '<div class="task '+(a=='x'?'done':'')+'">'+(a.length>1?'<time>'+a+'</time>':'<em>'+(a?'✓':'')+'</em>')+'<span>'+b+'</span><label>'+c+'</label></div>'}).join('')
 const top3=tasks(['x|Собрать мудборд для «Флоры»','|Нарисовать эскизы упаковки','|Выбрать фотографии для печати']),events=tasks(['11:00|Обсудить концепцию с Аней|30 мин','14:00|Эскизы для «Флоры»|2 ч','18:30|Йога в студии|1 ч']),flower='<svg class="flower" viewBox="0 0 90 110"><path d="M37 106Q56 65 44 38Q21 15 34 8Q46 1 46 33Q62 -4 71 11Q75 21 50 36Q88 18 84 36Q81 47 51 41Q80 57 65 63Q57 67 46 44Q46 74 31 68Q22 64 41 43Q4 64 6 45Q5 36 38 38Q4 30 14 17Q21 10 43 37M44 84Q14 61 12 73Q20 89 43 87Q68 64 79 71Q72 82 44 88"/></svg>'
 document.body.innerHTML='<header><strong>CHÉRIE</strong><nav>'+['Главная','Неделя','День','Проекты','Дневник','Ещё ⌄'].map((t,j)=>'<a '+(j<3?'href="?'+['home','week','day'][j]+'"':'')+' class="'+(n==['home','week','day'][j]?'on':'')+'">'+t+'</a>').join('')+'</nav><div class="tools">'+icon('M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0')+pen+'<b>+</b></div></header><main></main>'
 let main=document.querySelector('main')
@@ -983,6 +983,51 @@ dialog label.showHome input{width:22rem;height:22rem;margin:0;flex:none}
 .habit27{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}
 .habit27 .days27{align-self:start}
 }
+@media(max-width:700px){
+.compactPage .tracking:has(.finance) .head{height:auto;min-height:94rem;gap:6rem}
+.compactPage .tracking:has(.finance) .head .new{padding:10rem 12rem;font-size:14rem}
+.tracking:has(.finance) .period{flex-wrap:wrap;min-height:70rem;height:auto;padding-block:12rem;gap:6rem}
+.tracking:has(.finance) :is(.period,.reserve,.finance) h2{font-size:18rem;line-height:1.28}
+.tracking:has(.finance) .overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8rem}
+.overview>div{padding:14rem}
+.overview>div:last-child{grid-column:1/-1;background:#f6d8dd}
+.overview p{font-size:19rem;margin-top:6rem}
+.tracking .reserve{margin:18rem 0;padding:16rem}
+.reserve .vault,.reserve>.row{flex-direction:column;align-items:flex-start;gap:10rem}
+.reserve .vault p{font-size:26rem}
+.reserve .fundNumbers{grid-template-columns:1fr;gap:12rem}
+.fundNumbers>div{display:flex;justify-content:space-between;align-items:baseline;gap:8rem}
+.reserve .fundNumbers small{min-height:0;max-width:60%;font-size:11rem}
+.reserve .fundNumbers p{margin:0;overflow-wrap:anywhere;font-size:15rem;text-align:right}
+.tracking .finance{display:flex;flex-direction:column;gap:18rem}
+.tracking .finance>:is(aside,section){padding:18rem}
+.tracking .moneyRow{grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:4rem 10rem;font-size:15rem}
+.moneyRow small{grid-row:2;grid-column:1}
+.moneyRow div:last-child{grid-row:1/3;grid-column:2;text-align:right}
+}
+.journal31 .head{height:auto;min-height:110rem;gap:12rem;flex-wrap:wrap}
+.controls31{display:flex;align-items:center;gap:12rem;margin-block:22rem;color:#765158}
+.controls31 :is(input,select){min-width:0;flex:1;background:#fffaf6;border:var(--l);border-radius:8rem;font:400 16rem m;padding:12rem;color:#502534}
+.entries31{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290rem),1fr));gap:18rem;align-items:start;padding-bottom:60rem}
+.entries31 section,.entries31 .empty31{background:#fbe7e6;padding:22rem;border-radius:12rem;overflow-wrap:anywhere}
+.entries31 section:nth-child(even){background:#f9eee8}
+.entries31 small{display:block;color:#905561;margin-bottom:12rem}
+.entries31 button,.entries31 a{font:400 15rem m;color:var(--b);padding:8rem 0;margin-right:12rem}
+.entries31 .entry31{font:400 18rem/1.5 m;text-align:left;white-space:pre-wrap;display:block;width:100%;color:#492632;overflow-wrap:anywhere}
+.entries31 .entry31:hover{text-decoration:underline}
+.entries31 p{white-space:pre-wrap;line-height:1.55}
+.entries31 .empty31{grid-column:1/-1;min-height:140rem;margin:0}
+.entries31 label{display:flex;justify-content:space-between;align-items:center;min-height:46rem;border-bottom:var(--l)}
+.entries31 input{width:20rem;height:20rem;accent-color:var(--b)}
+.entries31 section>svg{width:40rem;color:var(--b)}
+.entries31 h2{font-size:20rem}
+header nav a[hidden]{display:none!important}
+@media(max-width:700px){
+.journal31 .head .new{padding:9rem;font-size:13rem}
+.journal31 .head h1{font-size:21rem}
+.entries31 .entry31{font-size:16rem}
+}
+body .menu25 button.config25[hidden]{display:none}
 .balance28 .head{height:163rem}
 .balance28 .head button.new{background:var(--b);color:white;padding:13rem 19rem}
 .date28{display:flex;align-items:center;margin-left:-10rem}
@@ -1081,7 +1126,7 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 let s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-const version='&v=30'
+const version='&v=31'
 function go(v,t=s,draw=false){
  db.selected=t;save()
  const target='?'+v+version+(draw?'&draw':'')+($('.fold')?'#mini':'#full')
@@ -1138,7 +1183,7 @@ function tool(label,path,fn){
 }
 tool('Сегодня','M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4M17 3v4M3 10h18M8 15l3 3 5-5',()=>go('day',iso(new Date())))
 let startDrawing
-tool('Добавить запись','M5 12h14M12 5v14',()=>n==='year'?yearPlan(1):['vision','wishlist'].includes(n)?wishForm():n==='habits'?habitForm():n==='budget'?transaction():item())
+tool('Добавить запись','M5 12h14M12 5v14',()=>journals31[n]?journalEdit():n==='year'?yearPlan(1):['vision','wishlist'].includes(n)?wishForm():n==='habits'?habitForm():n==='budget'?transaction():item())
 let opened=null,undoTimer
 function closeSwipe(){
  if(!opened)return
@@ -3177,10 +3222,123 @@ if(!board&&lines.some(l=>l.erase)){
 }
 return ()=>{selectTool(0);dismiss();paper.scrollIntoView({block:'start'})}
 }
+const journals31={
+ thoughts:['Поток мыслей','Мысли','M4 5h16v12H9l-5 4ZM8 9h8M8 13h5','Записать мысль'],
+ wins:['Лента побед','Победы','M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z','Добавить победу'],
+ letters:['Письмо себе','Письма','M2 5h20v14H2ZM2 5l10 8L22 5','Написать письмо'],
+ shelf:['Моя полка','Полка','M3 4h5v16H3ZM8 6h5v14H8ZM14 5l4-1 4 15-4 1Z','Добавить на полку'],
+ customize:['Видимость разделов','Настройки','M3 5h18M3 12h18M3 19h18M7 3v4M16 10v4M9 17v4']
+}
+for(const [id,[title,short,path]] of Object.entries(journals31)){
+ const a=document.createElement('a')
+ a.href='?'+id+location.hash;a.title=title;a.setAttribute('aria-label',title)
+ a.innerHTML=icon(path)+title
+ if(n===id)a.className='on'
+ cashNav.after(a)
+}
+const hidden31=id=>db.hidden31?.includes(id)&&id!=='customize'
+let filter31='',search31=''
+const types31=['Книга','Фильм','Курс','Другое']
+function journalEdit(old){
+ if(n==='customize')return
+ const book=n==='shelf',letter=n==='letters',today=iso(new Date())
+ const f=pop(journals31[n][3],(book?'<label>Название<input name="bookTitle" required maxlength="160"></label><label>Тип<select name="kind"></select></label><label>Ссылка<input type="url" pattern="https?://.+" name="link"></label><label class="wishCheck"><input type="checkbox" name="finished"> Завершено</label>':'')+
+ '<label>'+(letter?'Открыть с':'Дата')+'<input type="date" name="stamp" required></label><label>'+(book?'Заметка':letter?'Письмо':n==='wins'?'Что получилось':'Мысль')+'<textarea name="bodyText" rows="6"></textarea></label>'+
+ (letter?'':'<label>Сфера жизни<select name="scope"></select></label>')+'<p role="alert"></p>',form=>{
+ const body=form.bodyText.value.trim(),title=form.bookTitle?.value.trim()
+ if(book?!title:!body){form.querySelector('[role=alert]').textContent='Заполни '+(book?'название':'текст');return false}
+ const entry={id:old?.id||crypto.randomUUID(),title,body,date:form.stamp.value,scope:form.scope?.value,kind:form.kind?.value,done:form.finished?.checked,link:form.link?.value}
+ const rows=db[n]||[]
+ db[n]=old?rows.map(x=>x===old?entry:x):[entry,...rows]
+ try{localStorage.setItem(key,JSON.stringify(db))}catch{db[n]=rows;warn();return false}
+ filter31=search31=''
+ })
+ f.stamp.value=old?.date||(letter?shift(today,365):today)
+ f.bodyText.value=old?.body||''
+ if(book){
+  types31.forEach(t=>f.kind.add(new Option(t,t)))
+  f.kind.value=old?.kind||types31[0];f.finished.checked=!!old?.done
+  f.bookTitle.value=old?.title||'';f.link.value=old?.link||''
+ }
+ if(!letter){
+  f.scope.add(new Option('Без сферы',''))
+  for(const a of areas())f.scope.add(new Option(a.name,a.id))
+  f.scope.value=old?.scope||''
+ }
+ if(old)btn(f.querySelector('.row'),'Удалить',()=>{
+  if(confirm('Удалить эту запись?')){db[n]=db[n].filter(x=>x!==old);save();f.closest('dialog').close();render()}
+ })
+}
+function journalRender(){
+ main.className='tracking journal31'
+ const [title,,,action]=journals31[n]
+ main.innerHTML='<div class="head"><div><small>Личное</small><h1>'+title+'</h1></div></div><div class="controls31"></div><div class="entries31"></div>'
+ const list=$('.entries31'),bar=$('.controls31')
+ if(n==='customize'){
+  bar.textContent='Выбери видимые разделы. Все записи сохранятся.'
+  for(const [group,ids] of catalogue25){
+   const section=document.createElement('section');section.innerHTML='<h2>'+group+'</h2>';list.append(section)
+   for(const id of ids.filter(i=>i!=='customize')){
+    const label=document.createElement('label'),check=document.createElement('input')
+    check.type='checkbox';check.checked=!hidden31(id);label.append(pages[id].textContent,check);section.append(label)
+    check.onchange=()=>{
+     const hidden=new Set(db.hidden31)
+     if(check.checked)hidden.delete(id);else hidden.add(id)
+     db.hidden31=[...hidden];save()
+     pages[id].hidden=!check.checked;pages[id].style.display=check.checked?'':'none'
+     paintDock(dock)
+    }
+   }
+  }
+  return
+ }
+ const book=n==='shelf',letter=n==='letters'
+ btn($('.head'),'＋ Добавить',()=>journalEdit()).className='new'
+ bar.innerHTML='<input type="search" aria-label="Поиск" placeholder="Поиск">'
+ const input=bar.firstChild
+ input.value=search31;input.oninput=()=>{search31=input.value;show()}
+ const scopes=areas()
+ if(!letter){
+  const sel=document.createElement('select');sel.setAttribute('aria-label','Фильтр');bar.append(sel)
+  sel.add(new Option(book?'Все записи':'Все сферы',''))
+  if(book)for(const t of [...types31,'Завершено','В планах'])sel.add(new Option(t,t))
+  else for(const a of scopes)sel.add(new Option(a.name,a.id))
+  sel.value=filter31;sel.onchange=()=>{filter31=sel.value;show()}
+ }
+ function show(){
+  list.replaceChildren()
+  const today=iso(new Date())
+  for(const x of [...(db[n]||[])].sort((a,b)=>a.date.localeCompare(b.date)*(letter?1:-1))){
+   const locked=letter&&x.date>today
+   if(filter31&&![x.kind,x.scope,x.done?'Завершено':'В планах'].includes(filter31))continue
+   if(search31&&(locked||!((x.title||'')+' '+x.body).toLowerCase().includes(search31.toLowerCase())))continue
+   const section=document.createElement('section');list.append(section)
+   const scope=scopes.find(a=>a.id===x.scope)
+   const meta=document.createElement('small');section.append(meta)
+   meta.textContent=(locked?'Откроется ':'')+fmt(x.date,{day:'numeric',month:'long',year:'numeric'})+(book?'  ·  '+x.kind:scope?'  ·  '+scope.name:'')
+   if(locked){
+    section.insertAdjacentHTML('beforeend',icon(journals31.letters[2]))
+    btn(section,'Изменить дату',()=>pop('Дата открытия','<label>Открыть с<input type="date" name="when" required></label>',f=>{x.date=f.when.value}).when.value=x.date)
+    btn(section,'Удалить',()=>{if(confirm('Удалить письмо, не открывая?')){db[n]=db[n].filter(row=>row!==x);save();show()}})
+    continue
+   }
+   const open=btn(section,habitText(x.title||x.body),()=>journalEdit(x));open.className='entry31'
+   if(book){
+    const note=document.createElement('p');note.textContent=x.body;section.append(note)
+    btn(section,x.done?'✓ Завершено':'○ В планах',()=>{x.done=!x.done;save();show()})
+    if(/^https?:\/\//i.test(x.link)){const a=document.createElement('a');a.href=x.link;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Открыть ↗';section.append(a)}
+   }
+  }
+  if(!list.children.length)btn(list,search31||filter31?'Сбросить фильтры':'＋ '+action,()=>{
+   if(search31||filter31){search31=filter31='';render()}else journalEdit()
+  }).className='empty31'
+ }
+ show()
+}
 
 for(const link of all('nav a[href]'))link.search+=version
 const mobileTabs=['home','week','day','month']
-const compactPages=[...mobileTabs,'projects','year','goals','habits','balance','vision','wishlist']
+const compactPages=[...mobileTabs,'projects','year','goals','habits','balance','vision','wishlist','budget','thoughts','wins','letters','shelf','customize']
 if(compactPages.includes(n))document.documentElement.classList.add('compactPage')
 const phoneTop=document.createElement('div')
 phoneTop.className='phoneTop'
@@ -3192,7 +3350,8 @@ dock.className='phoneDock';dock.setAttribute('role','navigation');dock.setAttrib
 document.body.append(phoneTop,dock)
 function phoneLink(parent,id){
  const source=all('nav a[href]').find(a=>a.search.split('&')[0]==='?'+id)
- const a=source.cloneNode(true)
+ const a=source.cloneNode(true);a.hidden=false;a.style.display=''
+ if(parent.classList.contains('phoneDock')&&journals31[id])a.lastChild.textContent=journals31[id][1]
  a.className=''
  a.href='?'+id+version
  if(id===n)a.setAttribute('aria-current','page')
@@ -3200,7 +3359,7 @@ function phoneLink(parent,id){
  parent.append(a)
 }
 const periods25=['year','month','week','day']
-const catalogue25=[['Планирование',periods25],['Развитие',['goals','projects','habits','balance']],['Личное',['vision','wishlist','budget']]]
+const catalogue25=[['Планирование',periods25],['Развитие',['goals','projects','habits','balance']],['Личное',['vision','wishlist','budget','thoughts','wins','letters','shelf','customize']]]
 const menu25=document.createElement('dialog')
 menu25.className='menu25'
 menu25.onclose=()=>{if(!menu25.open){menu25.remove();paintDock(dock)}}
@@ -3215,8 +3374,8 @@ function show25(planner){
    const h=document.createElement('h3');h.textContent=name;inner.append(h)
   }
   const grid=document.createElement('div');grid.className='grid25';inner.append(grid)
-  for(const id of ids)phoneLink(grid,id)
-  if(planner)break
+  for(const id of ids)if(!hidden31(id))phoneLink(grid,id)
+  if(planner){if(!grid.children.length)phoneLink(grid,'customize');break}
  }
  if(!planner){
   const cfg=btn(inner,'Настроить меню',()=>{
@@ -3226,11 +3385,11 @@ function show25(planner){
    },false)
    f.closest('dialog').classList.add('cfg25')
    ;[f.left,f.right].forEach((el,i)=>{
-    for(const id of catalogue25.flatMap(x=>x[1]))el.add(new Option(pages[id].textContent,id))
-    el.value=(db.shortcuts||['habits','goals'])[i]
+    for(const id of catalogue25.flatMap(x=>x[1]))if(id!=='customize'&&!hidden31(id))el.add(new Option(pages[id].textContent,id))
+    const preferred=(db.shortcuts||['habits','goals'])[i];el.value=hidden31(preferred)?el.options[i]?.value:preferred
    })
   })
-  cfg.className='config25';cfg.insertAdjacentHTML('afterbegin',icon('M3 6h5m4 0h9M3 18h9m4 0h5M8 4h4v4H8zM12 16h4v4h-4z'))
+  cfg.hidden=catalogue25.flatMap(x=>x[1]).filter(id=>id!=='customize'&&!hidden31(id)).length<2;cfg.className='config25';cfg.insertAdjacentHTML('afterbegin',icon('M3 6h5m4 0h9M3 18h9m4 0h5M8 4h4v4H8zM12 16h4v4h-4z'))
  }
  paintDock(menu25.lastChild,planner?'planner':'sections')
  if(!menu25.open){document.body.append(menu25);menu25.showModal()}
@@ -3238,9 +3397,10 @@ function show25(planner){
 }
 function paintDock(bar,overlay){
  bar.replaceChildren()
- const [left,right]=db.shortcuts||['habits','goals']
+ const [left,right]=[...new Set([...(db.shortcuts||[]),'habits','goals',...catalogue25.flatMap(x=>x[1])])].filter(i=>!hidden31(i)&&i!=='customize')
+ bar.style.gridTemplateColumns='repeat('+(3+Number(!!left)+Number(!!right))+',minmax(0,1fr))'
  const active=overlay||(['home',left,right].includes(n)?n:periods25.includes(n)?'planner':'sections')
- for(const id of ['home',left,'planner',right,'sections']){
+ for(const id of ['home',left,'planner',right,'sections'].filter(Boolean)){
   if(id==='planner'||id==='sections'){
    const plan=id==='planner'
    const b=btn(bar,'',()=>overlay===id?menu25.close():show25(plan))
@@ -3270,10 +3430,11 @@ if(n==='day'){
 const side=$('header nav')
 const pages=Object.fromEntries(all('nav a[href]').map(a=>[a.search.slice(1).split('&')[0],a]))
 side.replaceChildren(pages.home)
-for(const [label,...ids] of [['Планер','year','month','week','day'],['Развитие','goals','projects','habits','balance'],['Личное','vision','wishlist','budget']]){
+for(const [label,...ids] of [['Планер','year','month','week','day'],['Развитие','goals','projects','habits','balance'],['Личное','vision','wishlist','budget','thoughts','wins','letters','shelf','customize']]){
  const group=document.createElement('details')
  group.innerHTML='<summary>'+label+'</summary>'
  group.append(...ids.map(id=>pages[id]))
+ for(const id of ids)if(hidden31(id))pages[id].style.display="none"
  group.open=ids.includes(n)||!db.closedGroups?.includes(label)
  group.querySelector('summary').onclick=()=>{
   const closed=new Set(db.closedGroups)
@@ -3324,6 +3485,7 @@ function phoneTask(parent,x,day){
 }
 
 function render(){
+if(journals31[n])return journalRender()
 if(n==='balance')return renderBalance()
 if(n==='year')return renderYear()
 if(['vision','wishlist'].includes(n))return renderWishes()
