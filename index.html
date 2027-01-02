@@ -674,13 +674,9 @@ body main{width:100%;flex:1;min-height:0;height:auto}
 .phoneDock,.phoneTop{display:flex;flex:none;width:100%;align-items:center;justify-content:center;z-index:25;background:#fffaf4}
 .phoneDock{height:var(--dock);padding:calc(5 * var(--u)) calc(6 * var(--u)) calc(5 * var(--u) + env(safe-area-inset-bottom));background:#fbe5e4;border-top:1px solid #f1d9d7}
 .phoneDock a,.phoneDock button[type=button]{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;height:100%;gap:calc(4 * var(--u));padding:0;text-decoration:none;color:#542733;font:400 calc(11 * var(--u)) m;border-radius:calc(10 * var(--u));margin:0}
-.phoneDock svg,.phoneMore a svg,body .phoneDock button svg{width:calc(21 * var(--u));height:calc(21 * var(--u));stroke-width:1.55;transform:none;color:#84223d}
+.phoneDock svg,body .phoneDock button svg{width:calc(21 * var(--u));height:calc(21 * var(--u));stroke-width:1.55;transform:none;color:#84223d}
 .phoneDock button svg path{stroke-width:3}
 .phoneDock [aria-current=page]{background:#fffaf4}
-dialog.phoneMore{width:min(92vw,420px);padding:calc(22 * var(--u))}
-dialog.phoneMore a{display:grid;grid-template-columns:calc(21 * var(--u)) minmax(0,1fr);justify-content:start;align-items:center;text-align:left;width:100%;margin:0;padding:0;border-radius:0;gap:calc(16 * var(--u));font:400 calc(17 * var(--u)) m;text-decoration:none;color:#45252f;min-height:calc(52 * var(--u));border-bottom:var(--l)}
-.phoneMore h2{font-size:calc(22 * var(--u))}
-.phoneMore a[aria-current]{background:#fbe5e4}
 .phoneTop{position:relative;height:calc(56 * var(--u));font:400 calc(23 * var(--u)) Georgia,serif;color:#541f30}
 body .phoneTop button{position:absolute;inset:auto 16px auto auto;background:var(--b);border-radius:50%;width:calc(34 * var(--u));height:calc(34 * var(--u));display:grid;place-items:center;padding:0;color:white}
 .phoneTop button svg{width:calc(20 * var(--u));height:calc(20 * var(--u))}
@@ -807,6 +803,50 @@ header nav button.areaSettings{width:100%;margin-top:14rem;font:400 15rem m}
 .fold header nav details{display:contents}
 .fold header nav a,.fold header nav button.areaSettings{font-size:0;gap:0;justify-content:center;padding:0}
 }
+@media(max-width:700px){
+body .phoneDock button[type=button] svg path{stroke-width:1.55}
+body .phoneDock>*{min-width:0}
+body .phoneDock a,body .phoneDock button[type=button]{font-size:clamp(9px,2.88vw,12px);letter-spacing:-.2px}
+html body dialog.menu25,body dialog.cfg25{font-size:calc(16 * var(--u))}
+html body dialog.menu25[open]{inset:0;width:100%;height:100dvh;max-height:none;max-width:none;padding:0;border:none;border-radius:0;margin:0;display:flex;flex-direction:column;justify-content:end;background:transparent}
+.menu25 .inner25{background:#fffaf4;overflow:auto;min-height:0;flex:1;padding:calc(24 * var(--u)) calc(18 * var(--u));color:#512132}
+.planner25 .inner25{flex:0 1 auto;border-radius:calc(22 * var(--u)) calc(22 * var(--u)) 0 0}
+.menu25 .editor-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(15 * var(--u))}
+body dialog.menu25 h2{font:300 calc(22 * var(--u)) m;letter-spacing:-1px}
+body dialog.menu25 button.close{width:calc(40 * var(--u));height:calc(40 * var(--u));padding:0}
+.menu25 h3{border-top:1px solid #ecd3d1;margin:calc(16 * var(--u)) 0 0;padding:calc(17 * var(--u)) 0 calc(6 * var(--u));font:500 calc(12 * var(--u)) m;letter-spacing:1.3px;text-transform:uppercase}
+.grid25{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(9 * var(--u))}
+body .grid25 a,body .menu25 button.config25{display:flex;align-items:center;justify-content:start;padding:0;gap:calc(9 * var(--u));font:400 clamp(14px,4vw,17px) m;min-height:calc(48 * var(--u));height:auto;margin:0;color:#482433}
+body .menu25 button.config25{margin-top:calc(22 * var(--u));color:var(--b)}
+body .menu25 :is(.grid25,.editor-head,.config25) svg{width:calc(22 * var(--u));height:calc(22 * var(--u));color:var(--b);transform:none}
+body .planner25 .grid25 a{flex-direction:column;justify-content:center;min-height:clamp(78px,13dvh,118px);background:#fbe5e4;border-radius:calc(12 * var(--u))}
+body .grid25 a:hover,body .grid25 a[aria-current]{background:#f6d5db}
+body .menu25 .phoneDock{flex-shrink:0}
+body dialog.cfg25{width:92vw;padding:calc(18 * var(--u))}
+body dialog.cfg25 :is(label,select,button){font-size:calc(16 * var(--u));height:auto;min-height:calc(42 * var(--u))}
+body dialog.cfg25 h2{font-size:calc(20 * var(--u))}
+.compactPage body .goals .head,.compactPage body .tracking .head{height:auto;align-items:center;padding:0}
+.compactPage body :is(.goals,.tracking) .head button.new{padding:10rem;font-size:13rem}
+.compactPage .tiles24,.compactPage .tracking .blocks{grid-template-columns:1fr}
+.compactPage .filters24{margin:12rem 0 18rem;gap:2rem}
+.compactPage .filters24 button[type=button]{font-size:13rem;padding:8rem}
+.compactPage .tile24 summary{padding:13rem 0}
+.compactPage .goals .cover{padding:22rem 44rem 22rem 16rem}
+.compactPage .goals .cover h2{font:400 19rem/1.35 m}
+.compactPage .goals .related{grid-template-columns:1fr auto auto;gap:10rem}
+.compactPage .goals .row,.compactPage .tracking .row,.compactPage .tracking .period{flex-wrap:wrap;gap:8rem}
+.compactPage .goals .spread section .row h2{font-size:17rem}
+.compactPage .goals .task{flex-wrap:wrap;height:auto}
+.compactPage .goals .task span{flex:1}
+.compactPage dialog .taskFields{grid-template-columns:minmax(0,1fr)}
+.compactPage .areaRows input{font-size:16px;margin:0}
+.compactPage .tracking .period{height:auto;margin:18rem 0}
+.compactPage .tracking .period h2{font-size:19rem}
+.compactPage .tracking .sheet{overflow:auto}
+.compactPage .tracking .strip{grid-template-columns:100rem repeat(var(--days),minmax(30rem,1fr)) 34rem;width:max-content;min-width:100%}
+.compactPage .tracking .strip>:first-child{position:sticky;left:0;background:#fbe7e5;z-index:1}
+.compactPage .tracking .strip .hname{font-size:13rem}
+}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -824,7 +864,7 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 let s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-const version='&v=24'
+const version='&v=25'
 function go(v,t=s,draw=false){
  db.selected=t;save()
  const target='?'+v+version+(draw?'&draw':'')+($('.fold')?'#mini':'#full')
@@ -1293,41 +1333,11 @@ function editGoal(g){
 }
 function renderGoals(){
  goalNav.className='on';main.className='projects goals'
- if(matchMedia("(min-width:701px)").matches){
   const selected=db.goals.find(g=>g.id===goalDetail)
   if(!selected){goalDetail=null;return goalBoard()}
   main.innerHTML='<div class="head"><h1>Цели</h1></div><div class="spread" style="display:block"><section></section></div>'
   btn($('.head'),'‹ Все цели',()=>{goalDetail=null;history.replaceState(null,'','?goals'+version+location.hash);render()})
   goalPanel($('.spread section'),selected)
-  return
- }
- main.innerHTML='<div class="head"><div><div class="tabs"></div><h1>Цели</h1></div></div><div class="spread"><aside></aside><section></section></div>'
- const g=currentGoal(),panel=$('.spread section')
- if(g&&db.goalId===g.id)achieved=stats(g).done
- for(const flag of [false,true]){
-  const filtered=db.goals.filter(v=>stats(v).done===flag)
-  btn($('.tabs'),(flag?'Достигнуты':'В работе')+'　'+filtered.length,()=>{achieved=flag;db.goalId=filtered[0]?.id;save();render()}).classList.toggle('chosen',flag===achieved)
- }
- btn($('.head'),'＋ Новая цель',()=>editGoal()).className='new'
- const visible=db.goals.filter(v=>stats(v).done===achieved)
- if(!visible.length){
-  panel.innerHTML=achieved?'Здесь появятся достигнутые цели.':'<h2>С чего начнём?</h2><p>Выбери результат, срок и способ отслеживать прогресс. К цели можно привязать проекты и отдельные задачи.</p>'
-  if(!achieved)btn(panel,'Создать цель',()=>editGoal())
-  return
- }
- const selected=visible.includes(g)?g:visible[0]
- db.goalId=selected.id
- for(const v of visible){
-  const card=document.createElement('div'),pct=stats(v).pct
-  card.className='project'+(v===selected?' current':'')
-  card.innerHTML=row('<small></small>',pct+'%')+'<h2></h2><div class="meter"><div></div></div>'
-  card.querySelector('small').textContent=v.area;card.querySelector('h2').textContent=v.name
-  card.querySelector('.meter div').style.width=pct+'%'
-  action(card,()=>{db.goalId=v.id;save();render()},v.name);$('.spread aside').append(card)
- }
- const card=$('.project.current')
- if(card.offsetLeft+card.offsetWidth>$('.spread aside').clientWidth)$('.spread aside').scrollLeft=card.offsetLeft
- goalPanel(panel,selected)
 }
 function goalPanel(panel,g){
  const {value,target,pct}=stats(g)
@@ -1534,7 +1544,7 @@ if(!db.routines){
  save()
 }
 db.cash??=[];db.limits??={};db.reflections??={}
-let activeH=db.routine,zoom=false
+let activeH=db.routine,zoom=matchMedia('(max-width:700px)').matches
 function period(h,t){return h.mode==='weekly'?mondayOf(t):h.mode==='monthly'?monthKey(t):t}
 function marked(h,t){return h.marks.some(v=>period(h,v)===period(h,t))}
 function paused(h,t){return h.pauses.some(([a,b])=>t>=a&&(!b||t<b))}
@@ -2645,7 +2655,7 @@ return ()=>{selectTool(0);dismiss();paper.scrollIntoView({block:'start'})}
 
 for(const link of all('nav a[href]'))link.search+=version
 const mobileTabs=['home','week','day','month']
-const compactPages=[...mobileTabs,'year']
+const compactPages=[...mobileTabs,'year','goals','habits']
 if(compactPages.includes(n))document.documentElement.classList.add('compactPage')
 const phoneTop=document.createElement('div')
 phoneTop.className='phoneTop'
@@ -2664,16 +2674,60 @@ function phoneLink(parent,id){
  if(id==='day')a.innerHTML=icon('M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0')+'День'
  parent.append(a)
 }
-mobileTabs.forEach(id=>phoneLink(dock,id))
-const morePhone=btn(dock,'',()=>{
- const box=document.createElement('dialog');box.className='phoneMore'
- box.innerHTML='<div class="editor-head"><h2>Ещё</h2><button class="close" aria-label="Закрыть">'+icon('M6 6L18 18M6 18L18 6')+'</button></div>'
- for(const id of ['year','projects','goals','habits','wishlist','budget'])phoneLink(box,id)
- document.body.append(box);box.querySelector('button').onclick=()=>box.close()
- box.onclose=()=>box.remove();box.showModal()
-})
-morePhone.innerHTML=icon('M4 12h.2M12 12h.2M20 12h.2')+'Ещё'
-if(!mobileTabs.includes(n))morePhone.setAttribute('aria-current','page')
+const periods25=['year','month','week','day']
+const catalogue25=[['Планирование',periods25],['Развитие',['goals','projects','habits']],['Личное',['wishlist','budget']]]
+const menu25=document.createElement('dialog')
+menu25.className='menu25'
+menu25.onclose=()=>{if(!menu25.open){menu25.remove();paintDock(dock)}}
+function show25(planner){
+ menu25.classList.toggle('planner25',planner)
+ menu25.innerHTML='<div class="inner25"><div class="editor-head"><h2>'+(planner?'Планер':'Разделы')+'</h2><button type="button" class="close" aria-label="Закрыть">'+icon('M6 6L18 18M6 18L18 6')+'</button></div></div><div class="phoneDock"></div>'
+ const inner=menu25.firstChild
+ inner.querySelector('button').onclick=()=>menu25.close()
+ menu25.onclick=e=>{if(e.target===menu25)menu25.close()}
+ for(const [name,ids] of catalogue25){
+  if(!planner){
+   const h=document.createElement('h3');h.textContent=name;inner.append(h)
+  }
+  const grid=document.createElement('div');grid.className='grid25';inner.append(grid)
+  for(const id of ids)phoneLink(grid,id)
+  if(planner)break
+ }
+ if(!planner){
+  const cfg=btn(inner,'Настроить меню',()=>{
+   const f=pop('Настроить меню','<label>Слева от планера<select name="left"></select></label><label>Справа от планера<select name="right"></select></label>',form=>{
+    if(form.left.value===form.right.value){alert('Выбери два разных раздела');return false}
+    db.shortcuts=[form.left.value,form.right.value];paintDock(dock);menu25.close()
+   },false)
+   f.closest('dialog').classList.add('cfg25')
+   ;[f.left,f.right].forEach((el,i)=>{
+    for(const id of catalogue25.flatMap(x=>x[1]))el.add(new Option(pages[id].textContent,id))
+    el.value=(db.shortcuts||['habits','goals'])[i]
+   })
+  })
+  cfg.className='config25';cfg.insertAdjacentHTML('afterbegin',icon('M3 6h5m4 0h9M3 18h9m4 0h5M8 4h4v4H8zM12 16h4v4h-4z'))
+ }
+ paintDock(menu25.lastChild,planner?'planner':'sections')
+ if(!menu25.open){document.body.append(menu25);menu25.showModal()}
+ inner.scrollTop=0
+}
+function paintDock(bar,overlay){
+ bar.replaceChildren()
+ const [left,right]=db.shortcuts||['habits','goals']
+ const active=overlay||(['home',left,right].includes(n)?n:periods25.includes(n)?'planner':'sections')
+ for(const id of ['home',left,'planner',right,'sections']){
+  if(id==='planner'||id==='sections'){
+   const plan=id==='planner'
+   const b=btn(bar,'',()=>overlay===id?menu25.close():show25(plan))
+   b.innerHTML=icon(plan?'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M8 15h2M14 15h2':'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')+(plan?'Планер':'Разделы')
+  }else phoneLink(bar,id)
+  const el=bar.lastChild
+  el.removeAttribute('aria-current')
+  if(id===active)el.setAttribute('aria-current','page')
+ }
+}
+paintDock(dock)
+matchMedia('(min-width:701px)').addEventListener('change',e=>{if(e.matches)menu25.close()})
 if(n==='week')all('.week article:not(.note) .row small').forEach((el,i)=>el.dataset.short=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i])
 if(n==='day'){
  const expand=btn(phoneTop,'',()=>{
