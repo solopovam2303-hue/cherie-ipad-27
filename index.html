@@ -7,7 +7,7 @@ header,nav,.row,a,.task,.tools{display:flex;align-items:center}header,.row{justi
 main{padding:0 50rem}h1,h2,p{margin:0}h1,h2{font:normal 59rem Georgia;letter-spacing:-2.8rem}h2{font-size:30rem;letter-spacing:-1rem}small{font:650 12rem m;letter-spacing:1.6rem;text-transform:uppercase;color:#62676c}i{color:var(--b)}.hero{position:relative;height:242rem;padding-top:51rem}.hero h1{margin:15rem 0}.hero canvas{position:absolute;right:-50rem;top:0;width:1194rem;height:100%;z-index:-1}.cols{display:grid;grid-template-columns:1fr 1fr;gap:72rem;margin-top:38rem}.task{height:56rem;border-bottom:var(--l);gap:14rem}.task em{border:1.4rem solid #aaa;width:21rem;height:21rem;border-radius:50%;display:grid;place-items:center;color:white;font:14rem m}.task.done em{background:var(--b);border:0}.done span{text-decoration:line-through;color:#868883}.task time{width:58rem;font-variant-numeric:tabular-nums;color:var(--b)}.task label{margin-left:auto;font-size:13rem;color:#787975}.row+h2,.row+.task{margin-top:12rem}.link{color:var(--b);font-size:14rem}.note{margin-top:30rem;position:relative;background:radial-gradient(#cbcaca .75rem,transparent 1rem) 0 0/19rem 19rem,#f2f1e9;padding:20rem 25rem;height:160rem;border-radius:8rem}.ink{font:59rem h,cursive;color:var(--b);transform:rotate(-3deg);margin:14rem 0}.flower{position:absolute;right:26rem;bottom:15rem;width:83rem;height:96rem;color:var(--b);stroke-width:2}.habit{margin-top:32rem}.habit .row{margin-bottom:18rem}.habit span{display:inline-block;width:25rem;height:25rem;border-radius:100%;border:var(--l);margin-left:10rem;text-align:center;font-size:16rem;color:white}.habit .yes{background:var(--b)}
 </style>
 <body><script>
-const n=["home","week","day","month","projects","goals","habits","budget","wishlist","year","balance"].includes(location.search.slice(1).split("&")[0])?location.search.slice(1).split("&")[0]:"home",icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',pen=icon('M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4'),row=(a,b)=>'<div class="row">'+a+'<div class="link">'+b+'</div></div>',title=(a,b)=>row('<h2>'+a+'</h2>',b),tasks=(list)=>list.map(t=>{let [a,b,c='']=t.split('|');return '<div class="task '+(a=='x'?'done':'')+'">'+(a.length>1?'<time>'+a+'</time>':'<em>'+(a?'✓':'')+'</em>')+'<span>'+b+'</span><label>'+c+'</label></div>'}).join('')
+const n=["home","week","day","month","projects","goals","habits","budget","vision","wishlist","year","balance"].includes(location.search.slice(1).split("&")[0])?location.search.slice(1).split("&")[0]:"home",icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',pen=icon('M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4'),row=(a,b)=>'<div class="row">'+a+'<div class="link">'+b+'</div></div>',title=(a,b)=>row('<h2>'+a+'</h2>',b),tasks=(list)=>list.map(t=>{let [a,b,c='']=t.split('|');return '<div class="task '+(a=='x'?'done':'')+'">'+(a.length>1?'<time>'+a+'</time>':'<em>'+(a?'✓':'')+'</em>')+'<span>'+b+'</span><label>'+c+'</label></div>'}).join('')
 const top3=tasks(['x|Собрать мудборд для «Флоры»','|Нарисовать эскизы упаковки','|Выбрать фотографии для печати']),events=tasks(['11:00|Обсудить концепцию с Аней|30 мин','14:00|Эскизы для «Флоры»|2 ч','18:30|Йога в студии|1 ч']),flower='<svg class="flower" viewBox="0 0 90 110"><path d="M37 106Q56 65 44 38Q21 15 34 8Q46 1 46 33Q62 -4 71 11Q75 21 50 36Q88 18 84 36Q81 47 51 41Q80 57 65 63Q57 67 46 44Q46 74 31 68Q22 64 41 43Q4 64 6 45Q5 36 38 38Q4 30 14 17Q21 10 43 37M44 84Q14 61 12 73Q20 89 43 87Q68 64 79 71Q72 82 44 88"/></svg>'
 document.body.innerHTML='<header><strong>CHÉRIE</strong><nav>'+['Главная','Неделя','День','Проекты','Дневник','Ещё ⌄'].map((t,j)=>'<a '+(j<3?'href="?'+['home','week','day'][j]+'"':'')+' class="'+(n==['home','week','day'][j]?'on':'')+'">'+t+'</a>').join('')+'</nav><div class="tools">'+icon('M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0')+pen+'<b>+</b></div></header><main></main>'
 let main=document.querySelector('main')
@@ -391,6 +391,15 @@ dialog .consequences{font:400 16rem/1.5 m;margin:12rem 0 20rem}
 .tile24 .task span{flex:1}
 .tile24 .task label{font-size:12rem}
 .tile24>button[type=button]:first-child:focus-visible{outline-offset:-3rem}
+@media(min-width:701px){
+.goals .tile24 .swipe .task{
+ display:grid;grid-template-columns:21rem minmax(0,1fr);align-items:start;
+ gap:6rem 10rem;padding:13rem 0;height:auto;font:400 15rem/1.5 m
+}
+.goals .tile24 .task em{margin:1rem 0 0}
+.goals .tile24 .task span{text-wrap:pretty;overflow-wrap:anywhere;font:inherit}
+.goals .tile24 .task label{grid-column:2;justify-self:start;margin:0;font:400 12rem/1.5 m;color:#87616a}
+}
 .fold nav a:nth-of-type(4),.fold nav a:nth-of-type(7){margin-bottom:0}
 .fold nav a{height:clamp(39rem,5.9dvh,56rem)}
 .tracking .head{height:146rem;padding-bottom:24rem}
@@ -595,14 +604,54 @@ main.wishes{container-type:inline-size}
 .wishCard .wishFoot{min-height:3cqw}
 .wishExtras.editing{padding-right:clamp(34px,6vw,64px)}
 .wall svg.drawing{clip-path:inset(0 5% 0 0)}
+.filters30,.shelf30 footer{display:flex;align-items:center;gap:8rem;flex-wrap:wrap;color:var(--b)}
+.filters30{margin:18rem 0}
+.filters30 :is(select,button),.shelf30 footer button{font:400 15rem m;color:var(--b);background:transparent;border:none;width:auto;max-width:45%;padding:7rem}
+.filters30 select:first-of-type:not(:first-child),.filters30 select+button,.shelf30 footer a{margin-left:auto}
+.filters30 .chosen{background:#fbe2e2;border-radius:20rem}
+.shelf30{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24rem 16rem}
+.shelf30 .wish30{position:relative;min-width:0}
+.shelf30 .wish30>button:first-child{width:100%;display:block;padding:0;text-align:left;color:#462631;font:400 17rem/1.4 m;overflow-wrap:anywhere}
+.shelf30 img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12rem;background:#fae3e3;color:#932345;text-align:center;font:32rem/3 m}
+.shelf30 span{display:block;margin-top:8rem}
+.shelf30 footer{font:400 14rem m;color:#87616a;min-height:30rem}
+.shelf30 footer a{color:var(--b);font-size:21rem;text-decoration:none}
+.shelf30 .mark30{position:absolute;top:9rem;right:9rem;width:25rem;height:25rem;padding:0;border-radius:50%;background:#fffcf6ed;color:#89213b;display:grid;place-items:center}
+.mark30:before{content:'';position:absolute;inset:-8rem}
+.shelf30 button:hover,.filters30 button:hover{opacity:.83}
+.shelf30 button:focus-visible{outline:2rem solid #946675}
+.mosaic30{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:19cqw;grid-auto-flow:dense;gap:10rem}
+.mosaic30 .wish30:nth-child(8n+1){grid-area:span 2/span 2}
+.mosaic30 .wish30:is(:nth-child(8n+2),:nth-child(8n+6),:nth-child(8n+7)){grid-column:span 2}
+.mosaic30 .wish30:nth-child(8n+5){grid-row:span 2}
+.mosaic30 .wish30>button:first-child,.mosaic30 img{height:100%;position:absolute;inset:0;overflow:hidden;border-radius:12rem}
+.mosaic30 span{position:absolute;bottom:0;width:100%;padding:30rem 11rem 11rem;background:linear-gradient(transparent,#24110dbf);color:white;font-size:15rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-height:100%}
+.mosaic30 .mark30{background:#321c1959;color:white;font-size:10rem}
+.shelf30 .empty30{grid-column:1/-1;background:#fbe6e4;color:var(--b);min-height:145rem;border-radius:12rem}
+@container(max-width:740px){
+.shelf30{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mosaic30{grid-auto-rows:32cqw}
+.mosaic30 .wish30:nth-child(n){grid-column:span 1}
+.mosaic30 .wish30:nth-child(8n+1){grid-column:span 2}
+}
+@container(max-width:480px){
+.shelf30{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10rem}
+.mosaic30{grid-auto-rows:43cqw}
+.mosaic30 .wish30:nth-child(n){grid-column:span 1}
+.shelf30 .wish30>button:first-child{font-size:15rem}
+.filters30 :is(select,button){font-size:13rem;padding:6rem}
+}
+@container(min-width:741px){
+.mosaic30 .wish30:nth-child(8n+3){grid-column:3}
+.mosaic30 .wish30:nth-child(8n+4){grid-column:4}
+}
 .annual{overflow-wrap:anywhere}
 .annual h2,.yearEnd summary{font:300 23rem/1.2 m;text-transform:uppercase;letter-spacing:-1rem;color:#522331;margin:24rem 0 14rem}
 .yearSwitch,.intention,.quarters,.yearBody,.yearPhotos,.yearOptions>div{display:grid;align-items:center}
 .yearSwitch{grid-template-columns:auto auto auto;gap:14rem;font-size:26rem}
 .yearSwitch svg,.intention svg{height:21rem;width:21rem}
-.intention{grid-template-columns:34% 1fr auto;gap:22rem;background:#fbe2e2;padding:20rem 25rem;margin-top:12rem}
-.intention p{font:italic 38rem/1.12 Georgia,serif;color:#77203a;margin:5rem 0}
-.intention span{border-left:var(--l);padding:10rem 22rem;white-space:pre-line}
+.intention{grid-template-columns:minmax(0,1fr) auto;gap:22rem;background:#fbe2e2;padding:20rem 25rem;margin-top:12rem}
+.intention p{font:italic 38rem/1.2 Georgia,serif;overflow-wrap:anywhere;white-space:pre-line;text-wrap:pretty;color:#77203a;margin:5rem 0}
 .quarters{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;border-top:var(--l);border-left:var(--l)}
 .quarters>div{border-right:var(--l);border-bottom:var(--l);padding:12rem;min-height:110rem}
 .quarters button,.yearLeft section>div button,.yearOptions button{display:block;width:100%;text-align:left;color:#40282c;overflow-wrap:anywhere;min-height:40rem}
@@ -770,10 +819,9 @@ body .undo{bottom:calc(var(--dock) + 10px)}
 .annual .yearSwitch{gap:4rem;font:400 18rem m}
 .annual .yearSwitch button{display:grid;place-items:center;min-height:36rem;min-width:36rem;padding:0}
 .annual .yearSwitch svg{width:16rem;height:16rem}
-.annual .intention{grid-template-columns:minmax(0,42fr) minmax(0,58fr);padding:14rem;gap:10rem;position:relative;border-radius:8rem;margin-top:20rem;min-height:88rem}
+.annual .intention{grid-template-columns:minmax(0,1fr);padding:14rem;gap:10rem;position:relative;border-radius:8rem;margin-top:20rem;min-height:88rem}
 .annual .intention small{font-size:11rem}
 .annual .intention p{font-size:clamp(20rem,6.1vw,25rem);margin:6rem 0 0}
-.annual .intention span{font-size:14rem;padding:8rem 10rem}
 .annual .intention svg{position:absolute;right:7rem;top:8rem;width:14rem;height:14rem}
 .annual h2,.annual .yearEnd summary{font:400 15rem/1.4 m;letter-spacing:.5rem;margin:28rem 0 12rem}
 .annual .quarters{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1033,7 +1081,7 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 let s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-const version='&v=28'
+const version='&v=30'
 function go(v,t=s,draw=false){
  db.selected=t;save()
  const target='?'+v+version+(draw?'&draw':'')+($('.fold')?'#mini':'#full')
@@ -1090,7 +1138,7 @@ function tool(label,path,fn){
 }
 tool('Сегодня','M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4M17 3v4M3 10h18M8 15l3 3 5-5',()=>go('day',iso(new Date())))
 let startDrawing
-tool('Добавить запись','M5 12h14M12 5v14',()=>n==='year'?yearPlan(1):n==='wishlist'?wishForm():n==='habits'?habitForm():n==='budget'?transaction():item())
+tool('Добавить запись','M5 12h14M12 5v14',()=>n==='year'?yearPlan(1):['vision','wishlist'].includes(n)?wishForm():n==='habits'?habitForm():n==='budget'?transaction():item())
 let opened=null,undoTimer
 function closeSwipe(){
  if(!opened)return
@@ -1348,7 +1396,7 @@ function taskRow({day,x},parent){
   line.className='task'+(x.done?' done':'');line.dataset.cat=category(x)
   line.innerHTML='<em></em><span></span><label></label>'
   const [mark,text,when]=line.children
-  mark.textContent=x.done?'✓':'';text.textContent=x.text
+  mark.textContent=x.done?'✓':'';text.textContent=parent.closest(".tile24")?habitText(x.text):x.text
   when.textContent=day?((day===iso(new Date())?'Сегодня':fmt(day,{day:'numeric',month:'short'}))+(x.time?' · '+x.time:'')):'Без даты'
   action(mark,()=>{x.done=!x.done;save();render()},'Отметить '+x.text)
   action(text,()=>item(x),x.text)
@@ -1560,7 +1608,7 @@ function manageAreas(){
  const f=pop('Сферы жизни','<div class="areaRows"></div><p>При удалении сферы её цели останутся без сферы.</p>',()=>{
   const names=draft.map(a=>a.name.trim())
   if(names.includes('')||new Set(names.map(x=>x.toLowerCase())).size!==names.length){alert('Введи разные названия сфер');return false}
-  for(const g of [...db.goals,...db.routines])g.area=draft.find(a=>a.old===g.area)?.name.trim()||''
+  for(const g of [...db.goals,...db.routines,...db.wishes])g.area=draft.find(a=>a.old===g.area)?.name.trim()||''
   db.areas=draft.map(({id,name,color})=>({id:id||crypto.randomUUID(),name:name.trim(),color}))
   sphereFilter=''
   if(n!=='goals')return
@@ -2202,15 +2250,20 @@ const wishNav=document.createElement('a')
 wishNav.innerHTML=icon('M12 21L3 12C-3 5 7 -1 12 6C17 -1 27 5 21 12Z')+'Вишлист'
 wishNav.href='?wishlist'+(document.body.classList.contains('fold')?'#mini':'#full')
 wishNav.title='Вишлист';wishNav.setAttribute('aria-label','Вишлист')
-cashNav.before(wishNav)
+const visionNav=document.createElement('a'),vision=n==='vision'
+visionNav.innerHTML=icon('M3 3H21V21H3ZM12 3V21M12 12H21')+'Карта желаний'
+visionNav.href=wishNav.href.replace('?wishlist','?vision')
+visionNav.title='Карта желаний'
+cashNav.before(visionNav,wishNav)
+let wishArea='',wishDone=false
 db.boards??=['Путешествия','Дом','Покупки','Впечатления'].map((name,i)=>({name,id:'b'+i}))
 db.board??='all';db.wishes??=[];db.art??={}
-let wishURLs=[],drawing=false
+let wishURLs=[],wishCategory="all"
 function boardForm(){
  const f=pop('Новая доска','<label>Название<input name="boardName" maxlength="36" required></label>',f=>{
   const name=f.boardName.value.trim()
   if(!name||['Все желания',...db.boards.map(b=>b.name)].some(t=>t.toLowerCase()===name.toLowerCase())){alert('Выбери другое название');return false}
-  db.board=crypto.randomUUID();db.boards.push({name,id:db.board})
+  wishCategory=crypto.randomUUID();db.boards.push({name,id:wishCategory})
  })
  f.boardName.focus()
 }
@@ -2229,14 +2282,21 @@ async function wishPhoto(file){
 function wishForm(old){
  const f=pop(old?'Моё желание':'Новое желание',`
  <label>Название<input name="caption" required maxlength="80"></label>
- <label>Фото<input type="file" name="picture" accept="image/*"></label>
- <div class="taskFields"><label>Доска<select name="board"></select></label><label>Цена, ₽<input name="price" type="number" step=".01" min="0"></label></div>
+ <label>Сфера жизни<select name="life"></select></label><label>Фото<input type="file" name="picture" accept="image/*"></label>
+ <div class="taskFields"><label>Категория<select name="board"></select></label><label>Цена, ₽<input name="price" type="number" step=".01" min="0"></label></div>
  <label>Ссылка<input type="url" name="site" placeholder="https://" pattern="https?://.+"></label>
  <div class="taskFields"><label>Год желания<input name="wishYear" type="number" min="1000" max="9999" placeholder="Без срока"></label><label>Квартал<select name="wishQ"></select></label></div><label>Цель<select name="targetGoal"></select></label>
  <label class="wishCheck"><input type="checkbox" name="fulfilled"> Исполнилось</label>
+ <label class="wishCheck"><input type="checkbox" name="mapped"> На карте желаний</label><label class="wishCheck"><input type="checkbox" name="listed"> В вишлисте</label>
  <p role="alert"></p>`,()=>false)
  const dialog=f.closest('dialog'),submit=f.querySelector('[type=submit]')
- f.board.add(new Option('Без доски','all'))
+ f.life.add(new Option('Без сферы',''))
+ for(const a of areas())f.life.add(new Option(a.name,a.name))
+ f.life.value=old?.area??db.goals.find(g=>g.id===old?.goal)?.area??wishArea
+ f.mapped.checked=old?!!old.mapped:vision
+ f.listed.checked=old?old.listed!==false:!vision
+ f.targetGoal.onchange=()=>{if(!f.life.value)f.life.value=db.goals.find(g=>g.id===f.targetGoal.value)?.area||''}
+ f.board.add(new Option('Без категории','all'))
  for(const b of db.boards)f.board.add(new Option(b.name,b.id))
  f.targetGoal.add(new Option('Без цели',''));f.targetGoal.add(new Option('＋ Создать цель из желания','new'))
  for(const g of db.goals)f.targetGoal.add(new Option(g.name,g.id))
@@ -2244,11 +2304,11 @@ function wishForm(old){
  quarterOptions(f.wishQ,old?.quarter)
  f.wishYear.value=old?.year||''
  f.wishQ.onchange=()=>{if(+f.wishQ.value&&!f.wishYear.value)f.wishYear.value=yearNumber}
- f.fulfilled.checked=!!old?.done;f.board.value=old?.board||db.board;f.targetGoal.value=old?.goal||''
+ f.fulfilled.checked=!!old?.done;f.board.value=old?.board||wishCategory;f.targetGoal.value=old?.goal||''
  if(old){
   if(old.photo)f.picture.parentElement.insertAdjacentHTML('afterend','<label class="wishCheck"><input type="checkbox" name="forget"> Убрать фото</label>')
   btn(f.querySelector('.row'),'Удалить',()=>{
-   if(!confirm('Удалить желание? Связанная цель останется.'))return
+   if(!confirm('Удалить желание из обоих разделов? Связанная цель останется.'))return
    const before=db.wishes;db.wishes=before.filter(w=>w!==old)
    try{localStorage.setItem(key,JSON.stringify(db))}catch{db.wishes=before;warn();return}
    if(old.photo)removePhoto(old.photo)
@@ -2259,6 +2319,7 @@ function wishForm(old){
  f.onsubmit=async e=>{
   e.preventDefault()
   const name=f.caption.value.trim(),error=f.querySelector('[role=alert]')
+  if(!f.mapped.checked&&!f.listed.checked){error.textContent='Выбери карту или вишлист';return}
   if(!name){error.textContent='Введи название';return}
   if(submit.disabled)return
   submit.disabled=true;submit.textContent='Сохраняю…'
@@ -2266,11 +2327,11 @@ function wishForm(old){
   try{
    if(f.picture.files.length)fresh=await wishPhoto(f.picture.files[0])
    if(!dialog.open){if(fresh)removePhoto(fresh);return}
-   const item={id:old?.id||crypto.randomUUID(),name,year:+f.wishYear.value,quarter:f.wishYear.value?+f.wishQ.value:0,board:f.board.value,price:f.price.value,site:f.site.value,done:f.fulfilled.checked,goal:f.targetGoal.value,photo:fresh||(f.forget?.checked?'':old?.photo),positions:old?.positions||{}}
+   const item={area:f.life.value,mapped:f.mapped.checked,listed:f.listed.checked,id:old?.id||crypto.randomUUID(),name,year:+f.wishYear.value,quarter:f.wishYear.value?+f.wishQ.value:0,board:f.board.value,price:f.price.value,site:f.site.value,done:f.fulfilled.checked,goal:f.targetGoal.value,photo:fresh||(f.forget?.checked?'':old?.photo),positions:old?.positions||{}}
    const next={...db,wishes:old?db.wishes.map(w=>w===old?item:w):[...db.wishes,item]}
    if(item.goal==='new'){
     item.goal=crypto.randomUUID()
-    next.goals=[{id:item.goal,name,area:'Вишлист',mode:+item.price?'money':'number',unit:+item.price?'Накоплено, ₽':'Выполнено',target:+item.price||1,value:0,projects:[],deadline:''},...db.goals]
+    next.goals=[{id:item.goal,name,area:item.area,mode:+item.price?'money':'number',unit:+item.price?'Накоплено, ₽':'Выполнено',target:+item.price||1,value:0,projects:[],deadline:''},...db.goals]
    }
    if(db.board!=='all')next.board=item.board
    localStorage.setItem(key,JSON.stringify(next));Object.assign(db,next)
@@ -2284,114 +2345,77 @@ function wishForm(old){
  }
 }
 function renderWishes(){
- disposeInk?.()
  const scroll=main.scrollTop
- wishNav.className='on';main.className='tracking wishes'
+ ;(vision?visionNav:wishNav).className='on'
+ main.className='tracking wishes'
  wishURLs.forEach(u=>URL.revokeObjectURL(u));wishURLs=[]
- main.innerHTML='<div class="head"><div><small>Личное　 /　 '+s.slice(0,4)+'</small><h1>Вишлист</h1></div></div><div class="wishNav"><div class="boards"></div><div class="views"></div></div><div class="wall"></div>'
- btn($('.head'),'＋ Желание',()=>wishForm()).className='new'
- const board=db.board,wall=$('.wall'),grid=db.wishGrid,art=db.art[board]??={marks:[],stickers:[]}
- const items=db.wishes.filter(w=>board==='all'||w.board===board)
- function update(){save();render()}
- for(const b of [{id:'all',name:'Все желания'},...db.boards]){
-  const tab=btn($('.boards'),b.name,()=>{db.board=b.id;main.scrollTop=0;drawing=false;update()})
-  tab.setAttribute('aria-pressed',board===b.id)
+ main.innerHTML='<div class="head"><div><small>Личное　 /　 '+s.slice(0,4)+'</small><h1>'+(vision?'Карта желаний':'Вишлист')+'</h1></div></div><div class="filters30"></div><div class="shelf30"></div>'
+ btn($('.head'),vision?'＋ Фото':'＋ Желание',()=>wishForm()).className='new'
+ const bar=$('.filters30'),wall=$('.shelf30'),focus=db.wishes.find(w=>w.id===db.showWish)
+ if(focus){
+  delete db.showWish;save()
+  if((!vision&&focus.listed===false)||(vision&&!focus.mapped)){db.showWish=focus.id;go(vision?'wishlist':'vision');return}
+  wishDone=!!focus.done;wishCategory='all';wishArea=''
  }
- btn($('.boards'),'＋ Доска',boardForm)
- for(const [name,value] of [['Мудборд',false],['Сетка',true]])btn($('.views'),name,()=>{db.wishGrid=value;drawing=false;update()}).setAttribute('aria-pressed',!!grid===value)
- wall.classList.toggle('tiled',!!grid)
- let bottom=0
- function place(el,pos){
-  Object.assign(el.style,{left:pos.x+'%',top:pos.y+'cqw',width:pos.w+'%',transform:'rotate('+pos.a+'deg)'})
+ const life=areas(),area=w=>w.area??db.goals.find(g=>g.id===w.goal)?.area??''
+ if(!life.some(a=>a.name===wishArea))wishArea=''
+ const list=db.wishes.filter(w=>(vision?w.mapped:w.listed!==false&&(wishCategory==='all'||w.board===wishCategory))&&(!wishArea||area(w)===wishArea))
+ function filter(label,choices,value,change){
+  const el=document.createElement('select');bar.append(el);el.setAttribute('aria-label',label)
+  for(const [id,title] of choices)el.add(new Option(title,id))
+  el.value=value;el.onchange=()=>{change(el.value);render()}
  }
- function grow(){
-  bottom=Math.max(0,...items.map(w=>w.positions[board].y+w.positions[board].w+9),...art.stickers.map(o=>o.y+o.w),...art.marks.map(m=>m.end||0))
-  const height=Math.max(62,bottom+20)
-  wall.style.height=height+'cqw'
-  wall.querySelector('.wishInk')?.setAttribute('viewBox','0 0 1000 '+height*10)
+ if(!vision){
+  for(const done of [false,true])btn(bar,(done?'Сбылось':'Хочу')+'  '+list.filter(w=>!!w.done===done).length,()=>{wishDone=done;render()}).className=wishDone===done?'chosen':''
+  filter('Категории',[['all','Категории'],...db.boards.map(b=>[b.id,b.name]),['new','＋ Категория']],wishCategory,v=>v==='new'?boardForm():wishCategory=v)
  }
- function movable(el,pos,sticker){
-  place(el,pos)
-  const handle=btn(el,'',()=>{})
-  handle.className='grip';handle.innerHTML=icon('M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4')
-  handle.setAttribute('aria-label','Переместить')
-  let drag
-  handle.onpointerdown=e=>{
-   if(drag)return
-   handle.setPointerCapture(e.pointerId)
-   drag={x:e.clientX,y:e.clientY,scroll:main.scrollTop,...{left:pos.x,top:pos.y}}
-   el.style.zIndex=5
-  }
-  handle.onpointermove=e=>{
-   if(!drag)return
-   const scale=100/wall.clientWidth
-   if(e.clientY>innerHeight-65)main.scrollTop+=14
-   if(e.clientY<65)main.scrollTop-=14
-   pos.x=Math.max(1,Math.min(99-pos.w,drag.left+(e.clientX-drag.x)*scale))
-   pos.y=Math.max(2,drag.top+(e.clientY-drag.y+main.scrollTop-drag.scroll)*scale)
-   place(el,pos);grow()
-  }
-  handle.onlostpointercapture=()=>{drag=null;el.style.zIndex='';save()}
-  const adjust=btn(el,'⋯',()=>{
-   const before={...pos}
-   const f=pop('На доске','<label>Размер<input name="scale" type="range" min="'+(sticker?6:20)+'" max="'+(sticker?30:60)+'"></label><label>Поворот<input name="angle" type="range" min="-18" max="18"></label>',()=>{Object.assign(before,pos)})
-   f.scale.value=pos.w;f.angle.value=pos.a
-   f.oninput=()=>{pos.w=+f.scale.value;pos.a=+f.angle.value;pos.x=Math.min(before.x,99-pos.w);place(el,pos);grow()}
-   f.closest('dialog').addEventListener('close',()=>{Object.assign(pos,before);place(el,pos);grow()})
-   if(sticker)btn(f.querySelector('.row'),'Удалить',()=>{art.stickers.splice(art.stickers.indexOf(pos),1);f.closest('dialog').close();update()})
+ filter('Сфера жизни',[['','Все сферы'],...life.map(a=>[a.name,a.name])],wishArea,v=>wishArea=v)
+ const items=list.filter(w=>vision||!!w.done===wishDone)
+ if(vision){
+  wall.classList.add('mosaic30')
+  btn(bar,'Сделать обои',async()=>{
+   const photos=Array.from(wall.querySelectorAll('img'))
+   await Promise.allSettled(photos.map(img=>img.decode()))
+   const valid=photos.filter(i=>i.naturalWidth)
+   if(!valid.length)return alert('Сначала добавь фото на карту')
+   const c=document.createElement('canvas'),ctx=c.getContext('2d'),cols=Math.ceil(Math.sqrt(valid.length*.5)),rows=Math.ceil(valid.length/cols)
+   c.width=1170;c.height=2532;ctx.fillStyle='#fff9f3';ctx.fillRect(0,0,c.width,c.height)
+   valid.forEach((img,i)=>{
+    const row=Math.floor(i/cols),w=1170/Math.min(cols,valid.length-row*cols),h=2532/rows,k=Math.min(img.naturalWidth/w,img.naturalHeight/h)
+    ctx.drawImage(img,(img.naturalWidth-w*k)/2,(img.naturalHeight-h*k)/2,w*k,h*k,i%cols*w+4,row*h+4,w-8,h-8)
+   })
+   const link=document.createElement('a');link.download='CHERIE.jpg';link.href=c.toDataURL('image/jpeg',.92);link.click()
+  }).disabled=!items.some(w=>w.photo)
+ }
+ for(const w of items){
+  const card=document.createElement('div');card.className='wish30';wall.append(card)
+  const open=btn(card,'',()=>wishForm(w)),label=document.createElement('span')
+  label.textContent=habitText(w.name);open.append(label)
+  const img=new Image();img.alt='';open.prepend(img)
+  if(w.photo)images('readonly',store=>store.get(w.photo)).then(blob=>{
+   if(!img.isConnected||!blob)return
+   img.src=URL.createObjectURL(blob);wishURLs.push(img.src)
+  }).catch(()=>img.alt='Фото недоступно')
+  if(!w.photo)img.alt='♡'
+  const toggle=btn(card,vision?'•••':w.done?'✓':'',()=>{
+   if(vision)return wishForm(w)
+   w.done=!w.done;save();render()
   })
-  adjust.className='adjust';adjust.setAttribute('aria-label','Размер и поворот')
- }
- let placed=false,slot=0
- for(const [i,w] of items.entries()){
-  const el=document.createElement('div');el.className='wishCard';wall.append(el)
-  const open=btn(el,'',()=>wishForm(w));open.className='wishOpen'
-  const img=document.createElement('img');img.alt=w.name;img.loading='lazy'
-  if(w.photo){
-   open.append(img)
-   images('readonly',store=>store.get(w.photo)).then(blob=>{
-    if(!blob||!img.isConnected)return
-    img.src=URL.createObjectURL(blob);wishURLs.push(img.src)
-   }).catch(()=>img.alt='Фото недоступно')
-  }else open.insertAdjacentHTML('beforeend','<div class="dream">'+icon('M12 21L3 12C-3 5 7 -1 12 6C17 -1 27 5 21 12Z')+'</div>')
-  const title=document.createElement('span');title.textContent=w.name;open.append(title)
-  const foot=document.createElement('div');foot.className='wishFoot';el.append(foot)
-  if(w.price)foot.append(Number(w.price).toLocaleString('ru')+' ₽')
-  const g=db.goals.find(v=>v.id===w.goal)
-  if(g)btn(foot,'◎ Цель',()=>openGoal(g))
-  if(w.site&&/^https?:\/\//i.test(w.site)){
-   const a=document.createElement('a');a.textContent='↗';a.href=w.site;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Открыть ссылку');foot.append(a)
+  toggle.className='mark30';toggle.setAttribute('aria-label',(vision?'Изменить':w.done?'Вернуть в желания':'Сбылось')+' · '+w.name)
+  if(!vision){
+   const foot=document.createElement('footer');card.append(foot)
+   if(w.price)foot.append(Number(w.price).toLocaleString('ru')+' ₽')
+   if(/^https?:\/\//i.test(w.site)){
+    const a=document.createElement('a');a.textContent='↗';a.href=w.site;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Открыть ссылку');foot.append(a)
+   }
+   const goal=db.goals.find(g=>g.id===w.goal)
+   if(goal)btn(foot,'◎ Цель',()=>openGoal(goal))
   }
-  if(w.done)open.insertAdjacentHTML('beforeend','<span class="fulfilled">✓ Исполнилось</span>')
-  if(!w.positions[board]){
-   let k=slot
-   while(items.some(v=>{const p=v.positions[board];return p&&Math.abs(p.x-(2+k%3*33))<30&&Math.abs(p.y-(4+Math.floor(k/3)*40))<p.w+8}))k++
-   w.positions[board]={x:2+k%3*33,y:4+Math.floor(k/3)*40+(k%3===1?2:0),w:29,a:[-3,2,-1,2,-2,3][i%6]}
-   slot=k+1;placed=true
-  }
-  if(!grid)movable(el,w.positions[board],false)
-  if(db.showWish===w.id)requestAnimationFrame(()=>el.scrollIntoView({block:'center'}))
+  if(w===focus)requestAnimationFrame(()=>card.scrollIntoView({block:'center'}))
  }
- if(db.showWish||placed){delete db.showWish;save()}
- if(!grid){
-  const extras=document.createElement('div');extras.className='wishExtras';wall.before(extras)
-  extras.innerHTML='<div class="bar"></div>'
-  for(const st of art.stickers){
-   const el=document.createElement('div');el.className='wishSticker';wall.append(el);stickerArt(el,st.id);movable(el,st,true)
-  }
-  grow()
-  const canvas=document.createElement('canvas')
-  wall.append(canvas)
-  inkPanel(extras,extras.firstChild,canvas,wall,art,true,({id})=>{
-   art.stickers.push({x:43,y:Math.max(3,(innerHeight*.45-wall.getBoundingClientRect().top)*100/wall.clientWidth),w:15,a:0,id})
-   update()
-  },grow)
- }
- if(!items.length&&!drawing&&(grid||!art.stickers.length&&!art.marks.length)){
-  const empty=btn(wall,'',()=>wishForm())
-  empty.className='wishEmpty';empty.innerHTML=decal(0)+'<span>Добавить первое желание</span>'
- }
- btn(main,'＋ Ещё желание',()=>wishForm()).className='wishMore'
+ if(!items.length)btn(wall,vision?'＋ Добавить фото':wishDone?'Посмотреть желания':'＋ Добавить желание',()=>{
+  if(!vision&&wishDone){wishDone=false;render()}else wishForm()
+ }).className='empty30'
  main.scrollTop=scroll
 }
 
@@ -2457,7 +2481,7 @@ function renderYear(){
   }
   btn(f,'Открыть раздел →',()=>go(k==='wishes'?'wishlist':k))
  }
- main.innerHTML='<div class="head"><div><small>Планирование</small><h1>Мой год</h1></div><div class="yearSwitch"></div></div><div class="intention"><div><small>Слово года</small><p></p></div><span></span>'+pen+'</div><h2>Планы по кварталам</h2><div class="quarters"></div><div class="yearBody"><div class="yearLeft"></div><div class="yearRight"></div></div><details class="yearEnd"><summary>Итоги года</summary></details>'
+ main.innerHTML='<div class="head"><div><small>Планирование</small><h1>Мой год</h1></div><div class="yearSwitch"></div></div><div class="intention"><div><small>Фраза года</small><p></p></div>'+pen+'</div><h2>Планы по кварталам</h2><div class="quarters"></div><div class="yearBody"><div class="yearLeft"></div><div class="yearRight"></div></div><details class="yearEnd"><summary>Итоги года</summary></details>'
  const sw=$('.yearSwitch')
  for(const step of [-1,0,1]){
   if(!step){sw.append(year);continue}
@@ -2466,12 +2490,12 @@ function renderYear(){
   b.disabled=yearNumber+step<1000||yearNumber+step>9999
   b.setAttribute('aria-label',step<0?'Предыдущий год':'Следующий год')
  }
- $('.intention p').textContent=data.word||'Выбрать слово'
- $('.intention span').textContent=data.phrase||'Каким я хочу видеть этот год?'
+ const phrase=data.phrase??data.word??''
+ $('.intention p').textContent=habitText(phrase||'Записать фразу года')
  action($('.intention'),()=>{
-  const f=pop('Мой год · '+year,'<label>Слово года<input name="word" maxlength="40"></label><label>Фраза года<textarea name="phrase" maxlength="400"></textarea></label>',f=>{data.word=f.word.value.trim();data.phrase=f.phrase.value.trim()})
-  f.word.value=data.word||'';f.phrase.value=data.phrase||''
- },'Слово и фраза года')
+  const f=pop('Мой год · '+year,'<label>Фраза года<textarea name="phrase" maxlength="400"></textarea></label>',f=>{data.phrase=f.phrase.value.trim()})
+  f.phrase.value=phrase
+ },'Фраза года')
  const linked={}
  for(const k in kinds)linked[k]=db[k].filter(x=>period(k,x)>=0)
  linked.goals.sort((a,b)=>Number(data.pins.includes(b.id))-Number(data.pins.includes(a.id)))
@@ -3156,7 +3180,7 @@ return ()=>{selectTool(0);dismiss();paper.scrollIntoView({block:'start'})}
 
 for(const link of all('nav a[href]'))link.search+=version
 const mobileTabs=['home','week','day','month']
-const compactPages=[...mobileTabs,'projects','year','goals','habits','balance']
+const compactPages=[...mobileTabs,'projects','year','goals','habits','balance','vision','wishlist']
 if(compactPages.includes(n))document.documentElement.classList.add('compactPage')
 const phoneTop=document.createElement('div')
 phoneTop.className='phoneTop'
@@ -3176,7 +3200,7 @@ function phoneLink(parent,id){
  parent.append(a)
 }
 const periods25=['year','month','week','day']
-const catalogue25=[['Планирование',periods25],['Развитие',['goals','projects','habits','balance']],['Личное',['wishlist','budget']]]
+const catalogue25=[['Планирование',periods25],['Развитие',['goals','projects','habits','balance']],['Личное',['vision','wishlist','budget']]]
 const menu25=document.createElement('dialog')
 menu25.className='menu25'
 menu25.onclose=()=>{if(!menu25.open){menu25.remove();paintDock(dock)}}
@@ -3246,7 +3270,7 @@ if(n==='day'){
 const side=$('header nav')
 const pages=Object.fromEntries(all('nav a[href]').map(a=>[a.search.slice(1).split('&')[0],a]))
 side.replaceChildren(pages.home)
-for(const [label,...ids] of [['Планер','year','month','week','day'],['Развитие','goals','projects','habits','balance'],['Личное','wishlist','budget']]){
+for(const [label,...ids] of [['Планер','year','month','week','day'],['Развитие','goals','projects','habits','balance'],['Личное','vision','wishlist','budget']]){
  const group=document.createElement('details')
  group.innerHTML='<summary>'+label+'</summary>'
  group.append(...ids.map(id=>pages[id]))
@@ -3302,7 +3326,7 @@ function phoneTask(parent,x,day){
 function render(){
 if(n==='balance')return renderBalance()
 if(n==='year')return renderYear()
-if(n==='wishlist')return renderWishes()
+if(['vision','wishlist'].includes(n))return renderWishes()
 if(n==='habits'||n==='budget'){renderTracking();return}
 if(n==='goals'){renderGoals();return}
 if(n==='projects'){renderProjects();return}
