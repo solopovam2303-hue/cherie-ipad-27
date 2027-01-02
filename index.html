@@ -7,7 +7,7 @@ header,nav,.row,a,.task,.tools{display:flex;align-items:center}header,.row{justi
 main{padding:0 50rem}h1,h2,p{margin:0}h1,h2{font:normal 59rem Georgia;letter-spacing:-2.8rem}h2{font-size:30rem;letter-spacing:-1rem}small{font:650 12rem m;letter-spacing:1.6rem;text-transform:uppercase;color:#62676c}i{color:var(--b)}.hero{position:relative;height:242rem;padding-top:51rem}.hero h1{margin:15rem 0}.hero canvas{position:absolute;right:-50rem;top:0;width:1194rem;height:100%;z-index:-1}.cols{display:grid;grid-template-columns:1fr 1fr;gap:72rem;margin-top:38rem}.task{height:56rem;border-bottom:var(--l);gap:14rem}.task em{border:1.4rem solid #aaa;width:21rem;height:21rem;border-radius:50%;display:grid;place-items:center;color:white;font:14rem m}.task.done em{background:var(--b);border:0}.done span{text-decoration:line-through;color:#868883}.task time{width:58rem;font-variant-numeric:tabular-nums;color:var(--b)}.task label{margin-left:auto;font-size:13rem;color:#787975}.row+h2,.row+.task{margin-top:12rem}.link{color:var(--b);font-size:14rem}.note{margin-top:30rem;position:relative;background:radial-gradient(#cbcaca .75rem,transparent 1rem) 0 0/19rem 19rem,#f2f1e9;padding:20rem 25rem;height:160rem;border-radius:8rem}.ink{font:59rem h,cursive;color:var(--b);transform:rotate(-3deg);margin:14rem 0}.flower{position:absolute;right:26rem;bottom:15rem;width:83rem;height:96rem;color:var(--b);stroke-width:2}.habit{margin-top:32rem}.habit .row{margin-bottom:18rem}.habit span{display:inline-block;width:25rem;height:25rem;border-radius:100%;border:var(--l);margin-left:10rem;text-align:center;font-size:16rem;color:white}.habit .yes{background:var(--b)}
 </style>
 <body><script>
-const n=["home","week","day","month","projects","goals","habits","budget","wishlist","year"].includes(location.search.slice(1).split("&")[0])?location.search.slice(1).split("&")[0]:"home",icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',pen=icon('M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4'),row=(a,b)=>'<div class="row">'+a+'<div class="link">'+b+'</div></div>',title=(a,b)=>row('<h2>'+a+'</h2>',b),tasks=(list)=>list.map(t=>{let [a,b,c='']=t.split('|');return '<div class="task '+(a=='x'?'done':'')+'">'+(a.length>1?'<time>'+a+'</time>':'<em>'+(a?'✓':'')+'</em>')+'<span>'+b+'</span><label>'+c+'</label></div>'}).join('')
+const n=["home","week","day","month","projects","goals","habits","budget","wishlist","year","balance"].includes(location.search.slice(1).split("&")[0])?location.search.slice(1).split("&")[0]:"home",icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>',pen=icon('M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4'),row=(a,b)=>'<div class="row">'+a+'<div class="link">'+b+'</div></div>',title=(a,b)=>row('<h2>'+a+'</h2>',b),tasks=(list)=>list.map(t=>{let [a,b,c='']=t.split('|');return '<div class="task '+(a=='x'?'done':'')+'">'+(a.length>1?'<time>'+a+'</time>':'<em>'+(a?'✓':'')+'</em>')+'<span>'+b+'</span><label>'+c+'</label></div>'}).join('')
 const top3=tasks(['x|Собрать мудборд для «Флоры»','|Нарисовать эскизы упаковки','|Выбрать фотографии для печати']),events=tasks(['11:00|Обсудить концепцию с Аней|30 мин','14:00|Эскизы для «Флоры»|2 ч','18:30|Йога в студии|1 ч']),flower='<svg class="flower" viewBox="0 0 90 110"><path d="M37 106Q56 65 44 38Q21 15 34 8Q46 1 46 33Q62 -4 71 11Q75 21 50 36Q88 18 84 36Q81 47 51 41Q80 57 65 63Q57 67 46 44Q46 74 31 68Q22 64 41 43Q4 64 6 45Q5 36 38 38Q4 30 14 17Q21 10 43 37M44 84Q14 61 12 73Q20 89 43 87Q68 64 79 71Q72 82 44 88"/></svg>'
 document.body.innerHTML='<header><strong>CHÉRIE</strong><nav>'+['Главная','Неделя','День','Проекты','Дневник','Ещё ⌄'].map((t,j)=>'<a '+(j<3?'href="?'+['home','week','day'][j]+'"':'')+' class="'+(n==['home','week','day'][j]?'on':'')+'">'+t+'</a>').join('')+'</nav><div class="tools">'+icon('M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0')+pen+'<b>+</b></div></header><main></main>'
 let main=document.querySelector('main')
@@ -935,6 +935,87 @@ dialog label.showHome input{width:22rem;height:22rem;margin:0;flex:none}
 .habit27{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}
 .habit27 .days27{align-self:start}
 }
+.balance28 .head{height:163rem}
+.balance28 .head button.new{background:var(--b);color:white;padding:13rem 19rem}
+.date28{display:flex;align-items:center;margin-left:-10rem}
+.date28 button[type=button]{font:500 14rem m;text-transform:uppercase;letter-spacing:1rem;padding:4rem 10rem}
+.date28 button:not(:nth-child(2)){font-size:22rem}
+.body28{display:grid;grid-template-columns:1.24fr 1fr;gap:22rem 32rem;align-items:start;margin-top:16rem}
+.left28,.right28{min-width:0}
+.right28{grid-column:2;grid-row:1/3}
+.stats28{display:grid;grid-template-columns:1fr 1fr;background:#fbe8e6;border-radius:10rem;padding:13rem 0;color:#74545a;font:400 13rem m}
+.stats28 div{padding:0 20rem}
+.stats28 div+div{border-left:var(--l)}
+.stats28 span{display:block;color:#542333;font:500 20rem m;overflow-wrap:anywhere;margin-top:3rem}
+.wheel28{width:63%;margin:42rem auto 35rem;position:relative}
+.wheel28 canvas{display:block;width:100%;cursor:pointer}
+.wheel28 span{position:absolute;font:450 13rem m;white-space:nowrap;pointer-events:none}
+.legend28{text-align:center;color:#5a667c;font:400 14rem m}
+.right28 h2{font:300 21rem m;letter-spacing:-.7rem}
+.right28>.row{margin-bottom:10rem}
+.active28,.note28{background:#fffdfa;border:var(--l);border-radius:11rem;padding:12rem 16rem}
+.active28 .row:first-child{margin-bottom:6rem;font-weight:550}
+.name28{display:flex;align-items:center;gap:10rem;text-align:left;overflow-wrap:anywhere}
+.name28:before{content:'';width:10rem;height:10rem;background:var(--tone);border-radius:50%;flex:none}
+.active28 label{display:grid;align-items:center;grid-template-columns:72rem minmax(0,1fr) 26rem;text-align:left;font:400 14rem m;color:#75535d}
+.active28 label span{text-align:right}
+.active28 input{accent-color:var(--tone);width:100%;height:39rem;cursor:pointer;margin:0}
+.links28{border-top:var(--l);margin-top:7rem}
+.links28 button[type=button]{display:block;text-align:left;overflow-wrap:anywhere;color:#482433;width:100%;padding:10rem 0}
+.active28 .row button,.right28>.row button{padding-inline:0}
+.list28{display:grid;gap:0 16rem}
+.active28{grid-column:1/-1}
+.list28>button[type=button]{display:flex;align-items:center;justify-content:space-between;border-bottom:var(--l);border-radius:0;color:#482433;min-height:44rem;font:400 15rem m;padding:9rem 5rem;gap:10rem}
+.list28 span+span{color:#805965;white-space:nowrap;font-size:14rem}
+.right28 button.manage28{margin-top:10rem;padding-left:4rem;font-size:14rem}
+.note28{grid-column:1;align-self:start;background:#faeae7;border:none;font:400 12rem m;text-transform:uppercase;letter-spacing:1rem}
+.note28 textarea{display:block;width:100%;margin-top:8rem;background:transparent;border:none;color:var(--b);font:italic 18rem/1.45 Georgia;resize:vertical;min-height:54rem}
+.pair28{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7rem}
+.table28>div{display:grid;grid-template-columns:minmax(0,1fr) 48rem 48rem 35rem;align-items:center;min-height:39rem;text-align:right;font-size:14rem;border-bottom:var(--l)}
+.table28 span:first-child{text-align:left;overflow-wrap:anywhere}
+.table28 p{margin-top:14rem;overflow-wrap:anywhere}
+.year28{margin-top:30rem;border-top:var(--l)}
+.year28 .row{align-items:center;flex-wrap:wrap}
+.year28 .row h2{margin:14rem 0}
+.trend28{display:flex;align-items:end;overflow:auto;gap:4rem}
+.trend28 button[type=button]{display:grid;justify-items:center;gap:6rem;font-size:13rem}
+.trend28 i{width:24rem;background:#d78c9c;border-radius:4rem}
+.empty28 .left28,.empty28 .note28{display:none}
+@media(orientation:portrait),(max-width:700px){
+.body28{display:flex;flex-direction:column;align-items:stretch}
+.list28{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wheel28{max-width:380rem}
+}
+@media(max-width:700px){
+.compactPage body .balance28 .head{height:auto}
+.compactPage body .balance28 .head button.new{font-size:12rem;padding:10rem}
+.compactPage body .balance28 .head h1{font-size:clamp(16rem,5.2vw,22rem)}
+.date28 button[type=button]{font-size:12rem;padding:2rem 8rem}
+.stats28 div{padding:0 12rem}
+.stats28{font-size:11rem;padding:9rem 0}
+.stats28 span{font-size:16rem}
+.wheel28{width:59%;margin:30rem auto}
+.wheel28 span{font-size:clamp(9rem,2.7vw,12rem)}
+.legend28{font-size:12rem}
+.right28 h2{font-size:17rem}
+.right28>.row button,.active28 .row button{font-size:14rem}
+.list28{grid-template-columns:1fr}
+.body28{gap:16rem}
+.year28 .row h2{font-size:18rem}
+}
+.active28 input[type=range]{appearance:none;-webkit-appearance:none;background:transparent;padding:0;border:0}
+.active28 input::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--tone) var(--progress),#eee4de var(--progress));height:5rem;border-radius:4rem}
+.active28 input::-webkit-slider-thumb{-webkit-appearance:none;height:17rem;width:17rem;border-radius:50%;background:var(--tone);border:3rem solid #fffdfa;box-shadow:0 0 0 1rem var(--tone);margin-top:-6rem}
+.active28 input::-moz-range-track{background:#eee4de;height:5rem}
+.active28 input::-moz-range-progress{background:var(--tone);height:5rem}
+.active28 input::-moz-range-thumb{background:var(--tone);border:2rem solid white}
+.active28 .row{flex-wrap:wrap;gap:6rem}
+.stats28>div{min-width:0}
+.balance28 .new{white-space:nowrap}
+.wheel28 span{width:max-content;max-width:31%;white-space:normal;overflow-wrap:anywhere;line-height:1.15;text-align:center}
+.wheel28 span:nth-child(n){text-wrap:balance}
+.table28>div:first-child{color:var(--b);font-weight:550}
+@media(max-width:700px){.wheel28 span{max-width:35%}}
 </style><script>;(()=>{
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],key='cherie-test-1',demo='2027-05-12'
 const date=s=>new Date(s+'T12:00:00'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),shift=(s,k)=>{let d=date(s);d.setDate(d.getDate()+k);return iso(d)},fmt=(s,o)=>date(s).toLocaleDateString('ru-RU',o)
@@ -952,7 +1033,7 @@ function warn(){if(!$('#warning'))document.body.insertAdjacentHTML('beforeend','
 try{db=JSON.parse(localStorage.getItem(key))||initial}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{warn()}}
 let s=db.selected,monday=shift(s,-((date(s).getDay()+6)%7)),d=db.days[s]??={items:[]}
-const version='&v=27'
+const version='&v=28'
 function go(v,t=s,draw=false){
  db.selected=t;save()
  const target='?'+v+version+(draw?'&draw':'')+($('.fold')?'#mini':'#full')
@@ -1375,7 +1456,7 @@ function bindLinks(obj,forGoal){
   label.append(check,opt.name+(opt.archived?' · архив':''));box.append(label)
  }
 }
-function editGoal(g){
+function editGoal(g,presetArea=''){
  const f=pop(g?'Изменить цель':'Новая цель',
  '<label>Цель<input name="title" maxlength="90" required pattern=".*\\S.*"></label><div class="taskFields"><label>Сфера<select name="area"></select></label><label>Срок<input type="date" name="due"></label></div><label>Зачем мне это<textarea name="why" maxlength="350"></textarea></label><label>Как считать прогресс<select name="mode"><option value="tasks">По выполненным задачам</option><option value="number">По количеству</option><option value="money">По сумме</option></select></label><div class="metrics"><label>Что отслеживаем<input name="unit" maxlength="50"></label><div class="taskFields"><label>Сейчас<input type="number" step="any" name="amount" min="0" value="0" required></label><label>Цель<input type="number" step="any" min="0.01" name="targetValue" required></label></div></div>',form=>{
   if(!g){g={id:crypto.randomUUID(),projects:[]};db.goals.unshift(g)}
@@ -1388,7 +1469,7 @@ function editGoal(g){
  let photo=g?.photo
  f.area.add(new Option('Без сферы',''))
  for(const a of areas())f.area.add(new Option(a.name,a.name))
- f.area.value=g?.area||sphereFilter
+ f.area.value=g?.area||presetArea||sphereFilter
  f.querySelector('.metrics').insertAdjacentHTML('afterend','<label>Обложка<select name="art"><option value="0">Студия</option><option value="1">Бег</option><option value="2">Море</option><option value="3">Книги</option></select></label><label>Своё фото<input type=file accept="image/*" name="picture"></label>')
  f.art.value=g?.art??({portfolio:0,running:1,books:3}[g?.id]??(g?1+g.name.length%3:0))
  if(photo)f.art.add(new Option('Моё фото',f.art.value,false,true))
@@ -1471,6 +1552,7 @@ function goalPanel(panel,g){
 function areas(){
  db.areas??=['Карьера','Здоровье','Финансы','Отношения','Семья','Саморазвитие','Отдых','Окружение'].map((name,i)=>({name,color:['#b15a72','#888e49','#c58a38','#dc9982','#8a2846','#9681b2','#718eaf','#b7a182'][i]}))
  for(const g of db.goals)if(g.area&&!db.areas.some(a=>a.name===g.area))db.areas.push({name:g.area,color:'#82988e'})
+ for(const a of db.areas)a.id??=crypto.randomUUID()
  return db.areas
 }
 function manageAreas(){
@@ -1479,10 +1561,10 @@ function manageAreas(){
   const names=draft.map(a=>a.name.trim())
   if(names.includes('')||new Set(names.map(x=>x.toLowerCase())).size!==names.length){alert('Введи разные названия сфер');return false}
   for(const g of [...db.goals,...db.routines])g.area=draft.find(a=>a.old===g.area)?.name.trim()||''
-  db.areas=draft.map(({name,color})=>({name:name.trim(),color}))
+  db.areas=draft.map(({id,name,color})=>({id:id||crypto.randomUUID(),name:name.trim(),color}))
   sphereFilter=''
   if(n!=='goals')return
- },n==='goals'||n==='habits')
+ },n==='goals'||n==='habits'||n==='balance')
  const box=f.querySelector('.areaRows')
  function add(a){
   const r=document.createElement('div')
@@ -1679,7 +1761,7 @@ function homeHabits(){
   box.append(line)
  }
 }
-function habitForm(h){
+function habitForm(h,presetArea=''){
  const form=pop(h?'Привычка':'Новая привычка',
  '<label>Название<input name="title" maxlength="70" required pattern=".*\\S.*"></label><div class="taskFields"><label>Начало<input type="date" name="start" required></label><label>Длительность<select name="duration"><option value="0">Без срока</option><option value="7">7 дней</option><option value="21">21 день</option><option value="30">30 дней</option><option value="90">90 дней</option></select></label></div><label>Повтор<select name="frequency"><option value="daily">Каждый день</option><option value="days">По дням недели</option><option value="quota">Несколько раз в неделю</option><option value="weekly">Раз в неделю</option><option value="monthly">Раз в месяц</option></select></label><div class="pickDays"></div><label hidden>Раз в неделю<input type="number" min="1" max="7" name="count" value="3"></label><label>Сфера жизни<select name="sphere"></select></label><label>Цель<select name="goal"></select></label><label class="showHome"><input name="home" type="checkbox">Показывать на главной</label>',f=>{
   const days=[...f.querySelectorAll('.pickDays :checked')].map(e=>Number(e.value))
@@ -1698,7 +1780,7 @@ function habitForm(h){
  form.start.value=h?.start||s;form.goal.value=h?.goal||'';form.elements.title.value=h?.name||''
  form.sphere.add(new Option('Как у цели',''))
  for(const a of areas())form.sphere.add(new Option(a.name,a.name))
- form.sphere.value=h?.area||''
+ form.sphere.value=h?.area||presetArea
  form.home.checked=h?.home??true;form.duration.value=h?.duration??21;form.frequency.value=h?.mode||'daily';form.count.value=h?.count||3
  form.frequency.onchange=()=>{
   form.querySelector('.pickDays').hidden=form.frequency.value!=='days'
@@ -2435,6 +2517,7 @@ function renderYear(){
    }
   }
  }
+ yearBalance(year)
  const end=$('.yearEnd');end.open=!!data.expanded
  end.ontoggle=()=>{if(end.isConnected){data.expanded=end.open;save()}}
  ;['Чем я горжусь?','Что получилось впервые?','Какие желания исполнились?','Что взять с собой в следующий год?'].forEach((q,i)=>{
@@ -2442,6 +2525,189 @@ function renderYear(){
   const input=document.createElement('textarea');input.maxLength=2000;input.value=data.answers[i]||'';label.append(input)
   input.oninput=()=>{data.answers[i]=input.value;save()}
  })
+}
+
+const balanceLink=document.createElement('a')
+balanceLink.href='?balance'+(document.body.classList.contains('fold')?'#mini':'#full')
+balanceLink.innerHTML=icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 2v20M2 12h20M5 5l14 14M5 19L19 5')+'Баланс'
+balanceLink.title='Колесо баланса'
+habitNav.after(balanceLink)
+const balanceParam=new URLSearchParams(location.search).get('month')
+let balanceMonth=/^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(balanceParam)?balanceParam:monthKey(s)
+let balanceSelected='',balanceDraft
+const monthLabel=k=>fmt(k+'-01',{month:'long',year:'numeric'}).replace(' г.','')
+const avg28=rows=>rows.length?(rows.reduce((v,r)=>v+r.now,0)/rows.length).toFixed(1).replace('.',','):'—'
+const delta28=x=>x>0?'+'+x:String(x)
+function el28(parent,tag,cls,text){
+ const e=document.createElement(tag);e.className=cls
+ if(text!=null)e.textContent=text
+ parent.append(e);return e
+}
+function yearBalance(year){
+ const keys=Object.keys(db.balance||{}).filter(k=>k.startsWith(year+'-')).sort()
+ const section=document.createElement('section');section.className='year28'
+ $('.yearEnd').before(section)
+ const head=el28(section,'div','row')
+ el28(head,'h2','','Колесо баланса')
+ const fallback=year+'-'+s.slice(5,7)
+ btn(head,'Открыть →',()=>go('balance&month='+(keys.at(-1)||fallback)))
+ if(!keys.length){el28(section,'p','','Здесь появятся оценки за каждый сохранённый месяц.');return}
+ const bar=el28(section,'div','trend28')
+ for(const k of keys){
+  const rows=db.balance[k].rows
+  const b=btn(bar,'',()=>go('balance&month='+k))
+  el28(b,'span','',avg28(rows))
+  el28(b,'i','').style.height=(parseFloat(avg28(rows).replace(',','.'))*6)+'rem'
+  el28(b,'span','',fmt(k+'-01',{month:'short'}))
+ }
+ if(keys.length>1)btn(section,'Сравнить месяцы',()=>compare28(keys[0],keys.at(-1)))
+}
+function compare28(first,last){
+ const keys=Object.keys(db.balance||{}).sort()
+ if(keys.length<2){alert('Для сравнения сохрани оценки хотя бы за два месяца.');return}
+ const f=pop('Сравнение','<div class="pair28"><label>Было<select name="before"></select></label><label>Стало<select name="after"></select></label></div><div class="table28"></div>',()=>false)
+ f.lastElementChild.remove()
+ for(const select of [f.before,f.after])for(const k of keys)select.add(new Option(monthLabel(k),k))
+ f.before.value=first||keys.at(-2);f.after.value=last||keys.at(-1)
+ function draw(){
+  const table=f.querySelector('.table28');table.replaceChildren()
+  if(f.before.value===f.after.value){table.textContent='Выбери два разных месяца';return}
+  const a=db.balance[f.before.value],b=db.balance[f.after.value]
+  function row28(name,...values){
+   const line=el28(table,'div','')
+   for(const v of [name,...values])el28(line,'span','',v)
+  }
+  row28('Сфера','Было','Стало','Δ')
+  row28('Среднее',avg28(a.rows),avg28(b.rows),'')
+  for(const id of new Set([...a.rows,...b.rows].map(r=>r.id))){
+   const x=a.rows.find(r=>r.id===id),y=b.rows.find(r=>r.id===id)
+   row28(habitText((y||x).name),x?.now??'—',y?.now??'—',x&&y?delta28(y.now-x.now):'—')
+  }
+  for(const k of [f.before.value,f.after.value]){
+   const entry=db.balance[k]
+   if(entry.note)el28(table,'p','',monthLabel(k)+' · '+entry.note)
+  }
+ }
+ f.onchange=draw;draw()
+}
+function renderBalance(){
+ balanceLink.className='on';main.className='balance28'
+ db.balance??={};db.balanceDrafts??={}
+ const k=balanceMonth,old=db.balance[k],draft=db.balanceDrafts[k]||old
+ const rows=areas().map(({id,name,color})=>{
+  const prior=draft?.rows.find(r=>r.id===id)
+  return {id,name,color,now:prior?.now??5,want:prior?.want??8}
+ })
+ balanceDraft={rows,note:draft?.note||''}
+ save()
+ main.innerHTML='<div class="head"><div><div class="date28"></div><h1>Колесо баланса</h1></div></div><div class="body28"><div class="left28"><div class="stats28"><div>Средний балл<span></span></div><div>Фокус месяца<span></span></div></div><div class="wheel28"></div><div class="legend28">●　Сейчас　　 ┄　Хочу</div></div><div class="right28"><div class="row"><h2>Сферы жизни</h2></div><div class="list28"></div></div><label class="note28">Мысль месяца<textarea maxlength="1500" placeholder="Что я хочу изменить в этом месяце?"></textarea></label></div>'
+ const dates=$('.date28')
+ function jump(m){
+  balanceMonth=m;balanceSelected=''
+  history.replaceState(null,'','?balance'+version+'&month='+m+location.hash)
+  main.scrollTop=0;render()
+ }
+ for(const i of [-1,0,1]){
+  const b=btn(dates,i?i<0?'‹':'›':monthLabel(k),()=>{
+   if(i){const d=date(k+'-01');d.setMonth(d.getMonth()+i);if(d.getFullYear()>=1000&&d.getFullYear()<=9999)jump(monthKey(iso(d)));return}
+   const f=pop('Месяц','<label>Выбрать месяц<input type="month" name="month" required pattern="[0-9]{4}-(0[1-9]|1[0-2])"></label>',form=>{jump(form.month.value)},false)
+   f.month.value=k;f.querySelector('[type=submit]').textContent='Открыть'
+   for(const m of Object.keys(db.balance).sort().reverse())btn(f,'',()=>{f.closest('dialog').close();jump(m)}).textContent=monthLabel(m)+' · '+avg28(db.balance[m].rows)
+  })
+  if(i)b.setAttribute('aria-label',i<0?'Предыдущий месяц':'Следующий месяц')
+ }
+ const unchanged=old&&rows.length===old.rows.length&&rows.every(r=>old.rows.some(a=>r.id===a.id))
+ const saveButton=btn($('.head'),unchanged&&!db.balanceDrafts[k]?'Сохранено':'Сохранить',()=>{
+  const retired=(old?.rows||[]).filter(r=>!rows.some(x=>x.id===r.id))
+  if(retired.length&&!confirm('Обновить этот месяц без удалённых сфер? Остальные месяцы сохранятся.'))return
+  db.balance[k]=structuredClone(balanceDraft)
+  delete db.balanceDrafts[k];save()
+  saveButton.textContent=$('#warning')?'Ошибка':'Сохранено'
+ })
+ saveButton.className='new';saveButton.disabled=!rows.length
+ function dirty(){
+  db.balanceDrafts[k]=balanceDraft;save()
+  saveButton.textContent='Сохранить'
+ }
+ const note=$('.note28 textarea');note.value=balanceDraft.note
+ note.oninput=()=>{balanceDraft.note=note.value;dirty()}
+ const keys=Object.keys(db.balance).sort()
+ btn($('.right28 .row'),'Сравнить ›',()=>compare28(keys.filter(m=>m!==k).at(-1),old?k:undefined))
+ btn($('.right28'),'Настроить сферы',manageAreas).className='manage28'
+ if(!rows.length){$('.body28').classList.add('empty28');$('.list28').textContent='Добавь первую сферу жизни';return}
+ const focus=()=>rows.reduce((a,b)=>b.want-b.now>a.want-a.now?b:a)
+ let selected=rows.find(r=>r.id===balanceSelected)||focus()
+ function select(r){
+  selected=r;balanceSelected=r.id;panel();draw()
+  const card=$('.active28'),box=card.getBoundingClientRect()
+  if(box.top<main.getBoundingClientRect().top||box.bottom>main.getBoundingClientRect().bottom)card.scrollIntoView({block:'nearest'})
+ }
+ function draw(){
+  $('.stats28 span').textContent=avg28(rows)+' из 10'
+  const f=focus(),caption=$('.stats28 div:last-child span')
+  caption.textContent=f.want>f.now?habitText(f.name):'В балансе';caption.style.color=f.color
+  const wheel=$('.wheel28');wheel.replaceChildren()
+  const canvas=el28(wheel,'canvas','');canvas.width=canvas.height=1000
+  const ctx=canvas.getContext('2d');ctx.translate(500,500)
+  const step=Math.PI*2/rows.length,start=-Math.PI/2
+  function arc(radius,a,b,color,width,fill=false){
+   ctx.beginPath();if(fill)ctx.moveTo(0,0)
+   ctx.arc(0,0,radius,a,b)
+   if(fill){ctx.closePath();ctx.fillStyle=color;ctx.fill()}
+   else{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+  }
+  for(let i=1;i<=10;i++)arc(i*48,0,Math.PI*2,'#e8d9d4',2)
+  const numbered=rows.length>10||rows.some(r=>r.name.length>14)
+  wheel.classList.toggle('numbered28',numbered)
+  rows.forEach((r,i)=>{
+   const a=start+i*step,b=a+step,m=(a+b)/2,gap=Math.min(.012,step*.05)
+   arc(r.now*48,a+gap,b-gap,r.color,0,true)
+   ctx.setLineDash([12,10])
+   arc(r.want*48,a+gap,b-gap,r.want<=r.now?'#fffaf4':r.color,6)
+   ctx.setLineDash([])
+   if(!numbered||rows.length<=20){
+    const tag=el28(wheel,'span','',numbered?String(i+1):r.name==='Саморазвитие'?'Развитие':habitText(r.name))
+    const dx=Math.cos(m),dy=Math.sin(m)
+    tag.style.left=50+dx*51+'%';tag.style.top=50+dy*54+'%'
+    tag.style.transform='translate('+(Math.abs(dx)<.6?-50:dx<0?-100:0)+'%,-50%)'
+    if(r===selected)tag.style.color=r.color
+   }
+  })
+  arc(10,0,2*Math.PI,'#fffaf4',0,true)
+  canvas.onclick=e=>{
+   const rect=canvas.getBoundingClientRect()
+   const angle=Math.atan2(e.clientY-rect.top-rect.height/2,e.clientX-rect.left-rect.width/2)
+   select(rows[Math.floor(((angle-start+Math.PI*2)%(2*Math.PI))/step)])
+  }
+ }
+ function label28(r){return (rows.length>10||rows.some(a=>a.name.length>14)?(rows.indexOf(r)+1)+'. ':'')+habitText(r.name)}
+ function panel(){
+  const r=selected,list=$('.list28');list.replaceChildren()
+  const card=el28(list,'section','active28')
+  card.style.setProperty('--tone',r.color)
+  const title=el28(card,'div','row')
+  el28(title,'span','name28',label28(r))
+  const score=el28(title,'span','',r.now+' → '+r.want)
+  for(const [key,text] of [['now','Сейчас'],['want','Хочу']]){
+   const label=el28(card,'label','',text),input=el28(label,'input','')
+   input.type='range';input.min=1;input.max=10;input.value=r[key];input.setAttribute('aria-label',text)
+   const output=el28(label,'span','',r[key])
+   const paint=()=>input.style.setProperty('--progress',((input.value-1)*100/9)+'%');paint()
+   input.oninput=()=>{paint();output.textContent=r[key]=+input.value;score.textContent=r.now+' → '+r.want;draw();dirty()}
+  }
+  const links=el28(card,'div','links28')
+  for(const g of db.goals.filter(g=>g.area===r.name))btn(links,'◎  '+habitText(g.name)+' · '+stats(g).pct+'%  ›',()=>openGoal(g))
+  for(const h of db.routines.filter(h=>habitArea(h)?.id===r.id&&!h.finished))btn(links,'♡  '+habitText(h.name)+'  ›',()=>{db.routine=h.id;go('habits&focus=1')})
+  const add=el28(card,'div','row')
+  btn(add,'＋ Цель',()=>editGoal(null,r.name))
+  btn(add,'＋ Привычка',()=>habitForm(null,r.name))
+  for(const a of rows.filter(a=>a!==r)){
+   const b=btn(list,'',()=>select(a));b.style.setProperty('--tone',a.color)
+   el28(b,'span','name28',label28(a))
+   el28(b,'span','',a.now+' → '+a.want+'　›')
+  }
+ }
+ panel();draw()
 }
 
 const catalog=db.stickerKit??={packs:[],stars:[],recent:[]}
@@ -2890,7 +3156,7 @@ return ()=>{selectTool(0);dismiss();paper.scrollIntoView({block:'start'})}
 
 for(const link of all('nav a[href]'))link.search+=version
 const mobileTabs=['home','week','day','month']
-const compactPages=[...mobileTabs,'projects','year','goals','habits']
+const compactPages=[...mobileTabs,'projects','year','goals','habits','balance']
 if(compactPages.includes(n))document.documentElement.classList.add('compactPage')
 const phoneTop=document.createElement('div')
 phoneTop.className='phoneTop'
@@ -2910,7 +3176,7 @@ function phoneLink(parent,id){
  parent.append(a)
 }
 const periods25=['year','month','week','day']
-const catalogue25=[['Планирование',periods25],['Развитие',['goals','projects','habits']],['Личное',['wishlist','budget']]]
+const catalogue25=[['Планирование',periods25],['Развитие',['goals','projects','habits','balance']],['Личное',['wishlist','budget']]]
 const menu25=document.createElement('dialog')
 menu25.className='menu25'
 menu25.onclose=()=>{if(!menu25.open){menu25.remove();paintDock(dock)}}
@@ -2980,7 +3246,7 @@ if(n==='day'){
 const side=$('header nav')
 const pages=Object.fromEntries(all('nav a[href]').map(a=>[a.search.slice(1).split('&')[0],a]))
 side.replaceChildren(pages.home)
-for(const [label,...ids] of [['Планер','year','month','week','day'],['Развитие','goals','projects','habits'],['Личное','wishlist','budget']]){
+for(const [label,...ids] of [['Планер','year','month','week','day'],['Развитие','goals','projects','habits','balance'],['Личное','wishlist','budget']]){
  const group=document.createElement('details')
  group.innerHTML='<summary>'+label+'</summary>'
  group.append(...ids.map(id=>pages[id]))
@@ -3034,6 +3300,7 @@ function phoneTask(parent,x,day){
 }
 
 function render(){
+if(n==='balance')return renderBalance()
 if(n==='year')return renderYear()
 if(n==='wishlist')return renderWishes()
 if(n==='habits'||n==='budget'){renderTracking();return}
